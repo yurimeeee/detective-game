@@ -1,0 +1,29 @@
+{
+  "id": "__CASE_ID__",
+  "title": "제목",
+  "intro": "도입문 — 모든 문장이 문자 그대로 참이어야 한다. 마지막은 질문(왜일까?)으로 끝낸다.",
+  "genre": "mystery",
+  "difficulty": "easy",
+  "estimatedMinutes": 15,
+  "sortOrder": 100,
+  "contentVersion": 1,
+  "solution": "진상 전문",
+  "facts": [{ "id": "F1", "statement": "확정 사실 — 질문 판정의 유일한 근거" }],
+  "characters": [{ "name": "인물", "description": "역할·동기·아는 것" }],
+  "timeline": [{ "time": "시점", "event": "사건" }],
+  "keyClues": [{ "id": "C1", "description": "질문으로 도달 가능한 핵심 단서(4~6개 권장)" }],
+  "hints": ["1단계(방향)", "2단계(영역)", "3단계(핵심 직전)"],
+  "qaExamples": [
+    {
+      "question": "예/아니오 질문",
+      "verdict": "YES",
+      "rationale": "F1 — YES/NO는 사실 ID 필수",
+      "clueId": "C1"
+    }
+  ],
+  "scoringRubric": [
+    { "id": "R1", "description": "필수 핵심", "points": 60, "required": true },
+    { "id": "R2", "description": "보조", "points": 40, "required": false }
+  ],
+  "validation": { "status": "DRAFT", "issues": ["작성 중"] }
+}

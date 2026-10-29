@@ -1,6 +1,6 @@
 # Progress
 
-Current: **STEP 04 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
@@ -8,8 +8,9 @@ Current: **STEP 04 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 | 01 환경 초기화 | 완료·승인 | |
 | 02 디자인 시스템·반응형 셸 | 완료·승인 | |
 | 03 Firebase·익명 인증 | 완료·승인 | |
-| 04 데이터 모델·보안 규칙 | 완료, 승인 대기 | 아래 결과 |
-| 05~12 | 미착수 | |
+| 04 데이터 모델·보안 규칙 | 완료·승인 | |
+| 05 사건 파이프라인 | 완료, 승인 대기 | 사건 1개 DRAFT, 사람 검토 대기 |
+| 06~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
 
@@ -134,3 +135,20 @@ Current: **STEP 04 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 | 복합 인덱스 강제 | — | **미실행**(에뮬레이터는 인덱스 미강제. STEP 12 실프로젝트에서 확인) |
 
 남은 위험: 진행 세션 유일성(STEP 07), 손상된 공개 사건은 목록에서 조용히 빠지므로 운영 로그 알림 필요(STEP 11).
+
+## STEP 05 결과 (2026-10-30)
+- 코드: `src/server/content/case-file.ts`(사건·회귀 파일 스키마, 저장 문서 변환), `validate-case.ts`, `seed-cases.ts`; CLI `scripts/cases/{validate,seed,new,load}.ts`; 템플릿 `content/templates/*`; `content/README.md`.
+- 콘텐츠: `content/cases/paid-but-took-nothing.json`「계산만 하고 간 손님」(일상·쉬움·15분, 사실 22, 질문 예제 41: YES 19/NO 15/CLARIFY 3/UNKNOWN 2/IRRELEVANT 2, 단서 6, 루브릭 R1 45·R2 40 필수 + 8 + 7), 회귀 8그룹 23문항(변형 15), 검토 보고서 `content/reviews/paid-but-took-nothing.md`. **DRAFT** — 사용자 요청으로 Claude API 없이 작성, 자체 검토 1차 REVISE(달력 모순·루브릭 배점 등 7건) → 수정 → 재검토 PASS. 독립 검토 아님.
+- 예시 `content/examples/case-001-draft.json`은 변경 없음(DRAFT, 검증 실패·시드 차단 테스트).
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 130/130 (+20 검증기: 디스크 사건 파일 오류 0·APPROVED 아님, 예시 차단, 승인 기록 필수, 열린 이슈 차단, 파일명 불일치, 25+ 질문, 힌트·루브릭, 누락 필드, 사실 참조, 판정 충돌, 힌트=정답, 회귀 필수·부정형 반전·질문 예제 일치·10+ 변형·사실 참조, 정규화) |
+| integration | `pnpm test:integration` | 105/105 (+6 시드: DRAFT 미기록, 예시 차단, APPROVED 공개·공개/비밀 분리·멱등, 같은 버전 내용 변경 차단, 버전 증가 시 이전 버전 보존·역행 차단, APPROVED 해제 시 비공개·데이터 보존) |
+| CLI | `cases:validate` / `cases:seed`(에뮬레이터 2회) / `cases:new` | 검증 통과, 에뮬레이터 없을 때 거부, DRAFT 건너뜀(멱등), 템플릿 생성·덮어쓰기 거부·잘못된 ID 거부 |
+| e2e / 번들 | | 55/55, 통과(회귀) |
+| AI 판정 회귀 실측 | — | **미실행**(판정 엔진 STEP 08) |
+
+발견·수정: Zod superRefine이 기본 검증 실패 시 실행되지 않아 오류 일부가 숨던 문제(→ 검증기 독립 검사), tsx CJS 변환에서 top-level await 실패(→ main 함수).
+남은 위험: 출시 목표 6개 이상 APPROVED 사건(현재 0). 작성자=검토자인 자체 검토의 한계.

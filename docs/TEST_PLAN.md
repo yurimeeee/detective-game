@@ -12,3 +12,5 @@ Release smoke: actual Claude small-budget integration, real Firebase permissions
 - `pnpm test:e2e` — Playwright under emulators; webServer runs `build → check:bundle → start`
 - `pnpm check:bundle` — scans `.next/static` for firebase-admin, private keys, server env names, `src/server/`
 - Known emulator limitation: ID token signatures are not verified in emulator mode; real-signature check is a release smoke item.
+- `pnpm cases:validate` — content lint (CI에서도 실행). 디스크의 모든 사건 파일은 단위 테스트에서도 검증됨.
+- Regression data convention: verdict = truth of the question's proposition (Korean negative questions: "…지 않았나요?" false → NO).

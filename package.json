@@ -15,7 +15,10 @@
     "test:e2e": "node scripts/with-java.mjs firebase emulators:exec --only auth,firestore --project demo-migung \"playwright test\"",
     "emulators": "node scripts/with-java.mjs firebase emulators:start --only auth,firestore --project demo-migung",
     "test:integration": "node scripts/with-java.mjs firebase emulators:exec --only auth,firestore --project demo-migung \"vitest run -c vitest.integration.config.mts\"",
-    "check:bundle": "node scripts/check-client-bundle.mjs"
+    "check:bundle": "node scripts/check-client-bundle.mjs",
+    "cases:validate": "tsx --conditions=react-server scripts/cases/validate.ts",
+    "cases:seed": "tsx --conditions=react-server scripts/cases/seed.ts",
+    "cases:new": "tsx --conditions=react-server scripts/cases/new.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -54,6 +57,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "shadcn": "4.23.0",
     "tailwindcss": "4.3.3",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.0.5"
   },

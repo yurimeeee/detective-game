@@ -1,0 +1,217 @@
+{
+  "caseId": "paid-but-took-nothing",
+  "items": [
+    {
+      "group": "paid",
+      "polarity": "base",
+      "question": "손님은 아이스크림 값을 실제로 냈나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6",
+        "F19"
+      ]
+    },
+    {
+      "group": "paid",
+      "polarity": "same",
+      "question": "손님이 돈을 지불했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6",
+        "F19"
+      ]
+    },
+    {
+      "group": "paid",
+      "polarity": "negated",
+      "question": "손님은 돈을 내지 않았나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6",
+        "F19"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "base",
+      "question": "손님은 가게 주인과 아는 사이인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F18"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "same",
+      "question": "손님은 주인의 지인인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F18"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "negated",
+      "question": "손님과 주인은 서로 모르는 사이인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F18"
+      ]
+    },
+    {
+      "group": "past-theft",
+      "polarity": "base",
+      "question": "손님이 예전에 이 가게에서 물건을 훔친 적이 있나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "past-theft",
+      "polarity": "same",
+      "question": "손님이 전에 계산하지 않고 아이스크림을 가져간 적이 있나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "past-theft",
+      "polarity": "negated",
+      "question": "손님은 이 가게에서 한 번도 물건을 훔친 적이 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "put-back",
+      "polarity": "base",
+      "question": "손님은 결제 후 아이스크림을 다시 냉동고에 넣었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "put-back",
+      "polarity": "same",
+      "question": "결제한 아이스크림을 도로 갖다 놓았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "put-back",
+      "polarity": "negated",
+      "question": "결제만 하던 화요일에 손님은 결제한 아이스크림을 들고 나갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "police",
+      "polarity": "base",
+      "question": "주인이 경찰에 신고했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "police",
+      "polarity": "same",
+      "question": "민지가 도난 신고를 했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "police",
+      "polarity": "negated",
+      "question": "주인은 경찰에 신고하지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "unmanned",
+      "polarity": "base",
+      "question": "가게에 직원이 있나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "unmanned",
+      "polarity": "same",
+      "question": "가게에 점원이 상주하나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "unmanned",
+      "polarity": "negated",
+      "question": "가게는 무인으로 운영되나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "pay-forward",
+      "polarity": "base",
+      "question": "손님은 다른 사람을 위해 미리 계산해 둔 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F15"
+      ]
+    },
+    {
+      "group": "pay-forward",
+      "polarity": "same",
+      "question": "다른 손님이 공짜로 가져가라고 결제한 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F15"
+      ]
+    },
+    {
+      "group": "sum",
+      "polarity": "base",
+      "question": "네 번 결제한 금액을 합하면 예전에 가져간 아이스크림 값과 같나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3",
+        "F7"
+      ]
+    },
+    {
+      "group": "sum",
+      "polarity": "same",
+      "question": "손님이 낸 돈의 합계는 24,000원인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "sum",
+      "polarity": "negated",
+      "question": "결제 합계가 예전에 가져간 금액과 다른가요?",
+      "expected": "NO",
+      "factIds": [
+        "F3",
+        "F7"
+      ]
+    }
+  ]
+}

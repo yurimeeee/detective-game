@@ -100,3 +100,13 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 만료는 배치 없이 조회 시 계산(`applyExpiry`). 영속화는 다음 쓰기에서.
 - 점수는 시도별 최고점을 세션 score로 유지.
 - 보류: 사용자+사건당 진행 세션 유일성(동시 시작 경쟁)은 STEP 07에서 결정적 ID 포인터 문서 또는 트랜잭션 쿼리로 구현.
+
+## ADR-017 사건 콘텐츠 파이프라인 — Accepted (2026-10-30)
+- 원본: `content/cases/{id}.json`(공개+비공개 한 파일) + `content/regression/{id}.json` + `content/reviews/{id}.md`. 시드가 `cases`/`caseSecrets/{id}/versions/{v}`로 분리 저장.
+- 공개 조건: 검증 오류 0 + `validation.status=APPROVED` + `reviewedAt`·`reviewedBy` 기록 + 열린 issues 없음. 저장소의 `setCasePublished` 게이트를 한 번 더 통과.
+- 버전: 같은 contentVersion의 비밀을 다른 내용으로 덮어쓰지 않음(진행 세션의 고정 정답 보호). 수정은 버전 증가 → 새 버전 추가, 이전 버전 보존. 버전 역행 차단.
+- 회수: 파일이 APPROVED가 아니게 되면 시드가 비공개 전환. 데이터 삭제는 하지 않음.
+- 시드 대상: 에뮬레이터(`FIRESTORE_EMULATOR_HOST` + `demo-` 프로젝트)만. 실프로젝트 시드는 STEP 12 승인 후.
+- 회귀 데이터 판정 규칙: verdict는 **질문 명제의 참/거짓**("돈을 내지 않았나요?" → 명제 거짓 → NO). 한국어 부정 의문문 응답 관례와 다를 수 있어 STEP 08 응답 문구는 명제를 풀어 말하도록 설계.
+- 작성자(Claude)는 APPROVED로 바꾸지 않는다. 현재 단위 테스트는 디스크의 사건 파일이 APPROVED가 아님을 확인한다 — 사람이 승인하면 이 테스트를 "APPROVED면 reviewedBy가 Claude가 아님" 검사로 교체한다.
+- 첫 사건 `paid-but-took-nothing`은 사용자 요청에 따라 Claude API 없이 Claude가 직접 작성·자체 적대적 검토(독립 검토 아님). DRAFT.

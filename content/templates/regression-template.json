@@ -1,0 +1,8 @@
+{
+  "caseId": "__CASE_ID__",
+  "items": [
+    { "group": "g1", "polarity": "base", "question": "기준 질문", "expected": "YES", "factIds": ["F1"] },
+    { "group": "g1", "polarity": "same", "question": "같은 의미의 다른 표현", "expected": "YES", "factIds": ["F1"] },
+    { "group": "g1", "polarity": "negated", "question": "부정형 질문", "expected": "NO", "factIds": ["F1"] }
+  ]
+}
