@@ -1,0 +1,25 @@
+# MIGUNG — Claude Code MVP 실행 패키지
+
+이 ZIP은 **완성된 게임 소스가 아닌**, Claude Code에 프로젝트 설정부터 MVP까지 단계별 구현을 맡기기 위한 **작업 지시서·스키마·사건 생성/검증 템플릿**입니다.
+
+## 실행 순서
+1. 빈 Git 저장소를 생성하고 Claude Code를 실행합니다.
+2. `prompts/00-MASTER.md`를 먼저 전달합니다.
+3. `prompts/01-SETUP.md`부터 번호대로 하나씩 전달합니다.
+4. 매 단계 `docs/ACCEPTANCE.md`의 통과 조건과 테스트 실행 결과를 확인합니다.
+5. `prompts/05-CASE-PIPELINE.md`에서 사건 생성/검증을 별도 수행합니다. 검수되지 않은 예시 사건은 공개하지 않습니다.
+6. `prompts/12-RELEASE.md`는 사용자의 명시적 승인 후 배포합니다.
+
+## 포함 내용
+- 00~12 단계별 상세 Claude Code 프롬프트
+- PRD, 아키텍처, 데이터 모델, API, 테스트/완료 기준
+- 사건 생성·적대적 검증·질문 판정·채점 프롬프트
+- 사건 JSON 샘플(미검수, 배포 금지)
+- 샘플 질문 판정 회귀 테스트 데이터
+
+## 주요 결정
+- Next.js App Router / TypeScript strict / Tailwind / shadcn/ui / Firebase Auth+Firestore / Firebase Admin SDK / Anthropic Claude API
+- 익명 로그인, 싱글 플레이, 3단계 힌트, 최대 3회 정답 제출, 질문 최대 40회 (초기 정책)
+- 진상·힌트·채점 기준은 서버 전용, 클라이언트에 사전 전송 금지
+- 실시간 사건 생성은 MVP 범위 밖. 개발 중 사전 생성·검수·등록
+- AI 응답은 참고 판단이며, 서버가 권한·상태·점수를 확정

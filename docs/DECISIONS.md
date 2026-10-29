@@ -1,0 +1,54 @@
+# Architecture Decision Records
+
+Record decisions as: date / context / options / decision / consequences / rollback.
+상태: **Accepted**(확정) · **Proposed**(STEP 00 제안, 사용자 확인 필요)
+
+---
+
+## ADR-001 패키지 매니저와 Node 버전 — Accepted (2026-10-30)
+- 날짜: 2026-10-30
+- 맥락: 로컬 Node v20.19.5, npm 10.8.2, pnpm 10.33.4 설치됨. Vercel은 Node 20/22 지원.
+- 선택지: npm / pnpm.
+- 결정: **pnpm** + `packageManager` 필드 고정, `.nvmrc`/`engines`로 Node 20.x(≥20.9) 고정. 버전은 STEP 01 설치 시 실제 resolve된 안정 버전으로 lockfile 고정.
+- 결과: 설치 재현성↑. Vercel이 lockfile로 pnpm 자동 감지.
+- 롤백: lockfile 삭제 후 npm install.
+
+## ADR-002 기존 문서 디렉터리 위에 앱 스캐폴드 — Accepted (2026-10-30)
+- 맥락: 저장소 루트에 docs/prompts/content 등이 있어 `create-next-app .`이 충돌로 거부될 수 있음.
+- 결정: 스크래치 디렉터리에서 스캐폴드 → 생성 파일만 루트로 이동. 기존 README.md는 덮어쓰지 않고 앱 실행 가이드를 병합.
+- 롤백: 이동한 파일 제거.
+
+## ADR-003 Firestore 클라이언트 접근 = 전면 거부 — Accepted (2026-10-30)
+- 맥락: ARCHITECTURE.md는 "공개 사건은 public API/Rules로 조회 가능"이라고 둘 다 허용. 모든 쓰기는 서버 전용.
+- 선택지: (A) Rules로 `cases`(published) 및 본인 세션 읽기 허용 (B) 모든 컬렉션 클라이언트 read/write 거부, 전부 Route Handler 경유.
+- 결정: **(B)**. 공격 표면 최소화, 진상 노출 경로를 서버 한 곳으로 집중. Rules 테스트는 "모든 경로 거부"를 전수 검증.
+- 결과: 실시간 리스너 미사용(MVP 불필요). 서버 부하 약간 증가.
+- 롤백: Rules에 `cases` published read만 추가.
+
+## ADR-004 세션 상태 모델 보완 — Accepted (2026-10-30)
+- 맥락: 문서의 종료 상태는 SOLVED/GAVE_UP/EXPIRED. 그러나 **3회 제출 모두 실패**, **40회 질문 소진** 시 상태와 진상 공개 여부가 정의되지 않음. EXPIRED 발생 조건도 미정.
+- 결정:
+  - 3회 실패 → `FAILED`(종료 상태, 진상 공개). 
+  - 질문 40회 소진 → 종료하지 않음. 질문만 막고 힌트·제출·포기는 가능.
+  - `EXPIRED` → 마지막 활동 후 7일 경과 시 조회 시점에 서버가 전이(배치 불필요). 진상 공개 여부는 GAVE_UP과 동일하게 공개.
+
+## ADR-005 점수 정책 — Accepted (2026-10-30)
+- 맥락: "80점 이상 + 필수조건 충족 = 정답". 힌트 사용/질문 수/시도 횟수가 점수에 영향을 주는지 미정.
+- 결정: 판정 점수(rubric 합산)와 정답 여부는 순수 rubric 기준. 힌트/질문/시도 수는 결과 화면 통계로만 표시(감점 없음). 랭킹이 없는 MVP이므로 단순화.
+
+## ADR-006 질문 카운트 규칙 — Accepted (2026-10-30)
+- 결정: AI 판정이 성공적으로 확정된 질문만 `questionCount` 증가(CLARIFY/UNKNOWN 포함). 입력 검증 실패·AI 오류·타임아웃은 증가하지 않음. 동일 requestId 재요청은 저장된 결과 반환(재호출·재과금 없음).
+
+## ADR-007 데이터 모델 보완 — Accepted (2026-10-30)
+- 버전 고정: 세션은 `caseVersion`을 고정하지만 현재 `caseSecrets/{caseId}`는 단일 문서라 이전 버전 진상을 보존하지 못함 → `caseSecrets/{caseId}/versions/{contentVersion}` 하위 문서로 저장.
+- 노트(STEP 09): `gameSessions/{id}/notes/main` 단일 문서(본문 ≤ 5,000자), 서버 API 경유 저장. `GET/PUT /api/sessions/:id/notes`(API_SPEC 반영).
+- 멱등성: `gameSessions/{id}/requests/{requestId}` 문서에 결과 캐시(kind, status, response).
+- 이어하기: 사용자+사건당 IN_PROGRESS 세션 1개. `POST /api/sessions`는 기존 진행 세션이 있으면 그것을 반환.
+- 레이트 리밋: 외부 저장소 없이 Firestore `rateLimits/{uid}_{window}` 카운터(고정 윈도우). 비용 상한은 일일 전역 AI 호출 카운터.
+- clueId 응답: 클라이언트에 clueId를 내리면 단서 개수·ID 구조가 유추될 수 있음 → 응답에는 `isKeyClue: boolean`만 포함(API_SPEC 반영).
+
+## ADR-008 AI 모델 선택 — Proposed (STEP 08에서 확정)
+- 제안: 질문 판정은 비용/지연을 고려해 Haiku급, 채점은 정확도 우선 Sonnet급. 실제 모델 ID·가격은 STEP 08에서 최신 문서 확인 후 확정. 개발/CI는 mock adapter만 사용하며 실제 API 호출은 사용자 승인 후 소액 스모크로만.
+
+## ADR-009 단계별 커밋 — Accepted (2026-10-30)
+- 결정: 각 STEP 검증 완료 후 `main`에 로컬 커밋 1개 이상(`[STEP NN] ...`). push는 사용자 요청 시에만.

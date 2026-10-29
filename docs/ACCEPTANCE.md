@@ -1,0 +1,11 @@
+# Global Definition of Done
+- [ ] dev/build/lint/typecheck/unit/integration/E2E succeed (or blockers explicitly documented)
+- [ ] Firebase Rules deny all client reads of caseSecrets and cross-user session access
+- [ ] Only approved published cases appear
+- [ ] Auth, session resume, question, hint, submit, result, give-up all work
+- [ ] Request idempotency/concurrency and AI timeout recovery verified
+- [ ] Server computes score; solution visible only terminally
+- [ ] Responsive 360/390/768/1024/1440 and keyboard accessibility checked
+- [ ] 6+ human-approved cases with 25+ baseline QAs each
+- [ ] Rate limiting, cost alerts, error logging, secrets protection
+- [ ] Deployment requires explicit user approval and smoke test

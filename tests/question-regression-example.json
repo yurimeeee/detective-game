@@ -1,0 +1,20 @@
+[
+  {
+    "caseId": "case-001-draft",
+    "question": "남편이 편의점에 있었던 건 사실인가요?",
+    "expected": "YES",
+    "factId": "F1"
+  },
+  {
+    "caseId": "case-001-draft",
+    "question": "남편이 편의점에 간 적 없나요?",
+    "expected": "NO",
+    "factId": "F1"
+  },
+  {
+    "caseId": "case-001-draft",
+    "question": "남편은 경찰과 편의점 직원에게 똑같이 말했나요?",
+    "expected": "NO",
+    "factId": "F2,F3"
+  }
+]
