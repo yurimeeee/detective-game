@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// ADR-003: 모든 클라이언트 읽기·쓰기를 거부한다.
+// 데이터 접근은 서버(Admin SDK, Rules 우회)에서만 이루어진다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

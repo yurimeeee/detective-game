@@ -36,7 +36,8 @@
 ```bash
 nvm use
 pnpm install
-cp .env.example .env.local   # 값은 STEP 03 이후 채움. 커밋 금지
+cp .env.example .env.local   # 기본값은 로컬 에뮬레이터용. 실제 비밀은 커밋 금지
+pnpm emulators               # 별도 터미널: Auth 9099 / Firestore 8080 / UI 4000 (Java 21+ 필요)
 pnpm dev                     # http://localhost:3000
 ```
 
@@ -47,4 +48,9 @@ pnpm dev                     # http://localhost:3000
 | `pnpm typecheck` | 라우트 타입 생성 후 `tsc --noEmit` |
 | `pnpm format` / `pnpm format:check` | Prettier |
 | `pnpm test` | Vitest + RTL 단위 테스트 |
-| `pnpm test:e2e` | Playwright (빌드 후 3100 포트, desktop/mobile Chromium). 최초 1회 `pnpm exec playwright install chromium` |
+| `pnpm emulators` | Firebase Auth/Firestore 에뮬레이터 (`demo-migung`) |
+| `pnpm test:integration` | 에뮬레이터 위 통합 테스트 (토큰 검증, Firestore Rules) |
+| `pnpm test:e2e` | 에뮬레이터 + 빌드 + 번들 검사 후 Playwright (3100 포트). 최초 1회 `pnpm exec playwright install chromium` |
+| `pnpm check:bundle` | 빌드 산출물에 서버 코드·비밀이 없는지 검사 |
+
+Java: 에뮬레이터는 JDK 21+가 필요합니다. `scripts/with-java.mjs`가 `JAVA_HOME`, PATH, macOS `java_home`, Homebrew `openjdk`에서 자동으로 찾습니다.

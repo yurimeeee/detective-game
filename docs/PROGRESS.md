@@ -1,13 +1,14 @@
 # Progress
 
-Current: **STEP 02 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 03 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
 | 00 분석·계획 | 완료·승인 | CLAUDE.md, DECISIONS(ADR-001~009) |
 | 01 환경 초기화 | 완료·승인 | |
-| 02 디자인 시스템·반응형 셸 | 완료, 승인 대기 | 아래 결과 |
-| 03~12 | 미착수 | |
+| 02 디자인 시스템·반응형 셸 | 완료·승인 | |
+| 03 Firebase·익명 인증 | 완료, 승인 대기 | 아래 결과 |
+| 04~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
 
@@ -75,7 +76,7 @@ Current: **STEP 02 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 | integration | — | 미실행(해당 없음, STEP 03에서 에뮬레이터와 함께 추가) |
 | 비밀 | `git ls-files` + 패턴 검색 | `.env*`는 `.env.example`만 추적, 키 패턴 없음 |
 
-남은 위험: Firebase 에뮬레이터 JDK 21 요구 여부 미확인(로컬 JDK 17) — STEP 03 시작 시 확인. Next 16 Cache Components와 인증 데이터 캐시 경계(ADR-010).
+남은 위험: ~~Firebase 에뮬레이터 JDK 21 요구 여부~~ → STEP 03에서 해결(Homebrew JDK 26 자동 탐색). Next 16 Cache Components와 인증 데이터 캐시 경계(ADR-010).
 
 ## STEP 02 결과 (2026-10-30)
 - 토큰: `src/app/globals.css` (ADR-012). shadcn 추가: card, badge, skeleton, sonner, textarea, separator.
@@ -94,3 +95,22 @@ Current: **STEP 02 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 | 실기기 모바일 키보드 | — | **미실행** (iOS Safari 키보드·safe-area는 STEP 11/12 수동 QA) |
 
 수정한 결함(E2E로 발견): 모바일 플레이 화면 그리드 열이 긴 제목 폭만큼 늘어나 가로 넘침(→ `grid-cols-1`), 질문 기록 내부의 `sr-only` 절대 위치 요소가 문서 높이를 늘려 페이지 전체가 스크롤됨(→ 기록 컨테이너 `relative`).
+
+## STEP 03 결과 (2026-10-30)
+- 추가 패키지: firebase 13.1.0, firebase-admin 14.5.0, zod 4.6.7, server-only 0.0.1, firebase-tools 15.34.2(dev), @firebase/rules-unit-testing 6.0.0(dev).
+- 서버: `src/server/env.ts`(Zod, 운영 배포에서 에뮬레이터 거부), `firebase-admin.ts`(named app 싱글턴), `auth/verify-request.ts`, `http/api-error.ts`·`http/route.ts`(`withApi`: 오류 형식·trace id·no-store), `GET /api/me`.
+- 클라이언트: `src/lib/firebase/client-env.ts`·`client.ts`(auth만, localStorage 영속화, 에뮬레이터 연결), `AuthProvider`(복원·ensureSignedIn·재시도·authFetch), 헤더 `AuthMenu`(로그아웃 확인 대화상자), `StartCaseButton`(필요 시 익명 로그인 → 이동).
+- Firebase: `firebase.json`, `.firebaserc`(demo-migung), `firestore.rules`(전면 거부), `firestore.indexes.json`.
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 53/53 (서버 env 7, 클라이언트 env 3, Bearer 파싱·토큰 검증 15, API 오류 형식 4, 재시도 3, 기존 21) |
+| integration | `pnpm test:integration` | 81/81 — 정상 익명 토큰 200, 누락/형식 오류/타 프로젝트 aud·iss 변조/만료/빈 sub 401, 서명 미검증 대조군, Rules 10개 경로 × 3개 사용자 문맥 × 읽기·쓰기·목록 전부 거부, Admin SDK 접근 허용 |
+| e2e | `pnpm test:e2e` | 55/55, 2회 연속 통과 — 시작 시 익명 로그인, 새로고침 유지, 로그아웃 확인·해제, 네트워크 차단 시 오류+재시도 성공, 토큰 없는/위조 API 401, 360px 로그인 헤더 넘침 없음 + 기존 49 |
+| 번들 | `pnpm check:bundle` | 18개 파일 금지 항목 없음 |
+| server-only 경계 | 임시 클라이언트 페이지에서 `@/server/env` import 후 빌드 | 빌드 실패(의도대로) 확인 후 임시 파일 삭제 |
+| 실제 Firebase 프로젝트 | — | **미실행** (프로젝트·자격 증명 없음. 실서명 검증 포함 STEP 12 스모크) |
+
+발견·수정: (1) Java 감지 스크립트가 stdout만 읽어 JDK를 못 찾던 문제, (2) 부하 시 로그아웃 직후 새로고침하면 로그인이 복원되던 IndexedDB 영속화 경쟁(→ localStorage), (3) 플레이 화면 E2E가 스트리밍 중 숨겨진 사본·하이드레이션 전 입력에 취약하던 문제(→ role 쿼리 + 하이드레이션 대기).
+남은 위험: ESLint 9.39가 deprecated 표시(eslint-config-next 16.4 호환 확인 후 10으로 올릴지 별도 판단). 로그인 후 헤더 버튼이 보이기까지 짧은 지연(상태 복원 전 비표시).

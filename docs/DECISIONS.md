@@ -81,3 +81,12 @@ Record decisions as: date / context / options / decision / consequences / rollba
 
 ## ADR-014 Cache Components 하에서의 클라이언트 훅·params — Accepted (2026-10-30)
 - 결정: 동적 라우트의 `params`는 페이지 최상단에서 await하지 않고 `<Suspense>` 하위 컴포넌트에서 await. `usePathname()`을 쓰는 내비는 `<Suspense>`로 감싸고 활성 표시 없는 정적 폴백 제공. 결과적으로 `/cases/[caseId]`, `/play/[sessionId]`, `/result/[sessionId]`는 Partial Prerender(정적 셸 + 스트리밍).
+
+## ADR-015 Firebase 인증 구성 — Accepted (2026-10-30)
+- **로그인 시점**: 앱 로드 시 자동 익명 로그인하지 않음. 저장된 세션만 복원(`onIdTokenChanged`)하고, "사건 시작하기" 등 필요한 시점에 `ensureSignedIn()`으로 익명 로그인 → 크롤러·이탈 방문자에 의한 익명 계정 생성 감소. 동시 호출은 하나의 로그인으로 합침.
+- **재시도**: 네트워크/내부 오류(`auth/network-request-failed` 등)만 3회 지수 백오프(500ms→1s). 그 외는 즉시 실패, 토스트에 "다시 시도" 제공.
+- **영속화**: `browserLocalPersistence`(localStorage). 기본 IndexedDB 영속화는 부하 시 로그아웃 직후 새로고침하면 이전 사용자가 복원되는 경쟁이 E2E로 재현됨(6회 중 4회) → 교체 후 50/50 통과. 토큰이 JS에서 접근 가능한 점은 IndexedDB와 동일(XSS 방어는 별도 필요).
+- **API 인증**: `Authorization: Bearer <ID token>`만 허용, 서버 `verifyIdToken`. 누락·형식 오류·만료·변조는 모두 동일한 401 `UNAUTHENTICATED`(사유는 서버 로그에만). `checkRevoked`는 사용하지 않음(익명 계정, 요청당 추가 조회 비용) — 계정 정지 기능이 생기면 재검토. 클라이언트 `authFetch`는 401 시 토큰 강제 갱신 후 1회 재시도.
+- **에뮬레이터 한계와 운영 가드**: 에뮬레이터 모드의 Admin SDK는 ID 토큰 **서명을 검증하지 않음**(통합 테스트 대조군으로 확인). 따라서 서버는 `VERCEL_ENV=production` 또는 `APP_ENV=production`에서 `FIREBASE_*_EMULATOR_HOST`가 설정되면 기동을 거부하고, 클라이언트도 `NEXT_PUBLIC_VERCEL_ENV=production`에서 에뮬레이터 설정을 거부. 실제 서명 검증은 STEP 12 실환경 스모크에서 확인 필요.
+- **클라이언트 SDK 범위**: `firebase/auth`만 사용. Firestore 클라이언트 SDK는 번들에 포함하지 않음(ADR-003).
+- **에뮬레이터 실행**: firebase-tools를 devDependency로 고정(15.34.2). Java 21+ 필요 → `scripts/with-java.mjs`가 JAVA_HOME/PATH/java_home/Homebrew에서 21+ JDK를 찾아 실행. 프로젝트 ID `demo-migung`(demo- 접두사: 실제 Google 서비스 접근 불가).

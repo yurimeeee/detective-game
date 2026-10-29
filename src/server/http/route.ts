@@ -1,0 +1,51 @@
+import "server-only";
+
+import { ApiError } from "@/server/http/api-error";
+
+const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
+
+/** 요청 추적 ID. 클라이언트가 보낸 X-Request-Id가 형식에 맞으면 사용하고, 아니면 생성한다. */
+export function getTraceId(request: Request): string {
+  const header = request.headers.get("x-request-id");
+  return header && REQUEST_ID_PATTERN.test(header) ? header : crypto.randomUUID();
+}
+
+export function errorResponse(error: unknown, requestId: string): Response {
+  const apiError =
+    error instanceof ApiError ? error : new ApiError("INTERNAL", undefined, "unhandled error");
+
+  if (apiError.status >= 500) {
+    // 원문 오류는 서버 로그에만 남긴다. 응답에는 안전한 문구만 포함한다.
+    console.error(
+      `[api] ${requestId} ${apiError.code}`,
+      error instanceof ApiError ? apiError.reason : error,
+    );
+  } else if (apiError.reason) {
+    console.warn(`[api] ${requestId} ${apiError.code} ${apiError.reason}`);
+  }
+
+  return Response.json(
+    { code: apiError.code, message: apiError.message, requestId },
+    {
+      status: apiError.status,
+      headers: { "cache-control": "no-store", "x-request-id": requestId },
+    },
+  );
+}
+
+type Handler<Ctx> = (request: Request, context: Ctx, requestId: string) => Promise<Response>;
+
+/** Route Handler 공통 래퍼: 추적 ID, 일관된 오류 형식, 캐시 금지. */
+export function withApi<Ctx>(handler: Handler<Ctx>) {
+  return async (request: Request, context: Ctx): Promise<Response> => {
+    const requestId = getTraceId(request);
+    try {
+      const response = await handler(request, context, requestId);
+      response.headers.set("x-request-id", requestId);
+      if (!response.headers.has("cache-control")) response.headers.set("cache-control", "no-store");
+      return response;
+    } catch (error) {
+      return errorResponse(error, requestId);
+    }
+  };
+}

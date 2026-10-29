@@ -5,7 +5,9 @@
 Next.js 16 규칙: @AGENTS.md (코드 작성 전 `node_modules/next/dist/docs/` 확인)
 
 ## 명령
-Node 24(`nvm use`), pnpm. `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm test:e2e`
+Node 24(`nvm use`), pnpm. `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm test:integration` · `pnpm build` · `pnpm test:e2e` · `pnpm check:bundle`
+에뮬레이터 하위 명령을 직접 실행할 때는 `pnpm exec node scripts/with-java.mjs firebase emulators:exec ... "<cmd>"` 형태(Java 21+ 자동 탐색).
+서버 전용 코드는 `src/server/**`(`import "server-only"`), 클라이언트 Firebase는 `src/lib/firebase/**`(auth만).
 
 ## 스택 (변경 시 DECISIONS.md에 ADR 필수)
 

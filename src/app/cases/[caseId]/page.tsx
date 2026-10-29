@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { CaseMeta } from "@/components/case/case-meta";
+import { StartCaseButton } from "@/components/case/start-case-button";
 import { PreviewNotice } from "@/components/feedback/preview-notice";
 import { PageContainer } from "@/components/layout/page-container";
-import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { findPreviewCase } from "@/features/preview/placeholder-data";
 
@@ -42,15 +42,10 @@ async function CaseDetail({ params }: Pick<PageProps<"/cases/[caseId]">, "params
         <p className="leading-relaxed break-keep">{caseSummary.intro}</p>
       </section>
       <PreviewNotice>
-        시작/이어하기는 익명 로그인·세션 연결(STEP 03, 07) 후 동작합니다.
+        시작하면 익명으로 로그인합니다. 세션 생성·이어하기는 STEP 07에서 연결됩니다.
       </PreviewNotice>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/play/preview-session"
-          className={buttonVariants({ size: "lg", className: "h-11 px-5 text-base" })}
-        >
-          사건 시작하기
-        </Link>
+        <StartCaseButton href="/play/preview-session" />
       </div>
     </article>
   );

@@ -5,3 +5,10 @@ API integration: session owner, malformed payload, requestId duplicate, concurre
 AI regression: 25+ baseline questions per approved case, 10+ paraphrase/negation variants, adversarial prompt injections, UNKNOWN/CLARIFY behavior. Record model version, review regressions before rollout.
 Playwright: anonymous onboarding, filter/select, start, ask, hint, refresh/continue, submit, result, give-up, unauthorized access; 360px/390px/768px/1440px.
 Release smoke: actual Claude small-budget integration, real Firebase permissions, Vercel env, mobile keyboard/safe-area, no P0/P1 issues.
+
+## Commands (STEP 03~)
+- `pnpm test` — unit (jsdom, `server-only` stubbed)
+- `pnpm test:integration` — Vitest under `firebase emulators:exec` (Auth + Firestore emulator): `/api/me` token cases, Rules deny-all for every collection × {unauthenticated, owner, other user}, Admin SDK bypass
+- `pnpm test:e2e` — Playwright under emulators; webServer runs `build → check:bundle → start`
+- `pnpm check:bundle` — scans `.next/static` for firebase-admin, private keys, server env names, `src/server/`
+- Known emulator limitation: ID token signatures are not verified in emulator mode; real-signature check is a release smoke item.

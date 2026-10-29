@@ -89,10 +89,19 @@ test.describe("play layout", () => {
   }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto("/play/preview-session");
-    const input = page.getByLabel("질문 입력");
+    // role 쿼리는 스트리밍 중 숨겨진 사본을 제외한다.
+    const input = page.getByRole("textbox", { name: "질문 입력" });
+    const send = page.getByRole("button", { name: "질문하기" });
+    // 하이드레이션 전 입력은 React 상태에 반영되지 않으므로, 버튼이 활성화될 때까지 다시 입력한다.
+    await expect(async () => {
+      await input.fill("하이드레이션 확인");
+      await expect(send).toBeEnabled({ timeout: 500 });
+    }).toPass();
+    await input.fill("");
     for (let i = 0; i < 6; i++) {
       await input.fill(`테스트 질문 ${i + 1}`);
       await input.press("Enter");
+      await expect(page.getByText(`테스트 질문 ${i + 1}`)).toBeVisible();
     }
     await expect(page.getByText("테스트 질문 6")).toBeInViewport();
     await expect(input).toBeInViewport();

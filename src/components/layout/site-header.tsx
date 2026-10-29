@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { AuthMenu } from "@/components/auth/auth-menu";
 import { MainNav, MainNavLinks } from "@/components/layout/main-nav";
 
 export function SiteHeader() {
@@ -14,9 +15,12 @@ export function SiteHeader() {
           MIGUNG
           <span className="text-xs font-normal tracking-normal text-muted-foreground">미궁</span>
         </Link>
-        <Suspense fallback={<MainNavLinks />}>
-          <MainNav />
-        </Suspense>
+        <div className="flex items-center gap-1">
+          <Suspense fallback={<MainNavLinks />}>
+            <MainNav />
+          </Suspense>
+          <AuthMenu />
+        </div>
       </div>
     </header>
   );
