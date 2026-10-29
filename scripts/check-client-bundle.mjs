@@ -16,6 +16,10 @@ const FORBIDDEN = [
   },
   { label: "anthropic key", pattern: /sk-ant-[A-Za-z0-9_-]{10,}/ },
   { label: "server module", pattern: /src\/server\// },
+  // 서버 전용 모듈에만 있는 고유 문자열(압축 후에도 남는 리터럴). 클라이언트로 섞이면 탐지된다.
+  { label: "server schema (case-docs)", pattern: /rubric points must sum to 100/ },
+  { label: "server env (env.ts)", pattern: /required outside the emulator/ },
+  { label: "server repo (sessions)", pattern: /session owned by another user/ },
 ];
 
 function* walk(dir) {

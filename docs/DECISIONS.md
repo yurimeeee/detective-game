@@ -90,3 +90,13 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - **에뮬레이터 한계와 운영 가드**: 에뮬레이터 모드의 Admin SDK는 ID 토큰 **서명을 검증하지 않음**(통합 테스트 대조군으로 확인). 따라서 서버는 `VERCEL_ENV=production` 또는 `APP_ENV=production`에서 `FIREBASE_*_EMULATOR_HOST`가 설정되면 기동을 거부하고, 클라이언트도 `NEXT_PUBLIC_VERCEL_ENV=production`에서 에뮬레이터 설정을 거부. 실제 서명 검증은 STEP 12 실환경 스모크에서 확인 필요.
 - **클라이언트 SDK 범위**: `firebase/auth`만 사용. Firestore 클라이언트 SDK는 번들에 포함하지 않음(ADR-003).
 - **에뮬레이터 실행**: firebase-tools를 devDependency로 고정(15.34.2). Java 21+ 필요 → `scripts/with-java.mjs`가 JAVA_HOME/PATH/java_home/Homebrew에서 21+ JDK를 찾아 실행. 프로젝트 ID `demo-migung`(demo- 접두사: 실제 Google 서비스 접근 불가).
+
+## ADR-016 데이터 계층 구조 — Accepted (2026-10-30)
+- 스키마 분리: 공개 스키마는 `src/shared`(클라이언트 번들 가능), 비밀 포함 문서 스키마는 `src/server/schemas`(`server-only`). 순수 규칙(상태 전이·채점·검수 상태)은 `src/domain`(비밀·I/O 없음).
+- 저장 문서 읽기는 항상 Zod 검증. 공개 응답은 화이트리스트 스키마 `parse()`로 생성(저장 문서의 잘못된 필드 유출 차단).
+- 동시성: 세션 문서에 `version` 필드. 트랜잭션 내 읽기·검증·version+1. Admin SDK 트랜잭션은 충돌 시 자동 재시도하므로 동시 갱신 유실 없음(통합 테스트로 확인).
+- Firestore `ignoreUndefinedProperties: true` — 옵셔널 필드 제거(예: inFlight 해제)를 undefined로 표현.
+- 404 통일: 타인 세션·미공개 사건은 "없음"과 구분하지 않는다.
+- 만료는 배치 없이 조회 시 계산(`applyExpiry`). 영속화는 다음 쓰기에서.
+- 점수는 시도별 최고점을 세션 score로 유지.
+- 보류: 사용자+사건당 진행 세션 유일성(동시 시작 경쟁)은 STEP 07에서 결정적 ID 포인터 문서 또는 트랜잭션 쿼리로 구현.

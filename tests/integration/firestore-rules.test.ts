@@ -40,7 +40,6 @@ beforeAll(async () => {
       rules: readFileSync(path.resolve(__dirname, "../../firestore.rules"), "utf8"),
     },
   });
-  await env.clearFirestore();
   await env.withSecurityRulesDisabled(async (ctx) => {
     for (const p of PATHS) {
       await setDoc(doc(ctx.firestore(), p), { userId: "alice", published: true, seeded: true });
@@ -49,7 +48,6 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await env?.clearFirestore();
   await env?.cleanup();
 });
 

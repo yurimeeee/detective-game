@@ -33,6 +33,13 @@ export function getAdminAuth(): Auth {
   return getAuth(getAdminApp());
 }
 
+let db: Firestore | undefined;
+
 export function getAdminDb(): Firestore {
-  return getFirestore(getAdminApp());
+  if (db) return db;
+  const instance = getFirestore(getAdminApp());
+  // 옵셔널 필드(undefined)는 저장하지 않는다. settings()는 첫 사용 전에 한 번만 호출할 수 있다.
+  instance.settings({ ignoreUndefinedProperties: true });
+  db = instance;
+  return db;
 }

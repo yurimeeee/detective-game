@@ -34,3 +34,15 @@ export function withPayload(token: string, patch: Record<string, unknown>): stri
   const [header, , signature] = token.split(".");
   return [header, b64url({ ...decodePayload(token), ...patch }), signature].join(".");
 }
+
+/** Firestore 에뮬레이터의 모든 문서를 삭제한다(에뮬레이터 전용 REST). */
+export async function clearFirestore(): Promise<void> {
+  const host = process.env.FIRESTORE_EMULATOR_HOST;
+  if (!host)
+    throw new Error("FIRESTORE_EMULATOR_HOST is not set — run via `pnpm test:integration`");
+  const res = await fetch(
+    `http://${host}/emulator/v1/projects/${PROJECT_ID}/databases/(default)/documents`,
+    { method: "DELETE" },
+  );
+  if (!res.ok) throw new Error(`clearFirestore failed: ${res.status}`);
+}

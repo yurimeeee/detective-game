@@ -1,14 +1,15 @@
 # Progress
 
-Current: **STEP 03 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 04 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
 | 00 분석·계획 | 완료·승인 | CLAUDE.md, DECISIONS(ADR-001~009) |
 | 01 환경 초기화 | 완료·승인 | |
 | 02 디자인 시스템·반응형 셸 | 완료·승인 | |
-| 03 Firebase·익명 인증 | 완료, 승인 대기 | 아래 결과 |
-| 04~12 | 미착수 | |
+| 03 Firebase·익명 인증 | 완료·승인 | |
+| 04 데이터 모델·보안 규칙 | 완료, 승인 대기 | 아래 결과 |
+| 05~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
 
@@ -114,3 +115,22 @@ Current: **STEP 03 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 
 발견·수정: (1) Java 감지 스크립트가 stdout만 읽어 JDK를 못 찾던 문제, (2) 부하 시 로그아웃 직후 새로고침하면 로그인이 복원되던 IndexedDB 영속화 경쟁(→ localStorage), (3) 플레이 화면 E2E가 스트리밍 중 숨겨진 사본·하이드레이션 전 입력에 취약하던 문제(→ role 쿼리 + 하이드레이션 대기).
 남은 위험: ESLint 9.39가 deprecated 표시(eslint-config-next 16.4 호환 확인 후 10으로 올릴지 별도 판단). 로그인 후 헤더 버튼이 보이기까지 짧은 지연(상태 복원 전 비표시).
+
+## STEP 04 결과 (2026-10-30)
+- 공개 스키마: `src/shared/ids.ts`, `case.ts`(PublicCaseSummary, 필터), `game.ts`(판정·세션 상태·입력·공개 세션/질문 뷰, 상수).
+- 서버 스키마: `src/server/schemas/case-docs.ts`(CaseDoc, CaseSecret: 힌트 3·루브릭 100·ID 중복·clueId 참조 검사), `session-docs.ts`(User, GameSession+version, Question, Attempt, Note, Request).
+- 도메인: `src/domain/session-machine.ts`, `scoring.ts`, `content-status.ts`, `result.ts`.
+- 저장소: `src/server/repos/cases-repo.ts`(공개 목록/상세, 비밀 버전 조회, 공개 게이트), `sessions-repo.ts`(소유 세션 조회·목록, 트랜잭션 갱신, 공개 뷰), `firestore-utils.ts`.
+- `firestore.indexes.json` 6개 복합 인덱스. Rules는 STEP 03의 전면 거부 유지(변경 없음).
+- 테스트 전용 가짜 사건 `tests/fixtures/cases.ts`(시드 대상 아님).
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 110/110 (+57: 상태 전이 표 25조합·질문/힌트/제출/포기/만료, 채점 5, 검수 상태 10, 스키마·ID·입력 검증) |
+| integration | `pnpm test:integration` | 99/99 (+18 저장소: 공개 목록 정렬·필터·손상 문서 건너뜀, 미공개/없음/경로 조작 ID 동일 처리, 비공개 필드 비노출, 비밀 버전 조회, 공개 게이트(DRAFT 거부·APPROVED 허용·비밀 없음·손상 문서), 타인/없음/잘못된 세션 404, 본인 목록, 만료 반영, 공개 뷰 내부 필드 제외, 동시 트랜잭션 3건 유실 없음, 스키마 위반 쓰기 차단, 옵셔널 필드 제거) + Rules 81 |
+| e2e | `pnpm test:e2e` | 55/55 (UI 변경 없음, 회귀 확인) |
+| 번들 | `pnpm check:bundle` | 통과. 서버 전용 고유 문자열 탐지 규칙 추가, 대조 파일로 탐지 동작 확인 |
+| 복합 인덱스 강제 | — | **미실행**(에뮬레이터는 인덱스 미강제. STEP 12 실프로젝트에서 확인) |
+
+남은 위험: 진행 세션 유일성(STEP 07), 손상된 공개 사건은 목록에서 조용히 빠지므로 운영 로그 알림 필요(STEP 11).

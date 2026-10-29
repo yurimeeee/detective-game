@@ -1,6 +1,11 @@
+import { z } from "zod";
+
+import { CaseIdSchema, DocIdSchema } from "@/shared/ids";
+
 /** 질문 판정 결과. 서버가 확정한 값만 클라이언트에 전달된다. */
 export const VERDICTS = ["YES", "NO", "IRRELEVANT", "CLARIFY", "UNKNOWN"] as const;
-export type Verdict = (typeof VERDICTS)[number];
+export const VerdictSchema = z.enum(VERDICTS);
+export type Verdict = z.infer<typeof VerdictSchema>;
 
 export const VERDICT_LABELS: Record<Verdict, string> = {
   YES: "예",
@@ -14,3 +19,50 @@ export const QUESTION_MAX_LENGTH = 200;
 export const QUESTION_LIMIT = 40;
 export const HINT_LEVELS = 3;
 export const SUBMIT_ATTEMPT_LIMIT = 3;
+export const ANSWER_MAX_LENGTH = 2000;
+export const NOTE_MAX_LENGTH = 5000;
+export const PASS_SCORE = 80;
+/** 마지막 활동 후 이 기간이 지나면 EXPIRED(ADR-004). */
+export const SESSION_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** ADR-004 세션 상태. IN_PROGRESS 외에는 모두 종료 상태이며 진상 공개 대상이다. */
+export const SESSION_STATUSES = ["IN_PROGRESS", "SOLVED", "FAILED", "GAVE_UP", "EXPIRED"] as const;
+export const SessionStatusSchema = z.enum(SESSION_STATUSES);
+export type SessionStatus = z.infer<typeof SessionStatusSchema>;
+export type TerminalStatus = Exclude<SessionStatus, "IN_PROGRESS">;
+
+export function isTerminalStatus(status: SessionStatus): status is TerminalStatus {
+  return status !== "IN_PROGRESS";
+}
+
+/** 사용자 입력: 질문. 앞뒤 공백 제거 후 1~200자. */
+export const QuestionTextSchema = z.string().trim().min(1).max(QUESTION_MAX_LENGTH);
+/** 사용자 입력: 최종 추리. */
+export const AnswerTextSchema = z.string().trim().min(1).max(ANSWER_MAX_LENGTH);
+/** 사용자 입력: 노트(빈 문자열 허용). */
+export const NoteBodySchema = z.string().max(NOTE_MAX_LENGTH);
+
+/** 클라이언트에 보내는 세션 상태. userId·inFlight·채점 근거 등 내부 필드는 포함하지 않는다. */
+export const PublicSessionSchema = z.object({
+  id: DocIdSchema,
+  caseId: CaseIdSchema,
+  status: SessionStatusSchema,
+  questionCount: z.number().int().min(0).max(QUESTION_LIMIT),
+  hintLevel: z.number().int().min(0).max(HINT_LEVELS),
+  attemptCount: z.number().int().min(0).max(SUBMIT_ATTEMPT_LIMIT),
+  startedAt: z.iso.datetime(),
+  lastActivityAt: z.iso.datetime(),
+  completedAt: z.iso.datetime().optional(),
+});
+export type PublicSession = z.infer<typeof PublicSessionSchema>;
+
+/** 클라이언트에 보내는 질문 기록. clueId는 내보내지 않는다(ADR-007). */
+export const PublicQuestionSchema = z.object({
+  id: DocIdSchema,
+  text: z.string(),
+  verdict: VerdictSchema,
+  message: z.string(),
+  isKeyClue: z.boolean(),
+  createdAt: z.iso.datetime(),
+});
+export type PublicQuestion = z.infer<typeof PublicQuestionSchema>;
