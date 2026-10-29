@@ -9,7 +9,8 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 날짜: 2026-10-30
 - 맥락: 로컬 Node v20.19.5, npm 10.8.2, pnpm 10.33.4 설치됨. Vercel은 Node 20/22 지원.
 - 선택지: npm / pnpm.
-- 결정: **pnpm** + `packageManager` 필드 고정, `.nvmrc`/`engines`로 Node 20.x(≥20.9) 고정. 버전은 STEP 01 설치 시 실제 resolve된 안정 버전으로 lockfile 고정.
+- 결정: **pnpm** + `packageManager` 필드 고정. 모든 의존성 정확한 버전(`save-exact`) + lockfile.
+- 개정(2026-10-30, STEP 01): Node 20 → **Node 24 LTS**. 사유: Node 20은 2026-04 EOL, shadcn의 `cn` 패키지가 Node ≥22 요구. `.nvmrc=24`, `engines: >=24 <25`, `engine-strict`. 시스템 기본 Node(20.19.5)는 변경하지 않고 nvm으로 v24.22.2 추가 설치.
 - 결과: 설치 재현성↑. Vercel이 lockfile로 pnpm 자동 감지.
 - 롤백: lockfile 삭제 후 npm install.
 
@@ -52,3 +53,14 @@ Record decisions as: date / context / options / decision / consequences / rollba
 
 ## ADR-009 단계별 커밋 — Accepted (2026-10-30)
 - 결정: 각 STEP 검증 완료 후 `main`에 로컬 커밋 1개 이상(`[STEP NN] ...`). push는 사용자 요청 시에만.
+
+## ADR-010 Next.js 16.4 기본 구성 유지 — Accepted (2026-10-30)
+- 맥락: create-next-app 16.4.3 기본값이 `cacheComponents: true`, `partialPrefetching: true`, Tailwind 4를 PostCSS 대신 `@tailwindcss/turbopack` loader로 처리.
+- 결정: 기본값 유지. 세션·인증 등 사용자별 동적 데이터는 캐시하지 않도록 STEP 06~07에서 캐시 경계를 명시적으로 설계(`"use cache"`는 공개 사건 목록에만 검토).
+- 위험: 비공개 데이터가 공유 캐시에 들어가면 P0 → 캐시 대상은 공개 스키마 통과 데이터로 한정.
+- 롤백: next.config.ts에서 옵션 제거.
+
+## ADR-011 shadcn/ui base-nova(Base UI) 프리셋 — Accepted (2026-10-30)
+- 맥락: shadcn 4.23 기본 프리셋은 Radix 대신 `@base-ui/react`, 클래스 병합은 `clsx+tailwind-merge` 대신 `cn` 패키지(shadcn 메인테이너 배포, npm 확인).
+- 결정: 기본 프리셋 사용. 색상 토큰은 STEP 02에서 MIGUNG 팔레트로 교체.
+- 롤백: `components.json` style 변경 후 컴포넌트 재생성.

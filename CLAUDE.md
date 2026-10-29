@@ -2,12 +2,18 @@
 
 사전 검수된 추리 사건을 자연어 질문(YES/NO/IRRELEVANT/CLARIFY/UNKNOWN 판정)으로 푸는 반응형 웹 게임 MVP.
 상세 지시: `prompts/00-MASTER.md`, 단계별 지시: `prompts/01~12`. 명세: `docs/*`.
+Next.js 16 규칙: @AGENTS.md (코드 작성 전 `node_modules/next/dist/docs/` 확인)
+
+## 명령
+Node 24(`nvm use`), pnpm. `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm test:e2e`
 
 ## 스택 (변경 시 DECISIONS.md에 ADR 필수)
+
 Next.js App Router · React · TypeScript strict · Tailwind · shadcn/ui · Zustand(임시 UI 상태만) · Firebase Auth(Anonymous) · Firestore · Firebase Admin SDK · Firebase Emulator Suite · Anthropic SDK · Zod · Vitest · RTL · Playwright · Vercel.
 SQL/Supabase/Prisma 금지.
 
 ## 불변조건 (위반 = P0)
+
 1. 공개 사건(`cases`)과 비공개 진상/단서/힌트/루브릭(`caseSecrets`)은 저장·API에서 분리한다.
 2. Admin SDK·Anthropic API는 서버에서만 호출한다. 해당 모듈은 `import "server-only"`로 경계를 둔다.
 3. 서버가 ID 토큰, 세션 소유권, 상태 전이, 횟수·길이 제한을 검증한다. 클라이언트 값을 신뢰하지 않는다.
@@ -20,6 +26,7 @@ SQL/Supabase/Prisma 금지.
 10. 실환경 설정·비밀키가 없으면 에뮬레이터/목으로 검증하고, 실제 연동 완료라고 주장하지 않는다.
 
 ## 작업 방식
+
 - 한 번에 한 STEP만. 시작 시: 코드/문서/Git 상태 확인 → 요구사항·영향·수정 파일·API 계약·위험·테스트 계획 보고.
 - 구현 후: 관련 typecheck/lint/unit/integration/e2e 실행 → 변경 파일·명령·결과·미해결 문제·다음 단계 보고 → **사용자 승인 대기**.
 - 실행하지 못한 검증은 "미실행"으로 기록. 실패 테스트를 숨기거나 삭제·skip 처리하지 않는다.
@@ -28,8 +35,10 @@ SQL/Supabase/Prisma 금지.
 - 사용자 승인 없이 금지: 배포, 유료 서비스 활성화, 외부 비용 발생(실제 Claude API 호출 포함), 데이터 삭제, git push.
 
 ## 콘텐츠
+
 - `content/examples/case-001-draft.json`은 DRAFT 고정. APPROVED로 바꾸거나 시드/공개하지 않는다.
 - 공개 시드는 `validation.status === "APPROVED"`(사람 승인)만 허용한다.
 
 ## 비밀
+
 - `.env*`(단, `.env.example` 제외), 서비스 계정 JSON, API 키는 커밋 금지. 커밋 전 비밀 스캔.

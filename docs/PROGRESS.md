@@ -1,11 +1,11 @@
 # Progress
 
-Current: **STEP 01 진행 중**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 01 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
-| 00 분석·계획 | 완료·승인 | CLAUDE.md, DECISIONS(ADR-001~008 Proposed), 이 문서 |
-| 01 환경 초기화 | 미착수 | 아래 계획 |
+| 00 분석·계획 | 완료·승인 | CLAUDE.md, DECISIONS(ADR-001~009) |
+| 01 환경 초기화 | 완료, 승인 대기 | 아래 결과 |
 | 02~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
@@ -58,3 +58,20 @@ Current: **STEP 01 진행 중**. STEP 00 승인 완료(2026-10-30, ADR-001~007·
 **검증 계획**: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`(Chromium 설치 필요 — 브라우저 다운로드 발생), dev 서버 기동 후 HTTP 200 확인, `git status`로 `.env*` 미추적 확인 및 간단 비밀 패턴 grep.
 
 **위험**: 네트워크로 npm 패키지/Playwright 브라우저 다운로드 필요(무료). 커밋은 사용자 요청 시에만.
+
+## STEP 01 결과 (2026-10-30)
+설치(정확한 버전 고정): next 16.4.3, react 19.3.0, typescript 5.9.3, tailwindcss 4.3.3, shadcn 4.23.0(base-nova), eslint 9.39.5, prettier 3.9.10, vitest 5.0.5, @testing-library/react 16.3.3, jsdom 30.1.3, @playwright/test 1.64.1. Node 24.22.2(ADR-001 개정).
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint | `pnpm lint` | 통과 |
+| typecheck | `pnpm typecheck` | 통과 |
+| format | `pnpm format:check` | 통과 |
+| unit | `pnpm test` | 1/1 통과 |
+| build | `pnpm build` | 통과 (`/` 정적) |
+| dev | `pnpm dev` → `GET /` | 200, `lang="ko"`, title MIGUNG |
+| e2e | `pnpm test:e2e` | 2/2 통과 (desktop·mobile Chromium, 가로 넘침 없음) |
+| integration | — | 미실행(해당 없음, STEP 03에서 에뮬레이터와 함께 추가) |
+| 비밀 | `git ls-files` + 패턴 검색 | `.env*`는 `.env.example`만 추적, 키 패턴 없음 |
+
+남은 위험: Firebase 에뮬레이터 JDK 21 요구 여부 미확인(로컬 JDK 17) — STEP 03 시작 시 확인. Next 16 Cache Components와 인증 데이터 캐시 경계(ADR-010).
