@@ -64,3 +64,20 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 맥락: shadcn 4.23 기본 프리셋은 Radix 대신 `@base-ui/react`, 클래스 병합은 `clsx+tailwind-merge` 대신 `cn` 패키지(shadcn 메인테이너 배포, npm 확인).
 - 결정: 기본 프리셋 사용. 색상 토큰은 STEP 02에서 MIGUNG 팔레트로 교체.
 - 롤백: `components.json` style 변경 후 컴포넌트 재생성.
+
+## ADR-012 단일 다크 테마와 색상 사용 규칙 — Accepted (2026-10-30)
+- 맥락: 지정 팔레트(딥네이비 #101827, 보조네이비 #202C46, 아이보리 #F6F3EB, 골드 #F4CE75, 버건디 #8A343F)는 어두운 배경 기준.
+- 결정: 라이트 모드 없이 단일 다크 테마(`<html class="dark">`, `color-scheme: dark`). `next-themes` 미사용·제거.
+  - 원색 토큰 `--migung-*` → shadcn 의미 토큰(`--background`, `--primary` 등)에 매핑.
+  - 버건디는 네이비 위 글자 대비가 약 2:1이므로 **배경 전용**(위험 버튼·NO 판정 배지, 아이보리 글자). 오류 글자는 `--destructive-text`(#EBA3AB) 사용. shadcn button/badge destructive 변형을 이 규칙에 맞게 수정.
+  - 보조 텍스트 `--migung-ivory-muted`(#B9B4A7) 추가. 대비는 `tests/unit/theme-contrast.test.ts`에서 4.5:1 이상 검증.
+- 글꼴: 라틴은 Geist, 한글은 시스템 글꼴 스택(Apple SD Gothic Neo / Noto Sans KR / Malgun Gothic). 웹폰트 추가는 성능 검토 후 결정.
+- 롤백: globals.css 토큰 교체.
+
+## ADR-013 모바일 하단 고정 입력과 키보드 대응 — Accepted (2026-10-30)
+- 결정: 플레이 화면은 `100dvh - 헤더` 고정 높이 그리드. 질문 기록만 내부 스크롤, 입력창은 하단 고정 + `env(safe-area-inset-bottom)`. viewport `viewportFit: cover`, `interactiveWidget: resizes-content`(Chromium 계열에서 키보드가 열리면 레이아웃 축소).
+- 한계: iOS Safari는 `interactive-widget`을 지원하지 않음 → 실기기 확인은 STEP 11/12 수동 QA 항목.
+- 입력: Enter 전송, Shift+Enter 줄바꿈, 한글 IME 조합 중(`isComposing`) Enter는 전송하지 않음.
+
+## ADR-014 Cache Components 하에서의 클라이언트 훅·params — Accepted (2026-10-30)
+- 결정: 동적 라우트의 `params`는 페이지 최상단에서 await하지 않고 `<Suspense>` 하위 컴포넌트에서 await. `usePathname()`을 쓰는 내비는 `<Suspense>`로 감싸고 활성 표시 없는 정적 폴백 제공. 결과적으로 `/cases/[caseId]`, `/play/[sessionId]`, `/result/[sessionId]`는 Partial Prerender(정적 셸 + 스트리밍).

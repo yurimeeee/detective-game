@@ -1,0 +1,36 @@
+import Link from "next/link";
+
+import { CaseMeta } from "@/components/case/case-meta";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { PublicCaseSummary } from "@/shared/case";
+
+export function CaseCard({ caseSummary }: { caseSummary: PublicCaseSummary }) {
+  return (
+    <Card className="relative h-full transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-accent">
+      <CardHeader>
+        <CardTitle className="text-base leading-snug break-keep">
+          <Link
+            href={`/cases/${caseSummary.id}`}
+            className="outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {caseSummary.title}
+          </Link>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <p className="line-clamp-3 text-sm text-muted-foreground">{caseSummary.intro}</p>
+        <CaseMeta caseSummary={caseSummary} />
+      </CardContent>
+    </Card>
+  );
+}
+
+export function CaseCardSkeletonGrid({ count = 6 }: { count?: number }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <li key={i} className="h-44 animate-pulse rounded-xl bg-muted" />
+      ))}
+    </ul>
+  );
+}

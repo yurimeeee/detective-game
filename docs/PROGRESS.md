@@ -1,12 +1,13 @@
 # Progress
 
-Current: **STEP 01 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 02 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
 | 00 분석·계획 | 완료·승인 | CLAUDE.md, DECISIONS(ADR-001~009) |
-| 01 환경 초기화 | 완료, 승인 대기 | 아래 결과 |
-| 02~12 | 미착수 | |
+| 01 환경 초기화 | 완료·승인 | |
+| 02 디자인 시스템·반응형 셸 | 완료, 승인 대기 | 아래 결과 |
+| 03~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
 
@@ -75,3 +76,21 @@ Current: **STEP 01 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2
 | 비밀 | `git ls-files` + 패턴 검색 | `.env*`는 `.env.example`만 추적, 키 패턴 없음 |
 
 남은 위험: Firebase 에뮬레이터 JDK 21 요구 여부 미확인(로컬 JDK 17) — STEP 03 시작 시 확인. Next 16 Cache Components와 인증 데이터 캐시 경계(ADR-010).
+
+## STEP 02 결과 (2026-10-30)
+- 토큰: `src/app/globals.css` (ADR-012). shadcn 추가: card, badge, skeleton, sonner, textarea, separator.
+- 공통: SiteHeader/MainNav(aria-current), SkipLink, PageContainer, EmptyState, ErrorState(role=alert, 오류 원문 비노출), PreviewNotice, Toaster, `error.tsx`(retry), `not-found.tsx`, `/cases/loading.tsx`.
+- 화면 골격: `/`, `/cases`, `/cases/[caseId]`, `/play/[sessionId]`(데스크톱 2패널 / 모바일 1컬럼 + 접이식 사건 패널 + 하단 고정 입력), `/result/[sessionId]`.
+- 공유 상수: `src/shared/case.ts`(장르·난이도 라벨, 공개 요약 타입), `src/shared/game.ts`(판정 5종, 200자/40회/힌트 3/제출 3).
+- **미리보기 데이터**: `src/features/preview/placeholder-data.ts` — 가짜 공개 필드만 포함. STEP 06~07에서 API로 교체 후 삭제해야 함.
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | `pnpm lint` · `pnpm typecheck` · `pnpm format:check` | 통과 |
+| unit | `pnpm test` | 21/21 (팔레트 대비 11, 질문 입력 5, 내비 4, 홈 1) |
+| build | `pnpm build` | 통과. 동적 3개 라우트 Partial Prerender |
+| e2e | `pnpm test:e2e` | 49/49 — 6개 라우트 × 360/390/768/1024/1440 가로 넘침 없음(30), axe WCAG 2.2 AA 6개 라우트 × 390/1440 위반 0(12), 스킵 링크·카드 포커스(2), 플레이 2패널·모바일 입력 고정/기록 내부 스크롤(2), 이동 흐름 데스크톱+모바일 에뮬레이션(3) |
+| 스크린리더 | — | 자동 검사(axe, 레이블·랜드마크·role=log)만 수행. VoiceOver/TalkBack 실사용 **미실행** |
+| 실기기 모바일 키보드 | — | **미실행** (iOS Safari 키보드·safe-area는 STEP 11/12 수동 QA) |
+
+수정한 결함(E2E로 발견): 모바일 플레이 화면 그리드 열이 긴 제목 폭만큼 늘어나 가로 넘침(→ `grid-cols-1`), 질문 기록 내부의 `sr-only` 절대 위치 요소가 문서 높이를 늘려 페이지 전체가 스크롤됨(→ 기록 컨테이너 `relative`).

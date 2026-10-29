@@ -12,7 +12,8 @@ export default defineConfig({
   use: { baseURL, trace: "on-first-retry" },
   projects: [
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    // 터치·모바일 UA 에뮬레이션은 @mobile 태그 테스트만 실행한다. 너비별 검사는 responsive.spec.ts가 담당.
+    { name: "mobile-chromium", use: { ...devices["Pixel 7"] }, grep: /@mobile/ },
   ],
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,

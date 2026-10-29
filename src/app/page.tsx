@@ -1,8 +1,55 @@
+import Link from "next/link";
+
+import { PageContainer } from "@/components/layout/page-container";
+import { buttonVariants } from "@/components/ui/button";
+import { HINT_LEVELS, QUESTION_LIMIT, SUBMIT_ATTEMPT_LIMIT } from "@/shared/game";
+
+const STEPS = [
+  { title: "사건 선택", body: "검수를 마친 사건 중 하나를 고릅니다." },
+  {
+    title: "질문으로 조사",
+    body: `예/아니오로 답할 수 있는 질문을 최대 ${QUESTION_LIMIT}번 던집니다. 막히면 힌트 ${HINT_LEVELS}단계를 열 수 있습니다.`,
+  },
+  {
+    title: "추리 제출",
+    body: `진상을 서술해 최대 ${SUBMIT_ATTEMPT_LIMIT}번 제출합니다. 끝나면 진상이 공개됩니다.`,
+  },
+];
+
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight">MIGUNG</h1>
-      <p className="text-muted-foreground">추리 게임 MVP — 준비 중입니다.</p>
-    </main>
+    <PageContainer className="flex flex-col gap-12">
+      <section className="flex flex-col items-start gap-5 py-6 md:py-12">
+        <p className="text-sm font-medium tracking-[0.3em] text-primary">MIGUNG</p>
+        <h1 className="font-heading text-3xl leading-tight font-bold break-keep md:text-5xl">
+          질문으로 진상에 다가가는 추리 게임
+        </h1>
+        <p className="max-w-xl text-base break-keep text-muted-foreground">
+          짧은 사건 도입부만 주어집니다. 예와 아니오로 돌아오는 답을 단서 삼아 숨은 이야기를
+          밝혀내세요.
+        </p>
+        <Link
+          href="/cases"
+          className={buttonVariants({ size: "lg", className: "h-11 px-5 text-base" })}
+        >
+          사건 둘러보기
+        </Link>
+      </section>
+
+      <section aria-labelledby="how-to-play" className="flex flex-col gap-4">
+        <h2 id="how-to-play" className="text-xl font-semibold">
+          진행 방법
+        </h2>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li key={step.title} className="rounded-xl bg-card p-5">
+              <p className="text-sm font-semibold text-primary">STEP {i + 1}</p>
+              <p className="mt-1 font-semibold">{step.title}</p>
+              <p className="mt-2 text-sm break-keep text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </PageContainer>
   );
 }
