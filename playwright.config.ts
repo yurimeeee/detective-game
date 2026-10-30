@@ -14,6 +14,8 @@ const E2E_ENV = {
   FIREBASE_PROJECT_ID: "demo-migung",
   FIREBASE_AUTH_EMULATOR_HOST: process.env.FIREBASE_AUTH_EMULATOR_HOST ?? "127.0.0.1:9099",
   FIRESTORE_EMULATOR_HOST: process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080",
+  // 실제 Claude API를 절대 호출하지 않는다.
+  AI_PROVIDER: "mock",
 };
 
 export default defineConfig({

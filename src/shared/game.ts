@@ -68,8 +68,36 @@ export const PublicQuestionSchema = z.object({
 });
 export type PublicQuestion = z.infer<typeof PublicQuestionSchema>;
 
+/**
+ * 판정별 공개 문구. 모델이 쓴 문장은 내보내지 않으므로 응답으로 비밀이 새는 경로가 없다(ADR-020).
+ * YES/NO는 질문 명제의 참·거짓이므로(ADR-017) 부정 의문문에도 뜻이 분명하도록 명제 기준으로 말한다.
+ */
+export const VERDICT_MESSAGES: Record<Verdict, string> = {
+  YES: "네, 질문하신 내용은 사실입니다.",
+  NO: "아니요, 질문하신 내용은 사실이 아닙니다.",
+  IRRELEVANT: "이 사건과는 관계없는 내용입니다.",
+  CLARIFY: "질문이 모호합니다. 대상이나 시점을 구체적으로 정해 다시 질문해 주세요.",
+  UNKNOWN: "확정된 사실만으로는 알 수 없습니다.",
+};
+
 /** 질문 기록 페이지 크기. 세션당 질문은 최대 QUESTION_LIMIT개. */
 export const QUESTION_PAGE_SIZE = 20;
+
+export const AskQuestionBodySchema = z.object({
+  question: QuestionTextSchema,
+  requestId: RequestIdSchema,
+});
+export type AskQuestionBody = z.infer<typeof AskQuestionBodySchema>;
+
+export const AskQuestionResponseSchema = z.object({
+  verdict: VerdictSchema,
+  message: z.string(),
+  isKeyClue: z.boolean(),
+  questionCount: z.number().int().min(0).max(QUESTION_LIMIT),
+  /** 화면 기록에 그대로 붙일 수 있는 저장된 질문 */
+  question: PublicQuestionSchema,
+});
+export type AskQuestionResponse = z.infer<typeof AskQuestionResponseSchema>;
 
 export const StartSessionBodySchema = z.object({
   caseId: CaseIdSchema,

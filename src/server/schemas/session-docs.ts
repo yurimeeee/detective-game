@@ -100,6 +100,8 @@ export const REQUEST_KINDS = ["start", "question", "hint", "submit", "give-up"] 
 export const RequestDocSchema = z.object({
   kind: z.enum(REQUEST_KINDS),
   status: z.enum(["PENDING", "DONE", "FAILED"]),
+  /** 요청 내용 지문. 같은 requestId로 다른 내용을 보내면 거부한다. */
+  fingerprint: z.string().optional(),
   response: z.record(z.string(), z.unknown()).optional(),
   createdAt: z.date(),
   updatedAt: z.date(),

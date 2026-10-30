@@ -60,3 +60,42 @@ export function getServerEnv(): ServerEnv {
   cached ??= parseServerEnv(process.env);
   return cached;
 }
+
+export const DEFAULT_JUDGE_MODEL = "claude-haiku-5-5";
+
+const aiEnvSchema = z
+  .object({
+    provider: z.enum(["mock", "anthropic"]),
+    apiKey: z.string().min(1).optional(),
+    judgeModel: z.string().min(1),
+    isProductionDeploy: z.boolean(),
+  })
+  .superRefine((env, ctx) => {
+    if (env.provider === "anthropic" && !env.apiKey) {
+      ctx.addIssue({
+        code: "custom",
+        message: "ANTHROPIC_API_KEY is required for AI_PROVIDER=anthropic",
+      });
+    }
+    if (env.provider === "mock" && env.isProductionDeploy) {
+      ctx.addIssue({ code: "custom", message: "AI_PROVIDER=mock is not allowed in production" });
+    }
+  });
+
+export type AiEnv = z.infer<typeof aiEnvSchema>;
+
+/** AI 설정. 기본값은 비용이 들지 않는 mock이고, 실제 호출은 AI_PROVIDER=anthropic을 명시해야 한다. */
+export function parseAiEnv(source: Record<string, string | undefined>): AiEnv {
+  const result = aiEnvSchema.safeParse({
+    provider: source.AI_PROVIDER || "mock",
+    apiKey: source.ANTHROPIC_API_KEY || undefined,
+    judgeModel: source.AI_JUDGE_MODEL || DEFAULT_JUDGE_MODEL,
+    isProductionDeploy: source.VERCEL_ENV === "production" || source.APP_ENV === "production",
+  });
+  if (!result.success) {
+    throw new Error(
+      `Invalid AI environment: ${result.error.issues.map((i) => i.message).join("; ")}`,
+    );
+  }
+  return result.data;
+}

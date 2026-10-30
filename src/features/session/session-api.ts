@@ -1,6 +1,7 @@
 import { newRequestId, requestJson } from "@/lib/api-client";
 import {
   ActiveSessionResponseSchema,
+  AskQuestionResponseSchema,
   QuestionPageSchema,
   SessionViewSchema,
   StartSessionResponseSchema,
@@ -42,5 +43,23 @@ export function fetchOlderQuestions(authFetch: AuthFetch, sessionId: string, cur
         `/api/sessions/${encodeURIComponent(sessionId)}/questions?cursor=${encodeURIComponent(cursor)}`,
       ),
     QuestionPageSchema,
+  );
+}
+
+/** requestId는 호출자가 정한다: 실패 후 같은 질문을 다시 보낼 때 같은 값을 써야 중복 판정되지 않는다. */
+export function askQuestion(
+  authFetch: AuthFetch,
+  sessionId: string,
+  question: string,
+  requestId: string,
+) {
+  return requestJson(
+    () =>
+      authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/questions`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ question, requestId }),
+      }),
+    AskQuestionResponseSchema,
   );
 }

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -36,6 +36,26 @@ describe("QuestionComposer", () => {
     const input = screen.getByLabelText("질문 입력");
     await userEvent.type(input, "보내지 못한 질문{Enter}");
     expect(input).toHaveValue("보내지 못한 질문");
+  });
+
+  it("blocks resubmits while judging and keeps the text until it succeeds", async () => {
+    let finish: (sent: boolean) => void = () => {};
+    const onSubmit = vi.fn(() => new Promise<boolean>((resolve) => (finish = resolve)));
+    render(<QuestionComposer onSubmit={onSubmit} />);
+    const input = screen.getByLabelText("질문 입력");
+    await userEvent.type(input, "판정 중인 질문{Enter}");
+    expect(screen.getByRole("button", { name: "판정 중…" })).toBeDisabled();
+    expect(input).toHaveValue("판정 중인 질문");
+    await userEvent.keyboard("{Enter}");
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    await act(async () => finish(false));
+    expect(input).toHaveValue("판정 중인 질문");
+    expect(screen.getByRole("button", { name: "질문하기" })).toBeEnabled();
+
+    await userEvent.keyboard("{Enter}");
+    await act(async () => finish(true));
+    expect(input).toHaveValue("");
   });
 
   it("inserts a newline on Shift+Enter instead of submitting", async () => {

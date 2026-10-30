@@ -1,6 +1,6 @@
 # Progress
 
-Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
+Current: **STEP 08 완료 — 사용자 승인 대기**. STEP 00 승인 완료(2026-10-30, ADR-001~007·009 Accepted, pnpm, 단계별 커밋).
 
 | STEP | 상태 | 비고 |
 |---|---|---|
@@ -9,8 +9,11 @@ Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00
 | 02 디자인 시스템·반응형 셸 | 완료·승인 | |
 | 03 Firebase·익명 인증 | 완료·승인 | |
 | 04 데이터 모델·보안 규칙 | 완료·승인 | |
-| 05 사건 파이프라인 | 완료, 승인 대기 | 사건 1개 DRAFT, 사람 검토 대기 |
-| 06~12 | 미착수 | |
+| 05 사건 파이프라인 | 완료·승인 | 사건 1개 DRAFT, 검토 보류(사용자 결정) |
+| 06 공개 사건 화면 | 완료·승인 | |
+| 07 게임 세션 | 완료·승인 | |
+| 08 질문 판정 | 완료, 승인 대기 | mock 기준 검증. 실제 Claude API 호출 미실행 |
+| 09~12 | 미착수 | |
 
 ## STEP 00 결과 (2026-10-30)
 
@@ -189,3 +192,24 @@ Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00
 
 발견·수정: 기록이 실제로 스크롤되면서 axe `scrollable-region-focusable` 위반(→ tabIndex), 새로고침 중 끊긴 요청이 INTERNAL 500 로그로 남던 문제(→ 499 경고).
 남은 위험: 익명 로그인은 브라우저 저장소에 묶여 있어 저장소 삭제·다른 기기에서는 세션을 이어 할 수 없음(계정 연결은 MVP 범위 밖). 질문 판정·힌트·제출은 STEP 08~10.
+
+## STEP 08 결과 (2026-10-30)
+- API: `POST /api/sessions/:id/questions`. 흐름은 예약(짧은 트랜잭션) → 판정(트랜잭션 밖) → 확정 또는 해제(별도 트랜잭션), 만료 lease는 다음 요청이 회수(ADR-020).
+- 서버: `src/server/ai/{judge,judge-prompt,mock-judge,anthropic-judge,get-judge,regression}.ts`, `src/server/game/ask-question.ts`, `src/server/repos/question-requests-repo.ts`, `parseAiEnv`. 추가 패키지 @anthropic-ai/sdk 1.3.0.
+- 화면: 플레이 입력 연결, 판정 중 표시(입력 유지·중복 전송 차단), 실패 시 입력 유지·같은 requestId로 재시도, 질문 수 갱신.
+- 도구: `pnpm ai:regression <caseId> [--real]`. 기본은 mock, `--real`일 때만 실제 호출.
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 169/169 (+24: 프롬프트 비밀 제외·구분자 탈출 방지, 단서 검증, mock, 실제 SDK + 가짜 HTTP로 요청 형식·거부·잘못된 출력·500·429·401·타임아웃, 회귀 러너, AI 환경 설정, 입력창 판정 중 상태) |
+| integration | `pnpm test:integration` | 185/185 (+37: 판정·저장·카운트, 비밀 비전달·비노출, requestId 재전송·동시 전송, 동시 다른 질문 409, 실패 6종 미차감·lease 해제, 재시도, 만료 lease 회수, lease 탈취, 판정 중 종료, 비밀 누락, 토큰·소유권·입력·200자·40회·종료 상태) |
+| 변이 확인 | 확정 시 lease 검사·예약 시 진행 중 lease 거부·완료 캐시를 각각 제거 | 각각 1·2·3건 실패로 탐지, 복원 |
+| e2e | `pnpm test:e2e` | 79/79 (+3, 미연결 안내 테스트 1건을 실제 판정 흐름으로 교체: 판정·카운트·새로고침 유지(데스크톱+모바일), 실패 시 입력 유지·같은 requestId 재시도, 응답에 비밀·clueId 없음) |
+| 번들 | `pnpm check:bundle` | 통과(E2E webServer에서 실행). SDK·판정 프롬프트 탐지 규칙 추가 |
+| 비밀 스캔 | 변경분 패턴 검색 | 키 패턴 없음 |
+| mock 회귀 | `pnpm ai:regression paid-but-took-nothing` | 11/26. mock은 표현이 같을 때만 맞추므로 품질 지표가 아니며 실패가 정상 |
+| **실제 Claude API 호출** | `pnpm ai:regression <caseId> --real` | **미실행**(비용 발생, 사용자 승인 필요) |
+
+수용 기준 상태: 동의어·부정 질문의 **의미 판정 품질은 미검증**이다. 테스트는 러너가 뒤집히지 않은 부정 판정을 잡아내는지까지만 확인한다.
+남은 위험: (1) 레이트 리밋·일일 비용 상한은 STEP 11 — 그 전에는 공개 환경에서 `AI_PROVIDER=anthropic`을 켜면 안 됨(세션 40회 상한만 있음). (2) 실제 모델의 구조화 출력·프롬프트 캐시 적중·지연시간 미확인. (3) 다른 탭에서 사건이 끝나면 새로고침 전까지 화면은 입력창을 유지하고 409 안내만 표시.

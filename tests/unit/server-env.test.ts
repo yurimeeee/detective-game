@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseServerEnv } from "@/server/env";
+import { DEFAULT_JUDGE_MODEL, parseAiEnv, parseServerEnv } from "@/server/env";
 
 const FAKE_KEY = "-----BEGIN PRIVATE KEY-----\\nFAKEKEYDATA\\n-----END PRIVATE KEY-----\\n";
 
@@ -65,5 +65,24 @@ describe("parseServerEnv", () => {
       expect(String(error)).not.toContain("FAKEKEYDATA");
       expect(String(error)).not.toContain("not-an-email");
     }
+  });
+});
+
+describe("parseAiEnv", () => {
+  it("defaults to the free mock", () => {
+    expect(parseAiEnv({})).toMatchObject({ provider: "mock", judgeModel: DEFAULT_JUDGE_MODEL });
+  });
+  it("requires a key for the real provider and never echoes values", () => {
+    expect(() => parseAiEnv({ AI_PROVIDER: "anthropic" })).toThrow(/ANTHROPIC_API_KEY is required/);
+    expect(parseAiEnv({ AI_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "k" }).provider).toBe(
+      "anthropic",
+    );
+  });
+  it("refuses the mock judge in production", () => {
+    expect(() => parseAiEnv({ VERCEL_ENV: "production" })).toThrow(/mock is not allowed/);
+    expect(() => parseAiEnv({ APP_ENV: "production", AI_PROVIDER: "mock" })).toThrow();
+  });
+  it("rejects an unknown provider", () => {
+    expect(() => parseAiEnv({ AI_PROVIDER: "other" })).toThrow(/Invalid AI environment/);
   });
 });

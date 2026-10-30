@@ -10,13 +10,13 @@ import { PlayStatus } from "@/components/play/play-status";
 import { QuestionComposer } from "@/components/play/question-composer";
 import { SessionEnded } from "@/components/play/session-ended";
 import { Button } from "@/components/ui/button";
-import { fetchOlderQuestions } from "@/features/session/session-api";
-import { apiErrorMessage } from "@/lib/api-client";
+import { askQuestion, fetchOlderQuestions } from "@/features/session/session-api";
+import { apiErrorMessage, newRequestId } from "@/lib/api-client";
 import { QUESTION_LIMIT, isTerminalStatus, type SessionView } from "@/shared/game";
 
 /**
  * 플레이 화면. 데스크톱(lg 이상)은 사건 패널 + 대화 2패널, 모바일은 1컬럼에 입력창 하단 고정(ADR-013).
- * 질문 판정(STEP 08)·힌트(STEP 09)·제출(STEP 10)은 아직 연결되지 않았다.
+ * 힌트(STEP 09)·제출(STEP 10)은 아직 연결되지 않았다.
  */
 export function PlayScreen({ view }: { view: SessionView }) {
   const { session, case: caseSummary } = view;
@@ -24,6 +24,9 @@ export function PlayScreen({ view }: { view: SessionView }) {
   const [questions, setQuestions] = useState(view.questions);
   const [nextCursor, setNextCursor] = useState(view.nextCursor);
   const [loadingOlder, setLoadingOlder] = useState(false);
+  const [questionCount, setQuestionCount] = useState(session.questionCount);
+  // 실패 후 같은 질문을 다시 보내면 같은 requestId를 쓴다(응답만 유실된 경우 재판정·중복 차감 방지).
+  const unsent = useRef<{ text: string; requestId: string } | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   // 이전 기록을 앞에 붙일 때 보던 위치를 유지하기 위한 스크롤 기준점
   const anchor = useRef<{ height: number; top: number } | null>(null);
@@ -63,9 +66,21 @@ export function PlayScreen({ view }: { view: SessionView }) {
     toast.info("아직 연결되지 않은 기능입니다.");
   }
 
-  function handleQuestion() {
-    toast.info("질문 판정은 아직 연결되지 않았습니다.");
-    return false;
+  async function handleQuestion(text: string) {
+    const requestId = unsent.current?.text === text ? unsent.current.requestId : newRequestId();
+    unsent.current = { text, requestId };
+    try {
+      const answer = await askQuestion(authFetch, session.id, text, requestId);
+      unsent.current = null;
+      setQuestions((prev) =>
+        prev.some((q) => q.id === answer.question.id) ? prev : [...prev, answer.question],
+      );
+      setQuestionCount(answer.questionCount);
+      return true;
+    } catch (error) {
+      toast.error(apiErrorMessage(error));
+      return false;
+    }
   }
 
   const ended = isTerminalStatus(session.status) ? session.status : null;
@@ -101,7 +116,7 @@ export function PlayScreen({ view }: { view: SessionView }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2">
           <PlayStatus
-            questionCount={session.questionCount}
+            questionCount={questionCount}
             hintLevel={session.hintLevel}
             attemptCount={session.attemptCount}
           />
@@ -133,10 +148,7 @@ export function PlayScreen({ view }: { view: SessionView }) {
               </Button>
             </div>
           ) : null}
-          <MessageList
-            messages={questions}
-            startNumber={session.questionCount - questions.length + 1}
-          />
+          <MessageList messages={questions} startNumber={questionCount - questions.length + 1} />
         </div>
 
         <div className="sticky bottom-0 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,var(--safe-bottom))] lg:rounded-b-xl">
@@ -145,7 +157,7 @@ export function PlayScreen({ view }: { view: SessionView }) {
           ) : (
             <QuestionComposer
               onSubmit={handleQuestion}
-              disabled={session.questionCount >= QUESTION_LIMIT}
+              disabled={questionCount >= QUESTION_LIMIT}
               disabledReason="질문 횟수를 모두 사용했습니다. 힌트나 추리 제출을 이용하세요."
             />
           )}

@@ -48,8 +48,11 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 레이트 리밋: 외부 저장소 없이 Firestore `rateLimits/{uid}_{window}` 카운터(고정 윈도우). 비용 상한은 일일 전역 AI 호출 카운터.
 - clueId 응답: 클라이언트에 clueId를 내리면 단서 개수·ID 구조가 유추될 수 있음 → 응답에는 `isKeyClue: boolean`만 포함(API_SPEC 반영).
 
-## ADR-008 AI 모델 선택 — Proposed (STEP 08에서 확정)
-- 제안: 질문 판정은 비용/지연을 고려해 Haiku급, 채점은 정확도 우선 Sonnet급. 실제 모델 ID·가격은 STEP 08에서 최신 문서 확인 후 확정. 개발/CI는 mock adapter만 사용하며 실제 API 호출은 사용자 승인 후 소액 스모크로만.
+## ADR-008 AI 모델 선택 — 판정 Accepted, 채점 Proposed (2026-10-30)
+- 제안: 질문 판정은 비용/지연을 고려해 Haiku급, 채점은 정확도 우선 Sonnet급. 개발/CI는 mock adapter만 사용하며 실제 API 호출은 사용자 승인 후 소액 스모크로만.
+- 판정 확정(STEP 08): `claude-haiku-5-5`(입력 $0.10 / 출력 $0.50 per MTok, 2026-10 기준), `AI_JUDGE_MODEL`로 교체 가능. 실제 품질 측정 전 잠정값이며 회귀 실측에서 부족하면 올린다.
+- 이 모델은 `temperature`를 받지 않는다(400). 계획했던 "temperature 0"은 구조화 출력 + `effort: low` + 지침으로 대체한다. 같은 질문의 판정 일관성은 회귀 실측으로 확인해야 한다.
+- 채점 모델은 STEP 10에서 확정.
 
 ## ADR-009 단계별 커밋 — Accepted (2026-10-30)
 - 결정: 각 STEP 검증 완료 후 `main`에 로컬 커밋 1개 이상(`[STEP NN] ...`). push는 사용자 요청 시에만.
@@ -133,3 +136,16 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 진행 중 사건이 비공개로 바뀌어도 이미 시작한 세션은 열람 가능(공개 정보만, `getCaseSummaryForSession`).
 - 질문 기록 영역은 실제 스크롤이 생기므로 `tabIndex=0`(axe `scrollable-region-focusable`, 키보드 스크롤).
 - 클라이언트 연결 끊김(새로고침 중 요청)은 499 + 경고 로그. INTERNAL 오류로 기록하지 않는다.
+
+## ADR-020 질문 판정 엔진 — Accepted (2026-10-30)
+- 동시성(불변조건 4·5): 예약 트랜잭션이 세션 `inFlight`(60초 lease)와 `requests/{requestId}` PENDING을 쓰고, 판정은 트랜잭션 밖에서 하며, 확정 트랜잭션이 lease가 여전히 이 요청의 것인지 확인한다. 세션 `version` 일치는 요구하지 않는다: 판정 중 힌트 공개처럼 무관한 쓰기가 version을 올려도 판정을 버리지 않기 위해서다.
+- 멱등성: DONE이면 저장된 응답 반환(세션이 끝난 뒤에도). 같은 requestId에 다른 질문이면 400(내용 지문 비교). 질문 문서 ID를 requestId로 고정해 이중 저장을 차단. FAILED는 같은 requestId로 재시도 가능.
+- 실패: 예약을 풀고 카운트하지 않는다(ADR-006). 해제도 실패하면 lease 만료로 복구. 판정 중 세션이 끝나면 카운트 없이 409.
+- 클라이언트 연결 끊김: 판정을 취소하지 않고 끝까지 저장한다. 이미 비용을 낸 결과를 재시도가 그대로 받도록 하기 위해서다. 화면은 실패한 질문을 다시 보낼 때 같은 requestId를 쓴다.
+- 비밀 격리(불변조건 9): 모델에 진상·힌트·루브릭을 보내지 않고, 모델 출력은 `{verdict, clueId}`만 받는다. 공개 문구는 서버 고정 문구(`VERDICT_MESSAGES`)다. `prompts/AI-JUDGE.md`의 `message`·`isKeyClue` 출력을 제거했다. 대가로 답변이 단조롭고 CLARIFY가 무엇이 모호한지 말해 주지 못한다. 문구를 모델에 맡기려면 출력 유출 필터를 먼저 설계해야 한다.
+- 문구는 명제 기준(ADR-017): "돈을 내지 않았나요?"에 "아니요, 질문하신 내용은 사실이 아닙니다."
+- 인젝션: 플레이어 입력은 사용자 메시지의 구분 태그 안에 이스케이프해 넣고, 지침은 입력을 데이터로 취급하도록 규정한다. 위 격리 덕분에 인젝션이 성공해도 판정이 틀릴 뿐 비밀은 나가지 않는다.
+- 모델이 거부(refusal)하면 400 + 표현 변경 안내, 미차감. 그 외 판정 실패는 503, 미차감.
+- 제공자 선택: `AI_PROVIDER` 기본 mock. anthropic은 키 필수, 운영 배포에서 mock은 기동 거부(가짜 판정 공개 방지).
+- 호출 기록: 추적 ID·세션·모델·판정·토큰(입력/출력/캐시)·지연시간만 로그. 질문·사건 내용은 남기지 않는다. 금액 계산은 하지 않는다(가격표 중복 방지).
+- 레이트 리밋·일일 비용 상한은 STEP 11(prompts/11). 그때까지 공개 환경에서 실제 제공자를 켜지 않는다.

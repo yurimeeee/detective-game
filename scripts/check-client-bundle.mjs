@@ -20,6 +20,8 @@ const FORBIDDEN = [
   { label: "server schema (case-docs)", pattern: /rubric points must sum to 100/ },
   { label: "server env (env.ts)", pattern: /required outside the emulator/ },
   { label: "server repo (sessions)", pattern: /session owned by another user/ },
+  { label: "anthropic sdk", pattern: /@anthropic-ai\/sdk|api\.anthropic\.com/ },
+  { label: "judge prompt", pattern: /MIGUNG_JUDGE_PROMPT/ },
 ];
 
 function* walk(dir) {

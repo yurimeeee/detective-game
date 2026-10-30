@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PLAY_URL, addQuestions, adminDb, startCase } from "./helpers";
-import { E2E_CASES } from "./seed-data";
+import { E2E_CASES, E2E_SECRET_MARKER } from "./seed-data";
 
 const [ALPHA] = E2E_CASES;
 
@@ -62,17 +62,80 @@ test.describe("game session", () => {
     await expect(log.getByText("기록된 답변 11", { exact: true })).toBeInViewport();
   });
 
-  test("question sending is not connected yet and keeps the typed text", async ({ page }) => {
+  test("a question is judged, counted and survives reload @mobile", async ({ page }) => {
+    await startCase(page);
+    const log = page.getByRole("log", { name: "질문 기록" });
+    const input = page.getByRole("textbox", { name: "질문 입력" });
+
+    // 시드 사건의 질문 예제와 같은 표현 → mock 판정 YES + 핵심 단서
+    await expect(async () => {
+      await input.fill("질문?");
+      await input.press("Enter");
+      await expect(log.getByText("네, 질문하신 내용은 사실입니다.")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await expect(log.getByText("핵심 단서")).toHaveCount(1);
+    await expect(input).toHaveValue("");
+    await expect(page.getByText("1/40")).toBeVisible();
+
+    await input.fill("예제에 없는 질문인가요?");
+    await input.press("Enter");
+    await expect(log.getByText("확정된 사실만으로는 알 수 없습니다.")).toBeVisible();
+    await expect(page.getByText("2/40")).toBeVisible();
+
+    await page.reload();
+    await expect(log.getByText("예제에 없는 질문인가요?")).toBeVisible();
+    await expect(page.getByText("2/40")).toBeVisible();
+  });
+
+  test("a failed judgment keeps the text and retries with the same requestId", async ({ page }) => {
     await startCase(page);
     const input = page.getByRole("textbox", { name: "질문 입력" });
-    await expect(async () => {
-      await input.fill("아직 판정 안 되는 질문");
-      await input.press("Enter");
-      await expect(page.getByText("질문 판정은 아직 연결되지 않았습니다.")).toBeVisible({
-        timeout: 1000,
+    const bodies: { requestId: string }[] = [];
+    let failNext = true;
+    await page.route("**/api/sessions/*/questions", async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      bodies.push(route.request().postDataJSON());
+      if (!failNext) return route.continue();
+      failNext = false;
+      await route.fulfill({
+        status: 503,
+        json: { code: "UNAVAILABLE", message: "판정을 완료하지 못했습니다.", requestId: "trace" },
       });
+    });
+
+    await expect(async () => {
+      await input.fill("실패 후 재시도할 질문");
+      await input.press("Enter");
+      await expect(page.getByText("판정을 완료하지 못했습니다.")).toBeVisible({ timeout: 1000 });
     }).toPass();
-    await expect(input).toHaveValue("아직 판정 안 되는 질문");
+    await expect(input).toHaveValue("실패 후 재시도할 질문");
+    await expect(page.getByText("0/40")).toBeVisible();
+
+    await input.press("Enter");
+    await expect(
+      page.getByRole("log", { name: "질문 기록" }).getByText("실패 후 재시도할 질문"),
+    ).toBeVisible();
+    await expect(page.getByText("1/40")).toBeVisible();
+    expect(bodies).toHaveLength(2);
+    expect(bodies[1].requestId).toBe(bodies[0].requestId);
+  });
+
+  test("the answer payload has no secret or clue id", async ({ page }) => {
+    const sessionId = await startCase(page);
+    const input = page.getByRole("textbox", { name: "질문 입력" });
+    const response = page.waitForResponse(
+      (r) =>
+        r.url().endsWith(`/api/sessions/${sessionId}/questions`) && r.request().method() === "POST",
+    );
+    await expect(async () => {
+      await input.fill("질문?");
+      await input.press("Enter");
+      await expect(page.getByText("1/40")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    const text = await (await response).text();
+    expect(text).not.toContain(E2E_SECRET_MARKER);
+    expect(text).not.toContain("clueId");
+    expect(text).not.toContain('"C1"');
   });
 
   test("an ended session shows result CTA and the case starts fresh", async ({ page }) => {

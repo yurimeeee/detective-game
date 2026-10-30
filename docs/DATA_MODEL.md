@@ -17,11 +17,11 @@ Firestore 클라이언트 접근은 전부 거부(ADR-003). 모든 읽기·쓰�
 `users/{uid}` — createdAt, lastPlayedAt, displayName?(≤40). 세션 시작 시 생성·갱신.
 `users/{uid}/activeSessions/{caseId}` — sessionId, createdAt — 사용자+사건당 진행 세션 포인터(ADR-019). 시작 트랜잭션만 읽고 쓴다. 가리키는 세션이 종료·만료되면 다음 시작 때 교체(별도 삭제 없음).
 `gameSessions/{sessionId}` — userId, caseId, caseVersion, status, questionCount(0–40), hintLevel(0–3), attemptCount(0–3), score?(0–100, 최고점), startedAt, lastActivityAt, completedAt?, inFlight?{requestId,kind:question|submit,expiresAt}, **version**(낙관적 동시성: 서버 쓰기마다 +1).
-`gameSessions/{id}/questions/{qid}` — requestId, text(1–200, trim), verdict, message(≤500), clueId?, createdAt.
+`gameSessions/{id}/questions/{qid}` — (qid = requestId, 이중 저장 차단) requestId, text(1–200, trim), verdict, message(≤500), clueId?, createdAt.
 `gameSessions/{id}/attempts/{aid}` — requestId, answer(1–2000), criteriaResults[{criterionId,met,rationale}], score, passed, feedback(≤1000), createdAt.
-`gameSessions/{id}/requests/{requestId}` — kind(start|question|hint|submit|give-up), status(PENDING|DONE|FAILED), response?(공개 가능한 응답 본문만), createdAt, updatedAt — 멱등성 캐시(ADR-007).
+`gameSessions/{id}/requests/{requestId}` — kind(start|question|hint|submit|give-up), status(PENDING|DONE|FAILED), fingerprint?(요청 내용 지문: 같은 ID로 다른 내용 거부), response?(공개 가능한 응답 본문만), createdAt, updatedAt — 멱등성 캐시(ADR-007).
 `gameSessions/{id}/notes/main` — body(≤5,000자), updatedAt — 개인 노트, AI 질문과 분리(ADR-007).
-`rateLimits/{uid}_{window}` — count, expiresAt — 고정 윈도우 레이트 리밋(STEP 08/11).
+`rateLimits/{uid}_{window}` — count, expiresAt — 고정 윈도우 레이트 리밋(STEP 11).
 
 ## Public views (클라이언트 전송)
 - `PublicSession`: id, caseId, status, questionCount, hintLevel, attemptCount, startedAt, lastActivityAt, completedAt? (ISO). userId·inFlight·version·score 내부값 제외.

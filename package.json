@@ -18,9 +18,11 @@
     "check:bundle": "node scripts/check-client-bundle.mjs",
     "cases:validate": "tsx --conditions=react-server scripts/cases/validate.ts",
     "cases:seed": "tsx --conditions=react-server scripts/cases/seed.ts",
-    "cases:new": "tsx --conditions=react-server scripts/cases/new.ts"
+    "cases:new": "tsx --conditions=react-server scripts/cases/new.ts",
+    "ai:regression": "tsx --conditions=react-server scripts/ai/regression.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0",
     "@base-ui/react": "1.9.0",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.0",
