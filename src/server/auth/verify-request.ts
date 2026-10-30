@@ -2,6 +2,7 @@ import "server-only";
 
 import type { DecodedIdToken } from "firebase-admin/auth";
 
+import { enforceAppCheck } from "@/server/auth/app-check";
 import { getAdminAuth } from "@/server/firebase-admin";
 import { ApiError } from "@/server/http/api-error";
 
@@ -40,6 +41,8 @@ export async function verifyRequestAuth(
     const code = (error as { code?: string } | null)?.code ?? "unknown";
     throw new ApiError("UNAUTHENTICATED", undefined, `token rejected (${code})`);
   }
+
+  await enforceAppCheck(request);
 
   return { uid: decoded.uid, isAnonymous: decoded.firebase?.sign_in_provider === "anonymous" };
 }

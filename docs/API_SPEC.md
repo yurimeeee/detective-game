@@ -1,7 +1,10 @@
 # API contract
 All mutating endpoints require Firebase ID Token in Authorization Bearer header, Zod input, rate limits, ownership checks, consistent error shape {code,message,requestId}.
 Errors: 401 UNAUTHENTICATED(누락·형식 오류·만료·변조 토큰 모두 동일), 400 INVALID_ARGUMENT, 403 FORBIDDEN, 404 NOT_FOUND, 409 CONFLICT, 429 RATE_LIMITED(`Retry-After` 초 포함), 500 INTERNAL(원문 비노출), 503 UNAVAILABLE(AI 실패 또는 전역 AI 상한 소진. 상한 소진은 `Retry-After` 포함). All API responses `cache-control: no-store`. 클라이언트가 연결을 끊은 요청은 499(서버 오류로 기록하지 않음). Optional `X-Request-Id` header ([A-Za-z0-9_-]{8,64}) is echoed as the trace id; otherwise the server generates one.
-Rate limits(ADR-023, 사용자별 분당): POST /sessions 10, POST /questions 30, POST /hints 20, PUT /notes 60, POST /submit 10, POST /give-up 10. 인증 직후 검사하므로 잘못된 본문도 횟수에 포함되고, 저장된 응답을 돌려주는 재전송도 포함된다. 실제 AI 호출 예산(하루): 사용자별 판정 300·채점 30(429), 전역 기본 판정 2000·채점 200(503, `AI_DAILY_JUDGE_LIMIT`·`AI_DAILY_GRADE_LIMIT`, 0이면 차단). 예산에 막힌 요청은 질문·제출 횟수를 차감하지 않으며 같은 requestId로 다시 보낼 수 있다.
+Rate limits(ADR-023, 사용자별 분당): POST /sessions 10, POST /questions 30, POST /hints 20, PUT /notes 60, POST /submit 10, POST /give-up 10, POST /feedback 5. 인증 직후 검사하므로 잘못된 본문도 횟수에 포함되고, 저장된 응답을 돌려주는 재전송도 포함된다. 실제 AI 호출 예산(하루): 사용자별 판정 300·채점 30(429), 전역 기본 판정 2000·채점 200(503, `AI_DAILY_JUDGE_LIMIT`·`AI_DAILY_GRADE_LIMIT`, 0이면 차단). 예산에 막힌 요청은 질문·제출 횟수를 차감하지 않으며 같은 requestId로 다시 보낼 수 있다.
+App Check(ADR-024): `APP_CHECK_ENFORCE=true`이면 인증 API는 `X-Firebase-AppCheck` 헤더를 요구한다. 없거나 거부되면 403 FORBIDDEN. 기본은 꺼짐.
+POST /api/sessions/:id/feedback {requestId,category,message} → 201 {ok:true} (STEP 12, ADR-024)
+  - category: JUDGMENT|GRADING|CONTENT|BUG|OTHER. message는 공백 제거 후 1–1000자. 세션 상태와 무관하게 소유자만. 같은 requestId는 한 건만 저장.
 GET /api/me → {uid,isAnonymous} (auth check, STEP 03)
 GET /api/cases?genre=&difficulty=&sort= → {cases: PublicCaseSummary[]} (인증 불필요, STEP 06)
   - genre: mystery|crime|horror|everyday, difficulty: easy|medium|hard, sort: recommended(기본, sortOrder)|easy-first|short-first. 빈 값 = 전체. 알 수 없는 값·같은 키 반복 → 400 INVALID_ARGUMENT. 무관한 키는 무시.

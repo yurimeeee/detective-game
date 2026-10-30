@@ -17,6 +17,7 @@ export const COLLECTIONS = {
   notes: "notes",
   requests: "requests",
   rateLimits: "rateLimits",
+  feedback: "feedback",
 } as const;
 
 /** Firestore Timestamp를 Date로 재귀 변환한다(스키마는 Date 기준). */

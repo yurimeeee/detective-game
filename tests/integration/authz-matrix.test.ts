@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET as listMine } from "@/app/api/me/sessions/route";
 import { GET as activeSession } from "@/app/api/me/sessions/active/route";
+import { POST as sendFeedback } from "@/app/api/sessions/[sessionId]/feedback/route";
 import { POST as giveUp } from "@/app/api/sessions/[sessionId]/give-up/route";
 import { GET as listHints, POST as revealHint } from "@/app/api/sessions/[sessionId]/hints/route";
 import { GET as getNote, PUT as saveNote } from "@/app/api/sessions/[sessionId]/notes/route";
@@ -97,6 +98,14 @@ const ROUTES: Route[] = [
     body: () => ({ requestId: newRequestId() }),
   },
   { name: "result", method: "GET", path: "/result", handler: getResult },
+  {
+    name: "feedback",
+    method: "POST",
+    path: "/feedback",
+    scope: "feedback",
+    handler: sendFeedback,
+    body: () => ({ category: "BUG", message: "의견", requestId: newRequestId() }),
+  },
 ];
 
 function call(route: Route, sessionId: string, token: string | null, authorization?: string) {
@@ -332,6 +341,59 @@ describe("secrets while a session is in progress", () => {
       expect(logged).not.toContain(text);
     }
     for (const marker of MARKERS) expect(logged).not.toContain(marker);
+  });
+});
+
+describe("feedback", () => {
+  const send = (token: string, sessionId: string, body: object) =>
+    sendFeedback(
+      new Request(`http://localhost/api/sessions/${sessionId}/feedback`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+      }),
+      { params: Promise.resolve({ sessionId }) },
+    );
+  const docs = async () => (await db().collection("feedback").get()).docs;
+
+  it("stores the message with its session context, and works after the session ended", async () => {
+    const { uid, token, sessionId } = await setup();
+    await db().doc(`gameSessions/${sessionId}`).update({ status: "GAVE_UP" });
+    const res = await send(token, sessionId, {
+      category: "JUDGMENT",
+      message: "  판정이 이상해요  ",
+      requestId: newRequestId(),
+    });
+    expect(res.status).toBe(201);
+    const [doc] = await docs();
+    expect(doc.data()).toMatchObject({
+      userId: uid,
+      sessionId,
+      caseId: "case-a",
+      caseVersion: 1,
+      category: "JUDGMENT",
+      message: "판정이 이상해요",
+    });
+    expect(vi.mocked(console.warn).mock.calls.flat().join(" ")).not.toContain("판정이 이상해요");
+  });
+
+  it("a repeated requestId stores one document", async () => {
+    const { token, sessionId } = await setup();
+    const body = { category: "BUG", message: "오류", requestId: newRequestId() };
+    expect((await send(token, sessionId, body)).status).toBe(201);
+    expect((await send(token, sessionId, body)).status).toBe(201);
+    expect(await docs()).toHaveLength(1);
+  });
+
+  it.each([
+    ["an unknown category", { category: "NOPE", message: "오류" }],
+    ["a blank message", { category: "BUG", message: "   " }],
+    ["a message over the limit", { category: "BUG", message: "가".repeat(1001) }],
+  ])("rejects %s", async (_name, body) => {
+    const { token, sessionId } = await setup();
+    const res = await send(token, sessionId, { ...body, requestId: newRequestId() });
+    expect(res.status).toBe(400);
+    expect(await docs()).toHaveLength(0);
   });
 });
 

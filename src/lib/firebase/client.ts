@@ -13,7 +13,7 @@ import { readClientEnv } from "@/lib/firebase/client-env";
 // Firestore 클라이언트 SDK는 사용하지 않는다(ADR-003: 모든 데이터 접근은 서버 API 경유).
 let authInstance: Auth | undefined;
 
-function getClientApp(): FirebaseApp {
+export function getClientApp(): FirebaseApp {
   if (getApps().length > 0) return getApp();
   const env = readClientEnv();
   return initializeApp({

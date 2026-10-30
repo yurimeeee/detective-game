@@ -19,6 +19,8 @@
     "cases:validate": "tsx --conditions=react-server scripts/cases/validate.ts",
     "cases:seed": "tsx --conditions=react-server scripts/cases/seed.ts",
     "cases:new": "tsx --conditions=react-server scripts/cases/new.ts",
+    "release:check": "tsx --conditions=react-server scripts/release/check.ts",
+    "smoke:deploy": "node scripts/release/smoke.mjs",
     "ai:regression": "tsx --conditions=react-server scripts/ai/regression.ts"
   },
   "dependencies": {

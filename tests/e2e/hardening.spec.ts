@@ -1,3 +1,7 @@
+import { execFile } from "node:child_process";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -198,5 +202,81 @@ test.describe("accessibility of dialogs", () => {
       .click();
     await expect(page.getByRole("alertdialog")).toBeHidden();
     await expect(trigger).toBeFocused();
+  });
+});
+
+test.describe("beta feedback", () => {
+  test("a player can send feedback while playing and from the result @mobile", async ({ page }) => {
+    const sessionId = await startCase(page);
+    // 모바일은 접힌 사건 패널 안에 있다.
+    const expand = page.getByText("사건 보기");
+    if (await expand.isVisible()) await expand.click();
+    const open = page.getByRole("button", { name: "의견 보내기" }).locator("visible=true");
+    await expect(async () => {
+      await open.click({ timeout: 1000 });
+      await expect(page.getByRole("dialog", { name: "의견 보내기" })).toBeVisible({
+        timeout: 1000,
+      });
+    }).toPass();
+    const sheet = page.getByRole("dialog", { name: "의견 보내기" });
+    await expectNoAxeViolations(page);
+    await expect(sheet.getByRole("button", { name: "보내기" })).toBeDisabled();
+    await sheet.getByRole("radio", { name: "화면·오류" }).check();
+    await sheet.getByRole("textbox", { name: "내용" }).fill("베타 의견입니다");
+    await sheet.getByRole("button", { name: "보내기" }).click();
+    await expect(page.getByText("보내 주셔서 감사합니다.")).toBeVisible();
+    await expect(sheet).toBeHidden();
+
+    await expect
+      .poll(async () => {
+        const docs = await adminDb()
+          .collection("feedback")
+          .where("sessionId", "==", sessionId)
+          .get();
+        return docs.docs.map((d) => [d.get("category"), d.get("message")]);
+      })
+      .toEqual([["BUG", "베타 의견입니다"]]);
+
+    await adminDb().doc(`gameSessions/${sessionId}`).update({ status: "GAVE_UP" });
+    await page.goto(`/result/${sessionId}`);
+    await expect(page.getByRole("button", { name: "의견 보내기" })).toBeVisible();
+  });
+});
+
+test.describe("deploy smoke script", () => {
+  const smoke = (url: string, ...flags: string[]) =>
+    new Promise<{ code: number; output: string }>((resolve) => {
+      execFile("node", ["scripts/release/smoke.mjs", url, ...flags], (error, stdout) => {
+        resolve({ code: error ? Number(error.code) : 0, output: stdout });
+      });
+    });
+
+  test("passes against this production build", async ({ baseURL }) => {
+    const { code, output } = await smoke(baseURL!);
+    expect(output).toContain("결과: 통과");
+    expect(code).toBe(0);
+  });
+
+  test("fails when too few cases are public", async ({ baseURL }) => {
+    const { code, output } = await smoke(baseURL!, "--min-cases=999");
+    expect(output).toContain("실패 공개 사건 999개 이상");
+    expect(code).toBe(1);
+  });
+
+  test("fails against a server without the protections", async () => {
+    const server = createServer((_req, res) => {
+      res.writeHead(200, { "content-type": "application/json", "x-powered-by": "x" });
+      res.end(JSON.stringify({ cases: [{ solution: "유출" }] }));
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    try {
+      const { code, output } = await smoke(`http://127.0.0.1:${port}`);
+      expect(code).toBe(1);
+      expect(output).toContain("실패 /api/cases에 solution 없음");
+      expect(output).toContain("실패 토큰 없는 POST /api/sessions 401");
+    } finally {
+      server.close();
+    }
   });
 });

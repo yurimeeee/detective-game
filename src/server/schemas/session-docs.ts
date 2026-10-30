@@ -5,6 +5,8 @@ import { z } from "zod";
 import { CaseIdSchema, DocIdSchema, RequestIdSchema } from "@/shared/ids";
 import {
   AnswerTextSchema,
+  FeedbackCategorySchema,
+  FeedbackMessageSchema,
   HINT_LEVELS,
   NoteBodySchema,
   QUESTION_LIMIT,
@@ -92,10 +94,21 @@ export type AttemptDoc = z.infer<typeof AttemptDocSchema>;
 
 /** `gameSessions/{id}/notes/main` */
 export const NoteDocSchema = z.object({ body: NoteBodySchema, updatedAt: z.date() });
+export type NoteDoc = z.infer<typeof NoteDocSchema>;
+
+/** feedback/{sessionId}_{requestId}. 플레이어가 쓴 글이며 서버 전용이다. */
+export const FeedbackDocSchema = z.object({
+  userId: z.string().min(1),
+  sessionId: z.string().min(1),
+  caseId: z.string().min(1),
+  caseVersion: z.number().int().min(1),
+  category: FeedbackCategorySchema,
+  message: FeedbackMessageSchema,
+  createdAt: z.date(),
+});
 
 /** rateLimits/{key}_{window}. expiresAt은 TTL 정책 대상이다. */
 export const RateLimitDocSchema = z.object({ count: z.number().int().min(0), expiresAt: z.date() });
-export type NoteDoc = z.infer<typeof NoteDocSchema>;
 
 export const REQUEST_KINDS = ["start", "question", "hint", "submit", "give-up"] as const;
 

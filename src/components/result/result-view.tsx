@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SESSION_STATUS_LABELS, type SessionResult } from "@/shared/game";
@@ -108,6 +109,7 @@ export function ResultView({ result }: { result: SessionResult }) {
         >
           내 기록
         </Link>
+        <FeedbackButton sessionId={session.id} />
       </div>
     </>
   );

@@ -20,6 +20,7 @@ export const REQUEST_LIMITS = {
   note: 60,
   submit: 10,
   giveUp: 10,
+  feedback: 5,
 } as const;
 
 export type RequestScope = keyof typeof REQUEST_LIMITS;

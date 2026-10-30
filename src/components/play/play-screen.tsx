@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { useAuth } from "@/components/auth/auth-provider";
+import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { CasePanel } from "@/components/play/case-panel";
 import { GiveUpButton } from "@/components/play/give-up-button";
 import { HintsPanel } from "@/components/play/hints-panel";
@@ -145,8 +146,9 @@ export function PlayScreen({
               접기
             </span>
           </summary>
-          <div className="pt-3">
+          <div className="flex flex-col items-start gap-2 pt-3">
             <CasePanel caseSummary={caseSummary} />
+            <FeedbackButton sessionId={session.id} />
           </div>
         </details>
         <div className="hidden lg:block">
@@ -160,6 +162,7 @@ export function PlayScreen({
               <h2 className="text-sm font-semibold">추리 노트</h2>
               {notePanel}
             </section>
+            <FeedbackButton sessionId={session.id} />
           </div>
         </div>
       </aside>

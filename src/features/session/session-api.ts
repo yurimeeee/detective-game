@@ -13,6 +13,8 @@ import {
   SessionViewSchema,
   StartSessionResponseSchema,
   SubmitAnswerResponseSchema,
+  SubmitFeedbackResponseSchema,
+  type SubmitFeedbackBody,
 } from "@/shared/game";
 
 /** AuthProvider의 authFetch(Bearer 토큰 자동 첨부). */
@@ -160,4 +162,16 @@ export function fetchSessionResult(authFetch: AuthFetch, sessionId: string) {
 
 export function fetchSessionRecords(authFetch: AuthFetch) {
   return requestJson(() => authFetch("/api/me/sessions"), SessionListResponseSchema);
+}
+
+export function submitFeedback(authFetch: AuthFetch, sessionId: string, body: SubmitFeedbackBody) {
+  return requestJson(
+    () =>
+      authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/feedback`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    SubmitFeedbackResponseSchema,
+  );
 }

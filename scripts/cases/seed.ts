@@ -1,22 +1,21 @@
-// 사용법: pnpm cases:seed   — APPROVED 사건만 Firestore 에뮬레이터에 멱등 업로드한다.
-// 실제 Firebase 프로젝트 대상 시드는 STEP 12에서 사용자 명시 승인 후 별도 활성화한다.
+// 사용법: pnpm cases:seed   — APPROVED 사건만 Firestore에 멱등 업로드한다. 기본 대상은 에뮬레이터.
+// 실제 프로젝트: pnpm cases:seed --confirm-project=<프로젝트 ID> (사용자 승인 후에만 실행, docs/RELEASE.md)
 import { seedCases } from "@/server/content/seed-cases";
 import { getAdminDb } from "@/server/firebase-admin";
 
 import { loadBundles } from "./load";
+import { resolveSeedTarget } from "./seed-target";
 
-if (!process.env.FIRESTORE_EMULATOR_HOST) {
+const target = resolveSeedTarget(process.env, process.argv.slice(2));
+if ("error" in target) {
+  console.error(`[cases:seed] ${target.error}`);
   console.error(
-    "[cases:seed] FIRESTORE_EMULATOR_HOST가 없습니다. 에뮬레이터 대상으로만 실행할 수 있습니다.\n" +
-      "  예) pnpm emulators 실행 후  FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_PROJECT_ID=demo-migung pnpm cases:seed",
+    "  에뮬레이터 예) pnpm emulators 실행 후  FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_PROJECT_ID=demo-migung pnpm cases:seed",
   );
   process.exit(1);
 }
-process.env.FIREBASE_PROJECT_ID ??= "demo-migung";
-if (!process.env.FIREBASE_PROJECT_ID.startsWith("demo-")) {
-  console.error("[cases:seed] 에뮬레이터 시드는 demo- 프로젝트 ID만 허용합니다.");
-  process.exit(1);
-}
+process.env.FIREBASE_PROJECT_ID = target.projectId;
+console.log(`[cases:seed] 대상: ${target.kind} ${target.projectId}`);
 
 async function main() {
   const outcomes = await seedCases(

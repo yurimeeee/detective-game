@@ -21,6 +21,7 @@ Firestore 클라이언트 접근은 전부 거부(ADR-003). 모든 읽기·쓰�
 `gameSessions/{id}/attempts/{aid}` — (aid = requestId, 이중 저장 차단) requestId, answer(1–2000), criteriaResults[{criterionId,met,rationale}], score, passed, feedback(≤1000), createdAt.
 `gameSessions/{id}/requests/{requestId}` — kind(start|question|hint|submit|give-up), status(PENDING|DONE|FAILED), fingerprint?(요청 내용 지문: 같은 ID로 다른 내용 거부), response?(공개 가능한 응답 본문만), createdAt, updatedAt — 멱등성 캐시(ADR-007).
 `gameSessions/{id}/notes/main` — body(≤5,000자), updatedAt — 개인 노트, AI 질문과 분리(ADR-007). 저장해도 세션 문서는 변하지 않는다(ADR-021).
+`feedback/{sessionId}_{requestId}` — userId, sessionId, caseId, caseVersion, category, message(≤1000), createdAt — 베타 피드백. 서버 전용, 콘솔에서 읽는다(ADR-024).
 `rateLimits/{key}_{window}` — count, expiresAt(TTL 정책 대상) — 고정 윈도우 카운터. window는 시각을 윈도우 길이로 나눈 몫(UTC). key: `{uid}_{session|question|hint|note|submit|giveUp}`(분당), `{uid}_ai-{judge|grade}`, `global_ai-{judge|grade}`(하루). 서버 전용(ADR-023).
 
 ## Public views (클라이언트 전송)

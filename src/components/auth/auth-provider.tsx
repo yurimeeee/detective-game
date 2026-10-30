@@ -9,6 +9,7 @@ import {
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { isRetryableAuthError } from "@/lib/auth-errors";
+import { getAppCheckToken } from "@/lib/firebase/app-check";
 import { getClientAuth } from "@/lib/firebase/client";
 import { readClientEnv } from "@/lib/firebase/client-env";
 import { retry } from "@/lib/retry";
@@ -90,6 +91,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const send = async (forceRefresh: boolean) => {
         const headers = new Headers(init.headers);
         headers.set("authorization", `Bearer ${await current.getIdToken(forceRefresh)}`);
+        const appCheckToken = await getAppCheckToken();
+        if (appCheckToken) headers.set("x-firebase-appcheck", appCheckToken);
         return fetch(input, { ...init, headers });
       };
       const response = await send(false);

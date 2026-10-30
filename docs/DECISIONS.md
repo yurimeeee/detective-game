@@ -186,3 +186,11 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 노트 자동 저장: 왕복마다 이어 저장하던 방식은 계속 입력하면 분당 한도를 넘었다. 입력이 멈춘 뒤에만 저장하고, 429면 `Retry-After` 뒤 스스로 다시 저장한다. 질문 등의 429는 안내 문구만 보여 주고 대기 시간을 화면에 표시하지는 않는다.
 - 보안 헤더: `frame-ancestors 'none'` 등을 전 경로에 적용하고 `x-powered-by`를 끈다. CSP `script-src`는 넣지 않는다: Next.js 인라인 스크립트에 nonce가 필요한데 nonce는 요청마다 달라 정적 셸(PPR)과 함께 쓸 수 없다. 사용자 입력은 React 이스케이프로만 출력하고 `dangerouslySetInnerHTML`에 넣지 않는다.
 - 의존성 감사: `@grpc/grpc-js` 1.9.16(high 1, low 1)은 `firebase`의 Firestore 경로로만 설치되고 앱은 `firebase/auth`만 쓰므로 실행되지 않는다. 서버는 패치된 1.14.7을 쓴다. 강제 교체하지 않고 `firebase` 갱신 때 함께 해소한다.
+
+## ADR-024 출시 준비 — Accepted (2026-10-31)
+- 출시 절차와 체크리스트는 `docs/RELEASE.md`에 둔다. 코드로 강제할 수 있는 것은 `pnpm release:check`(환경·승인 사건 수)와 `pnpm smoke:deploy`(배포 후 공개 경로)로 강제한다.
+- 실제 프로젝트 시드: `pnpm cases:seed --confirm-project=<ID>`. 값이 `FIREBASE_PROJECT_ID`와 같아야 하고 에뮬레이터 설정과 함께 쓸 수 없다. 프로젝트를 잘못 지정한 셸에서 실행되는 사고를 막기 위해서다. APPROVED 게이트는 그대로다.
+- dev/prod 분리: Firebase 프로젝트를 나누고(`<이름>-dev`, `<이름>-prod`), Vercel Preview에는 dev, Production에는 prod 값만 넣는다. 서버·클라이언트 프로젝트 ID가 다르면 `release:check`가 실패한다.
+- App Check: 코드만 넣고 기본 꺼짐. 실제 프로젝트와 reCAPTCHA 키가 있어야 켤 수 있고, 등록 전에 강제하면 모든 API가 403이 되므로 등록 확인 후 켠다. 익명 계정 생성 자체의 보호는 Firebase 콘솔의 Auth 강제 설정이 맡는다. 실제 연동은 미검증이다. reCAPTCHA v3 SDK는 키가 있을 때만 동적으로 불러온다.
+- 베타 피드백: 외부 폼 대신 앱 안에서 받아 세션·사건 버전을 함께 저장한다. PRD 지표(판정 오류 제보율)를 세션과 연결해 볼 수 있고 외부 서비스가 필요 없다. 관리 화면은 만들지 않고 Firestore 콘솔에서 읽는다. 자유 입력이라 개인정보가 들어올 수 있어 입력창에 안내하고, 로그에 남기지 않으며, 베타 종료 후 삭제 여부를 사람이 정한다.
+- 배포 설정 파일(vercel.ts 등)은 두지 않는다. Next.js 기본 감지로 충분하고 Node 버전은 `engines`로 고정된다. 채점 lease(120초)는 기본 함수 제한(300초)보다 짧다.

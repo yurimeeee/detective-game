@@ -54,3 +54,14 @@ pnpm dev                     # http://localhost:3000
 | `pnpm check:bundle` | 빌드 산출물에 서버 코드·비밀이 없는지 검사 |
 
 Java: 에뮬레이터는 JDK 21+가 필요합니다. `scripts/with-java.mjs`가 `JAVA_HOME`, PATH, macOS `java_home`, Homebrew `openjdk`에서 자동으로 찾습니다.
+
+## 운영
+
+출시 절차, 환경 변수, 예산·알림, 롤백은 [`docs/RELEASE.md`](docs/RELEASE.md)를 따릅니다.
+
+| 명령 | 내용 |
+|---|---|
+| `pnpm release:check` | 운영 환경 변수와 승인 사건 수 점검(읽기 전용) |
+| `pnpm smoke:deploy <url> [--min-cases=6]` | 배포 후 공개 경로 스모크. 계정·데이터를 만들지 않고 AI를 호출하지 않음 |
+| `pnpm ai:regression <caseId> [--grader] [--real]` | 판정·채점 회귀. 기본 mock. `--real`은 비용 발생 |
+| `pnpm cases:seed [--confirm-project=<ID>]` | APPROVED 사건 시드. 기본 에뮬레이터 |

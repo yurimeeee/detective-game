@@ -27,6 +27,7 @@ const PATHS = [
   "gameSessions/session-a/notes/main",
   "gameSessions/session-a/requests/r1",
   "rateLimits/alice_2026103007",
+  "feedback/session-a_r1",
   "anything/else",
 ];
 

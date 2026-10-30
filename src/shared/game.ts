@@ -219,3 +219,23 @@ export const SessionRecordSchema = PublicSessionSchema.extend({
 });
 export type SessionRecord = z.infer<typeof SessionRecordSchema>;
 export const SessionListResponseSchema = z.object({ sessions: z.array(SessionRecordSchema) });
+
+export const FEEDBACK_MAX_LENGTH = 1000;
+export const FEEDBACK_CATEGORIES = ["JUDGMENT", "GRADING", "CONTENT", "BUG", "OTHER"] as const;
+export const FeedbackCategorySchema = z.enum(FEEDBACK_CATEGORIES);
+export type FeedbackCategory = z.infer<typeof FeedbackCategorySchema>;
+export const FEEDBACK_CATEGORY_LABELS: Record<FeedbackCategory, string> = {
+  JUDGMENT: "판정이 이상해요",
+  GRADING: "채점이 이상해요",
+  CONTENT: "사건 내용",
+  BUG: "화면·오류",
+  OTHER: "기타",
+};
+export const FeedbackMessageSchema = z.string().trim().min(1).max(FEEDBACK_MAX_LENGTH);
+export const SubmitFeedbackBodySchema = z.object({
+  requestId: RequestIdSchema,
+  category: FeedbackCategorySchema,
+  message: FeedbackMessageSchema,
+});
+export type SubmitFeedbackBody = z.infer<typeof SubmitFeedbackBodySchema>;
+export const SubmitFeedbackResponseSchema = z.object({ ok: z.literal(true) });
