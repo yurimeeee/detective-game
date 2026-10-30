@@ -92,6 +92,9 @@ export type AttemptDoc = z.infer<typeof AttemptDocSchema>;
 
 /** `gameSessions/{id}/notes/main` */
 export const NoteDocSchema = z.object({ body: NoteBodySchema, updatedAt: z.date() });
+
+/** rateLimits/{key}_{window}. expiresAt은 TTL 정책 대상이다. */
+export const RateLimitDocSchema = z.object({ count: z.number().int().min(0), expiresAt: z.date() });
 export type NoteDoc = z.infer<typeof NoteDocSchema>;
 
 export const REQUEST_KINDS = ["start", "question", "hint", "submit", "give-up"] as const;

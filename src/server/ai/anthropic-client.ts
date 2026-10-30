@@ -15,9 +15,9 @@ export type AnthropicOptions = {
 export function toAiError(error: unknown): AiError {
   if (error instanceof AiError) return error;
   if (error instanceof Anthropic.APIConnectionTimeoutError) return new AiError("timeout");
-  if (error instanceof Anthropic.AuthenticationError) return new AiError("config", "auth");
+  if (error instanceof Anthropic.AuthenticationError) return new AiError("config", "auth", true);
   if (error instanceof Anthropic.APIError) {
-    return new AiError("upstream", `status ${error.status ?? "none"}`);
+    return new AiError("upstream", `status ${error.status ?? "none"}`, error.status !== undefined);
   }
   // SDK의 구조화 출력 파싱 실패 등. 원문에 모델 출력이 있을 수 있어 메시지를 옮기지 않는다.
   return new AiError("invalid-output");

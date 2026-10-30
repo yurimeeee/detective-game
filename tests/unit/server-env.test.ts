@@ -91,6 +91,22 @@ describe("parseAiEnv", () => {
     expect(() => parseAiEnv({ VERCEL_ENV: "production" })).toThrow(/mock is not allowed/);
     expect(() => parseAiEnv({ APP_ENV: "production", AI_PROVIDER: "mock" })).toThrow();
   });
+  it("defaults the daily AI limits and accepts 0 as a kill switch", () => {
+    const defaults = parseAiEnv({});
+    expect([defaults.dailyJudgeLimit, defaults.dailyGradeLimit]).toEqual([2000, 200]);
+    const off = parseAiEnv({ AI_DAILY_JUDGE_LIMIT: "0", AI_DAILY_GRADE_LIMIT: "5" });
+    expect([off.dailyJudgeLimit, off.dailyGradeLimit]).toEqual([0, 5]);
+  });
+
+  it("treats a blank daily limit as unset, not as the kill switch", () => {
+    expect(parseAiEnv({ AI_DAILY_JUDGE_LIMIT: "  " }).dailyJudgeLimit).toBe(2000);
+  });
+
+  it("rejects an invalid daily limit instead of running without a cap", () => {
+    expect(() => parseAiEnv({ AI_DAILY_JUDGE_LIMIT: "많이" })).toThrow(/Invalid AI environment/);
+    expect(() => parseAiEnv({ AI_DAILY_GRADE_LIMIT: "-1" })).toThrow(/Invalid AI environment/);
+  });
+
   it("rejects an unknown provider", () => {
     expect(() => parseAiEnv({ AI_PROVIDER: "other" })).toThrow(/Invalid AI environment/);
   });

@@ -3,9 +3,11 @@ import "server-only";
 import { AiError } from "@/server/ai/ai-error";
 import { resolveClueId, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
 import { ApiError } from "@/server/http/api-error";
+import { describeError } from "@/server/http/redact";
 import { getCaseSecret, getCaseSummaryForSession } from "@/server/repos/cases-repo";
 import { releaseLease } from "@/server/repos/lease";
 import { confirmQuestion, reserveQuestion } from "@/server/repos/question-requests-repo";
+import { consumeAiBudget, refundAiBudget } from "@/server/repos/rate-limit-repo";
 import { listSessionQuestions } from "@/server/repos/sessions-repo";
 import { QUESTION_LIMIT, type AskQuestionResponse } from "@/shared/game";
 
@@ -38,6 +40,7 @@ export async function askQuestion(params: {
   const reservation = await reserveQuestion(sessionId, uid, requestId, question);
   if (reservation.kind === "cached") return reservation.response;
   const { session } = reservation;
+  const budgetAt = new Date();
 
   try {
     const [secret, summary, previous] = await Promise.all([
@@ -53,6 +56,7 @@ export async function askQuestion(params: {
       );
     }
 
+    await consumeAiBudget(uid, "judge", budgetAt);
     const startedAt = Date.now();
     const { output, usage } = await judge.judge({
       caseData: toJudgeCase(summary.intro, secret),
@@ -72,9 +76,12 @@ export async function askQuestion(params: {
     });
   } catch (error) {
     await releaseLease(sessionId, requestId).catch((releaseError: unknown) => {
-      console.error(`[ai] release failed trace=${traceId}`, (releaseError as Error).message);
+      console.error(`[ai] release failed trace=${traceId}`, describeError(releaseError));
     });
-    if (error instanceof AiError) throw toApiError(error);
+    if (error instanceof AiError) {
+      if (error.notBilled) await refundAiBudget(uid, "judge", budgetAt);
+      throw toApiError(error);
+    }
     throw error;
   }
 }

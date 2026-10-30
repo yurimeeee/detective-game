@@ -27,6 +27,8 @@ const DEFAULT_MESSAGES: Record<ApiErrorCode, string> = {
 
 export class ApiError extends Error {
   readonly status: number;
+  /** 있으면 Retry-After 헤더로 내려간다. */
+  readonly retryAfterSeconds?: number;
 
   constructor(
     readonly code: ApiErrorCode,
@@ -34,9 +36,11 @@ export class ApiError extends Error {
     message: string = DEFAULT_MESSAGES[code],
     /** 로그 전용 내부 사유(토큰·비밀 값 포함 금지). 응답에는 포함되지 않는다. */
     readonly reason?: string,
+    options: { retryAfterSeconds?: number } = {},
   ) {
     super(message);
     this.name = "ApiError";
     this.status = API_ERROR_STATUS[code];
+    this.retryAfterSeconds = options.retryAfterSeconds;
   }
 }

@@ -95,7 +95,10 @@ describe("useNote + NotePanel", () => {
     expect(putBodies(authFetch)).toEqual(["첫 내용"]);
 
     await act(async () => finishes[0]());
+    // 왕복마다 이어 보내지 않고 저장 지연만큼 기다린다(레이트 리밋 안에 머문다).
     await advance(0);
+    expect(putBodies(authFetch)).toEqual(["첫 내용"]);
+    await advance(NOTE_SAVE_DELAY_MS);
     expect(putBodies(authFetch)).toEqual(["첫 내용", "새 내용"]);
     await act(async () => finishes[1]());
     await advance(0);

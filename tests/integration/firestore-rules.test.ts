@@ -8,9 +8,10 @@ import {
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, updateDoc } from "firebase/firestore";
-import { afterAll, beforeAll, describe, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { getAdminDb } from "@/server/firebase-admin";
+import { COLLECTIONS } from "@/server/repos/firestore-utils";
 
 import { PROJECT_ID } from "./helpers";
 
@@ -73,8 +74,18 @@ describe.each(Object.entries(contexts))("Firestore rules — %s", (_name, getDb)
     await assertFails(deleteDoc(doc(db, p)));
   });
 
-  it.each(["cases", "caseSecrets", "gameSessions", "users"])("denies listing %s", async (c) => {
-    await assertFails(getDocs(collection(getDb(), c)));
+  it.each(["cases", "caseSecrets", "gameSessions", "users", "rateLimits", "anything"])(
+    "denies listing %s",
+    async (c) => {
+      await assertFails(getDocs(collection(getDb(), c)));
+    },
+  );
+});
+
+describe("rules coverage", () => {
+  it("tests a path in every collection the server uses", () => {
+    const segments = new Set(PATHS.flatMap((p) => p.split("/")));
+    expect(Object.values(COLLECTIONS).filter((name) => !segments.has(name))).toEqual([]);
   });
 });
 

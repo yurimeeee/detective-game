@@ -1,5 +1,6 @@
 import { verifyRequestAuth } from "@/server/auth/verify-request";
 import { readJsonBody, withApi } from "@/server/http/route";
+import { enforceRateLimit } from "@/server/repos/rate-limit-repo";
 import { startOrResumeSession, toPublicSession } from "@/server/repos/sessions-repo";
 import { StartSessionBodySchema } from "@/shared/game";
 
@@ -9,6 +10,7 @@ import { StartSessionBodySchema } from "@/shared/game";
  */
 export const POST = withApi(async (request) => {
   const auth = await verifyRequestAuth(request);
+  await enforceRateLimit(auth.uid, "session");
   const body = await readJsonBody(request, StartSessionBodySchema);
   const { session, resumed } = await startOrResumeSession(auth.uid, body.caseId);
   return Response.json(

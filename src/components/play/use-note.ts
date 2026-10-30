@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { fetchNote, saveNote, type AuthFetch } from "@/features/session/session-api";
+import { ClientApiError } from "@/lib/api-client";
 
 export const NOTE_SAVE_DELAY_MS = 800;
 
@@ -10,7 +11,8 @@ export type NoteSaveStatus = "idle" | "saving" | "saved" | "error";
 
 /**
  * 노트 불러오기와 자동 저장. 입력이 멈추면 저장하고, 저장은 한 번에 하나만 보내 늦게 도착한 옛 내용이
- * 새 내용을 덮어쓰지 않게 한다. 불러오기에 실패하면 빈 내용으로 덮어쓰지 않도록 편집을 막는다.
+ * 새 내용을 덮어쓰지 않게 한다. 저장 중 들어온 입력도 입력이 멈춘 뒤 저장해 요청 수를 레이트 리밋 안에 둔다.
+ * 불러오기에 실패하면 빈 내용으로 덮어쓰지 않도록 편집을 막는다.
  */
 export function useNote(authFetch: AuthFetch, sessionId: string) {
   const [body, setBody] = useState("");
@@ -21,6 +23,7 @@ export function useNote(authFetch: AuthFetch, sessionId: string) {
   const saved = useRef("");
   const saving = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const flushRef = useRef<() => Promise<void>>(async () => {});
 
   const apply = useCallback((text: string) => {
     latest.current = text;
@@ -58,20 +61,32 @@ export function useNote(authFetch: AuthFetch, sessionId: string) {
     if (saving.current || latest.current === saved.current) return;
     saving.current = true;
     setStatus("saving");
+    const text = latest.current;
     try {
-      // 저장 중 새 입력이 있으면 끝난 뒤 이어서 저장한다.
-      while (latest.current !== saved.current) {
-        const text = latest.current;
-        await saveNote(authFetch, sessionId, text);
-        saved.current = text;
-      }
-      setStatus("saved");
-    } catch {
-      setStatus("error");
-    } finally {
+      await saveNote(authFetch, sessionId, text);
+      saved.current = text;
       saving.current = false;
+      if (latest.current === text) {
+        setStatus("saved");
+      } else {
+        // 저장 중 새 입력이 있었다. 그 입력의 타이머는 flush가 건너뛰었으므로 다시 건다.
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => void flushRef.current(), NOTE_SAVE_DELAY_MS);
+      }
+    } catch (error) {
+      saving.current = false;
+      setStatus("error");
+      // 한도에 걸린 경우 윈도우가 끝나면 스스로 다시 저장한다.
+      if (error instanceof ClientApiError && error.retryAfterSeconds !== undefined) {
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => void flushRef.current(), error.retryAfterSeconds * 1000);
+      }
     }
   }, [authFetch, sessionId]);
+
+  useEffect(() => {
+    flushRef.current = flush;
+  }, [flush]);
 
   function change(text: string) {
     latest.current = text;

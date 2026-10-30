@@ -5,6 +5,7 @@ import { verifyRequestAuth } from "@/server/auth/verify-request";
 import { askQuestion } from "@/server/game/ask-question";
 import { ApiError } from "@/server/http/api-error";
 import { readJsonBody, withApi } from "@/server/http/route";
+import { enforceRateLimit } from "@/server/repos/rate-limit-repo";
 import { getOwnedSession, listSessionQuestions } from "@/server/repos/sessions-repo";
 import { AskQuestionBodySchema, QUESTION_PAGE_SIZE } from "@/shared/game";
 
@@ -33,6 +34,7 @@ export const GET = withApi<RouteContext<"/api/sessions/[sessionId]/questions">>(
 export const POST = withApi<RouteContext<"/api/sessions/[sessionId]/questions">>(
   async (request, { params }, traceId) => {
     const auth = await verifyRequestAuth(request);
+    await enforceRateLimit(auth.uid, "question");
     const { sessionId } = await params;
     const { question, requestId } = await readJsonBody(request, AskQuestionBodySchema);
     const judge = getQuestionJudge();

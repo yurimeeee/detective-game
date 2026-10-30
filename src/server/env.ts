@@ -63,6 +63,9 @@ export function getServerEnv(): ServerEnv {
 
 export const DEFAULT_JUDGE_MODEL = "claude-haiku-5-5";
 export const DEFAULT_GRADER_MODEL = "claude-sonnet-5-5";
+/** 하루 전역 AI 호출 상한 기본값(ADR-023). 0이면 해당 호출을 모두 막는다. */
+export const DEFAULT_DAILY_JUDGE_LIMIT = 2000;
+export const DEFAULT_DAILY_GRADE_LIMIT = 200;
 
 const aiEnvSchema = z
   .object({
@@ -70,6 +73,8 @@ const aiEnvSchema = z
     apiKey: z.string().min(1).optional(),
     judgeModel: z.string().min(1),
     graderModel: z.string().min(1),
+    dailyJudgeLimit: z.coerce.number().int().min(0),
+    dailyGradeLimit: z.coerce.number().int().min(0),
     isProductionDeploy: z.boolean(),
   })
   .superRefine((env, ctx) => {
@@ -93,6 +98,8 @@ export function parseAiEnv(source: Record<string, string | undefined>): AiEnv {
     apiKey: source.ANTHROPIC_API_KEY || undefined,
     judgeModel: source.AI_JUDGE_MODEL || DEFAULT_JUDGE_MODEL,
     graderModel: source.AI_GRADER_MODEL || DEFAULT_GRADER_MODEL,
+    dailyJudgeLimit: source.AI_DAILY_JUDGE_LIMIT?.trim() || DEFAULT_DAILY_JUDGE_LIMIT,
+    dailyGradeLimit: source.AI_DAILY_GRADE_LIMIT?.trim() || DEFAULT_DAILY_GRADE_LIMIT,
     isProductionDeploy: source.VERCEL_ENV === "production" || source.APP_ENV === "production",
   });
   if (!result.success) {

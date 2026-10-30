@@ -1,6 +1,7 @@
 import { verifyRequestAuth } from "@/server/auth/verify-request";
 import { readJsonBody, withApi } from "@/server/http/route";
 import { getRevealedHints, revealHint } from "@/server/repos/hints-repo";
+import { enforceRateLimit } from "@/server/repos/rate-limit-repo";
 import { getOwnedSession } from "@/server/repos/sessions-repo";
 import { RevealHintBodySchema } from "@/shared/game";
 
@@ -18,6 +19,7 @@ export const GET = withApi<RouteContext<"/api/sessions/[sessionId]/hints">>(
 export const POST = withApi<RouteContext<"/api/sessions/[sessionId]/hints">>(
   async (request, { params }) => {
     const auth = await verifyRequestAuth(request);
+    await enforceRateLimit(auth.uid, "hint");
     const { sessionId } = await params;
     const { requestId, level } = await readJsonBody(request, RevealHintBodySchema);
     return Response.json(await revealHint(sessionId, auth.uid, requestId, level));

@@ -3,6 +3,7 @@ import "server-only";
 import type { z } from "zod";
 
 import { ApiError } from "@/server/http/api-error";
+import { describeError, redact } from "@/server/http/redact";
 
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
@@ -17,20 +18,26 @@ export function errorResponse(error: unknown, requestId: string): Response {
     error instanceof ApiError ? error : new ApiError("INTERNAL", undefined, "unhandled error");
 
   if (apiError.status >= 500) {
-    // 원문 오류는 서버 로그에만 남긴다. 응답에는 안전한 문구만 포함한다.
+    // 원문 오류는 민감 값을 지운 뒤 서버 로그에만 남긴다. 응답에는 안전한 문구만 포함한다.
     console.error(
       `[api] ${requestId} ${apiError.code}`,
-      error instanceof ApiError ? apiError.reason : error,
+      error instanceof ApiError ? redact(apiError.reason ?? "") : describeError(error),
     );
   } else if (apiError.reason) {
-    console.warn(`[api] ${requestId} ${apiError.code} ${apiError.reason}`);
+    console.warn(`[api] ${requestId} ${apiError.code} ${redact(apiError.reason)}`);
   }
 
   return Response.json(
     { code: apiError.code, message: apiError.message, requestId },
     {
       status: apiError.status,
-      headers: { "cache-control": "no-store", "x-request-id": requestId },
+      headers: {
+        "cache-control": "no-store",
+        "x-request-id": requestId,
+        ...(apiError.retryAfterSeconds === undefined
+          ? {}
+          : { "retry-after": String(apiError.retryAfterSeconds) }),
+      },
     },
   );
 }

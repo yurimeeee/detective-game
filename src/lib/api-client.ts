@@ -7,6 +7,8 @@ export class ClientApiError extends Error {
     readonly code: string,
     message: string,
     readonly requestId?: string,
+    /** 서버가 Retry-After로 알려 준 대기 시간. */
+    readonly retryAfterSeconds?: number,
   ) {
     super(message);
     this.name = "ClientApiError";
@@ -40,6 +42,7 @@ export async function requestJson<T extends z.ZodType>(
       err.code ?? "INTERNAL",
       err.message ?? FALLBACK_MESSAGE,
       err.requestId,
+      Number(response.headers.get("retry-after")) || undefined,
     );
   }
   const parsed = schema.safeParse(body);

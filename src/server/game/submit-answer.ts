@@ -4,9 +4,11 @@ import { computeScore } from "@/domain/scoring";
 import { AiError } from "@/server/ai/ai-error";
 import { validateGrade, type AnswerGrader } from "@/server/ai/grader";
 import { ApiError } from "@/server/http/api-error";
+import { describeError } from "@/server/http/redact";
 import { confirmSubmit, reserveSubmit } from "@/server/repos/attempts-repo";
 import { getCaseSecret } from "@/server/repos/cases-repo";
 import { releaseLease } from "@/server/repos/lease";
+import { consumeAiBudget, refundAiBudget } from "@/server/repos/rate-limit-repo";
 import type { SubmitAnswerResponse } from "@/shared/game";
 
 const RETRY_MESSAGE =
@@ -38,6 +40,7 @@ export async function submitAnswer(params: {
   const reservation = await reserveSubmit(sessionId, uid, requestId, answer);
   if (reservation.kind === "cached") return reservation.response;
   const { session } = reservation;
+  const budgetAt = new Date();
 
   try {
     const secret = await getCaseSecret(session.caseId, session.caseVersion);
@@ -49,6 +52,7 @@ export async function submitAnswer(params: {
       );
     }
 
+    await consumeAiBudget(uid, "grade", budgetAt);
     const startedAt = Date.now();
     const { output, usage } = await grader.grade({
       solution: secret.solution,
@@ -68,9 +72,12 @@ export async function submitAnswer(params: {
     return await confirmSubmit(sessionId, uid, requestId, answer, { criteriaResults, outcome });
   } catch (error) {
     await releaseLease(sessionId, requestId).catch((releaseError: unknown) => {
-      console.error(`[ai] release failed trace=${traceId}`, (releaseError as Error).message);
+      console.error(`[ai] release failed trace=${traceId}`, describeError(releaseError));
     });
-    if (error instanceof AiError) throw toApiError(error);
+    if (error instanceof AiError) {
+      if (error.notBilled) await refundAiBudget(uid, "grade", budgetAt);
+      throw toApiError(error);
+    }
     throw error;
   }
 }
