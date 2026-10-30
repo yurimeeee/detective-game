@@ -9,7 +9,7 @@ Release smoke: actual Claude small-budget integration, real Firebase permissions
 ## Commands (STEP 03~)
 - `pnpm test` — unit (jsdom, `server-only` stubbed)
 - `pnpm test:integration` — Vitest under `firebase emulators:exec` (Auth + Firestore emulator): `/api/me` token cases, Rules deny-all for every collection × {unauthenticated, owner, other user}, Admin SDK bypass
-- `pnpm test:e2e` — Playwright under emulators; webServer runs `build → check:bundle → start`
+- `pnpm test:e2e` — Playwright under emulators; webServer runs `build → check:bundle → start`. `globalSetup` clears Firestore and seeds test-only cases (`tests/e2e/seed-data.ts`, includes a secret marker and an unpublished case) — raw HTML/JSON of public pages and APIs are asserted not to contain them.
 - `pnpm check:bundle` — scans `.next/static` for firebase-admin, private keys, server env names, `src/server/`
 - Known emulator limitation: ID token signatures are not verified in emulator mode; real-signature check is a release smoke item.
 - `pnpm cases:validate` — content lint (CI에서도 실행). 디스크의 모든 사건 파일은 단위 테스트에서도 검증됨.

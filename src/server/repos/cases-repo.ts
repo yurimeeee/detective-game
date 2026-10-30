@@ -15,6 +15,7 @@ import {
   type CaseListFilter,
   type PublicCaseSummary,
   PublicCaseSummarySchema,
+  sortCases,
 } from "@/shared/case";
 import { CaseIdSchema } from "@/shared/ids";
 
@@ -43,7 +44,7 @@ export async function listPublishedCases(
       console.error(`[cases] skipped invalid case ${doc.id}`, (error as Error).message);
     }
   }
-  return cases;
+  return sortCases(cases, filter.sort);
 }
 
 /** 공개된 사건만 반환. 잘못된 ID·미공개·없음은 모두 null(존재 여부를 구분하지 않는다). */

@@ -110,3 +110,14 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 회귀 데이터 판정 규칙: verdict는 **질문 명제의 참/거짓**("돈을 내지 않았나요?" → 명제 거짓 → NO). 한국어 부정 의문문 응답 관례와 다를 수 있어 STEP 08 응답 문구는 명제를 풀어 말하도록 설계.
 - 작성자(Claude)는 APPROVED로 바꾸지 않는다. 현재 단위 테스트는 디스크의 사건 파일이 APPROVED가 아님을 확인한다 — 사람이 승인하면 이 테스트를 "APPROVED면 reviewedBy가 Claude가 아님" 검사로 교체한다.
 - 첫 사건 `paid-but-took-nothing`은 사용자 요청에 따라 Claude API 없이 Claude가 직접 작성·자체 적대적 검토(독립 검토 아님). DRAFT.
+
+## ADR-018 사건 탐색·상세 화면 — Accepted (2026-10-30)
+- 렌더링: 목록·상세는 서버 컴포넌트가 저장소(`cases-repo`)를 직접 호출한다(자기 API를 HTTP로 다시 부르지 않음). 공개 API(`/api/cases*`)는 같은 저장소 함수를 쓰는 외부 계약.
+- 캐시: 사용하지 않음(`use cache` 없음). 공개 여부 변경이 즉시 반영돼야 하고(회수 시 노출 지속 방지) 사건 수가 적다. Firestore 클라이언트는 요청마다 난수를 생성하므로 Cache Components 사전 렌더링에서 제외하기 위해 데이터 조회 전 `connection()` 호출. 트래픽이 커지면 `use cache` + 시드 시 태그 무효화를 재검토.
+- 필터·정렬: URL 쿼리(`?genre=&difficulty=&sort=`)와 일반 링크로 구현. 자바스크립트 없이 동작, 주소 공유·뒤로가기 지원. 선택 상태는 `aria-current="true"`. 기본값(전체·추천순)은 주소에서 생략.
+- 정렬: Firestore는 `sortOrder`로만 조회(기존 복합 인덱스 사용), 쉬운 순·짧은 순은 서버 메모리에서 안정 정렬(최대 100건). 사건이 100건을 넘으면 페이지네이션과 인덱스 추가 필요.
+- 잘못된 쿼리: API는 400, 페이지는 오류 대신 "필터 값이 올바르지 않습니다" + 초기화 링크(복구 가능한 상태).
+- 상세의 시작/이어하기: 이어하기는 사용자별 진행 세션 조회가 필요하므로 STEP 07에서 세션 API와 함께 연결. STEP 06은 시작 버튼(익명 로그인 후 미리보기 플레이)만 유지.
+- 카드 제목은 `h2`(목록 h1 아래 제목 탐색 지원).
+- Admin Firestore 초기화: Next가 라우트 핸들러와 페이지를 별도 모듈로 묶어 `getAdminDb`가 모듈 사본마다 `settings()`를 다시 호출해 500이 나던 문제를 E2E에서 발견 → 인스턴스에 `Symbol.for` 표식으로 한 번만 설정. (Admin SDK의 `initializeFirestore`는 `preferRest`만 받아 사용 불가.)
+- E2E 데이터: Playwright `globalSetup`이 에뮬레이터 Firestore를 비우고 테스트 전용 사건(`tests/e2e/seed-data.ts`: 공개 3, 미공개 1, 비밀 표식 포함)을 넣는다. 실제 콘텐츠는 시드하지 않는다.

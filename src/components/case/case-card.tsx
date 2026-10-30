@@ -9,12 +9,15 @@ export function CaseCard({ caseSummary }: { caseSummary: PublicCaseSummary }) {
     <Card className="relative h-full transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-accent">
       <CardHeader>
         <CardTitle className="text-base leading-snug break-keep">
-          <Link
-            href={`/cases/${caseSummary.id}`}
-            className="outline-none after:absolute after:inset-0 after:content-['']"
-          >
-            {caseSummary.title}
-          </Link>
+          {/* 목록 페이지 h1 아래 카드 제목을 h2로 둬 스크린 리더의 제목 탐색을 지원한다. */}
+          <h2>
+            <Link
+              href={`/cases/${caseSummary.id}`}
+              className="outline-none after:absolute after:inset-0 after:content-['']"
+            >
+              {caseSummary.title}
+            </Link>
+          </h2>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

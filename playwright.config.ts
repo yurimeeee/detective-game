@@ -18,6 +18,8 @@ const E2E_ENV = {
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  // 에뮬레이터에 E2E 전용 사건을 시드한다(tests/e2e/seed-data.ts).
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

@@ -152,3 +152,21 @@ Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00
 
 발견·수정: Zod superRefine이 기본 검증 실패 시 실행되지 않아 오류 일부가 숨던 문제(→ 검증기 독립 검사), tsx CJS 변환에서 top-level await 실패(→ main 함수).
 남은 위험: 출시 목표 6개 이상 APPROVED 사건(현재 0). 작성자=검토자인 자체 검토의 한계.
+
+## STEP 06 결과 (2026-10-30)
+- 공개 API: `GET /api/cases`(필터·정렬·400), `GET /api/cases/:caseId`(통일 404). `src/shared/case.ts`에 정렬 옵션, `parseCaseListQuery`, `sortCases` 추가. 저장소 목록에 정렬 적용.
+- 화면: `/cases`가 Firestore 공개 사건을 조회(미리보기 데이터 제거). 장르·난이도·정렬 링크 필터(`src/components/case/case-filters.tsx`), 사건 수, 빈 결과/잘못된 필터 상태와 초기화, 로딩 스켈레톤. `/cases/[caseId]`가 공개 사건 조회, 제목·설명 메타데이터, 미공개=없음 404. 카드 제목 h2.
+- 수정: Admin Firestore `settings()` 중복 호출 500(모듈 사본), Cache Components 사전 렌더링 중 Firestore 난수 사용 경고(→ `connection()`).
+- E2E 데이터: Playwright globalSetup이 에뮬레이터에 테스트 전용 사건 시드. 기존 E2E의 미리보기 사건 경로를 시드 사건으로 교체.
+- 「계산만 하고 간 손님」은 사용자 결정으로 검토 보류, DRAFT 유지.
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 143/143 (+13: 쿼리 파싱 — 허용 값·빈 값·무관 키·알 수 없는 값·반복 키, 정렬 3종·안정성·불변, 필터 링크 생성) |
+| integration | `pnpm test:integration` | 113/113 (+8: 목록 공개 필드 화이트리스트·비밀/미공개 비노출·no-store, 필터·정렬, 잘못된 쿼리 400 ×3, 상세 비밀 비노출, 미공개/없음/경로 조작 동일 404, Firestore 모듈 사본 재초기화) |
+| e2e | `pnpm test:e2e` | 69/69, 2회 연속 통과 (+14: 추천순 목록·미공개 제외, 장르 필터 URL·aria-current(데스크톱+모바일), 정렬 전환 시 필터 유지, 빈 결과 초기화, 잘못된 필터, 상세 공개 필드·제목, 미공개 상세 404, `/cases`·상세·미공개 상세·`/api/cases` 원문 HTML/JSON에 비밀 표식·미공개 제목 없음, API 상세·400) + 반응형 5너비·axe·키보드 회귀 |
+| 번들 | `pnpm check:bundle` | 통과(E2E webServer에서 실행) |
+| 실제 Firestore 인덱스 | — | **미실행**(STEP 12) |
+
+남은 위험: 이어하기 CTA는 STEP 07. 공개 사건이 100건을 넘으면 목록이 잘림(페이지네이션 없음). 목록은 캐시 없이 요청마다 Firestore 조회.

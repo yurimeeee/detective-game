@@ -53,6 +53,16 @@ beforeEach(async () => {
   await clearFirestore();
 });
 
+describe("admin Firestore", () => {
+  it("can be configured from another module copy (route vs page bundles) without throwing", async () => {
+    const first = db();
+    await first.collection("cases").limit(1).get(); // 첫 사용 이후에는 settings()를 다시 부를 수 없다
+    vi.resetModules();
+    const copy = await import("@/server/firebase-admin");
+    expect(copy.getAdminDb()).toBe(first);
+  });
+});
+
 describe("cases repository", () => {
   beforeEach(async () => {
     await seedCase("case-a", { sortOrder: 2 }, "APPROVED");

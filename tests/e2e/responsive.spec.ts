@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const ROUTES = [
   { path: "/", ready: "heading" },
   { path: "/cases", ready: "heading" },
-  { path: "/cases/preview-2", ready: "heading" },
+  { path: "/cases/e2e-beta", ready: "heading" },
   { path: "/play/preview-session", ready: "log" },
   { path: "/result/preview-session", ready: "heading" },
   { path: "/cases/does-not-exist", ready: "text" },
@@ -64,7 +64,7 @@ test.describe("keyboard", () => {
 
   test("case cards are reachable by keyboard with a visible focus ring", async ({ page }) => {
     await page.goto("/cases");
-    const link = page.getByRole("link", { name: "미리보기 사건 A" });
+    const link = page.getByRole("link", { name: "테스트 사건 알파" });
     await link.focus();
     await expect(link).toBeFocused();
     const outline = await link.evaluate(

@@ -33,13 +33,16 @@ export function getAdminAuth(): Auth {
   return getAuth(getAdminApp());
 }
 
-let db: Firestore | undefined;
+// Next는 라우트 핸들러와 페이지를 별도 번들로 묶어 이 모듈이 여러 번 평가될 수 있다. 모듈 변수 대신
+// 인스턴스 자체에 전역 심볼로 표시해, settings()(첫 사용 전 한 번만 허용)를 중복 호출하지 않는다.
+const CONFIGURED = Symbol.for("migung.firestore.configured");
 
 export function getAdminDb(): Firestore {
-  if (db) return db;
-  const instance = getFirestore(getAdminApp());
-  // 옵셔널 필드(undefined)는 저장하지 않는다. settings()는 첫 사용 전에 한 번만 호출할 수 있다.
-  instance.settings({ ignoreUndefinedProperties: true });
-  db = instance;
+  const db = getFirestore(getAdminApp()) as Firestore & { [CONFIGURED]?: true };
+  if (!db[CONFIGURED]) {
+    // 옵셔널 필드(undefined)는 저장하지 않는다.
+    db.settings({ ignoreUndefinedProperties: true });
+    db[CONFIGURED] = true;
+  }
   return db;
 }

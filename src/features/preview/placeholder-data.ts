@@ -3,7 +3,7 @@ import type { Verdict } from "@/shared/game";
 
 /**
  * STEP 02 화면 골격 미리보기용 가짜 공개 데이터.
- * 실제 사건이 아니며 비공개 필드를 포함하지 않는다. STEP 06~07에서 API 데이터로 교체 후 삭제한다.
+ * 실제 사건이 아니며 비공개 필드를 포함하지 않는다. 플레이 화면 전용이며 STEP 07에서 세션 데이터로 교체 후 삭제한다.
  */
 export const PREVIEW_CASES: PublicCaseSummary[] = [
   {
@@ -32,10 +32,6 @@ export const PREVIEW_CASES: PublicCaseSummary[] = [
     estimatedMinutes: 40,
   },
 ];
-
-export function findPreviewCase(id: string): PublicCaseSummary | undefined {
-  return PREVIEW_CASES.find((c) => c.id === id);
-}
 
 export const PREVIEW_MESSAGES: {
   id: string;

@@ -1,13 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { connection } from "next/server";
+import { cache, Suspense } from "react";
 
 import { CaseMeta } from "@/components/case/case-meta";
 import { StartCaseButton } from "@/components/case/start-case-button";
 import { PreviewNotice } from "@/components/feedback/preview-notice";
 import { PageContainer } from "@/components/layout/page-container";
 import { Skeleton } from "@/components/ui/skeleton";
-import { findPreviewCase } from "@/features/preview/placeholder-data";
+import { getPublishedCase } from "@/server/repos/cases-repo";
+
+// 메타데이터와 본문이 같은 요청에서 한 번만 조회하도록 묶는다. Firestore 클라이언트는 요청마다
+// 난수를 쓰므로 connection()으로 사전 렌더링에서 제외하고 요청 시점에 조회한다.
+const loadCase = cache(async (caseId: string) => {
+  await connection();
+  return getPublishedCase(caseId);
+});
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/cases/[caseId]">): Promise<Metadata> {
+  const found = await loadCase((await params).caseId);
+  if (!found) return { title: "사건을 찾을 수 없습니다" };
+  return { title: found.summary.title, description: found.summary.intro.slice(0, 120) };
+}
 
 export default function CaseDetailPage({ params }: PageProps<"/cases/[caseId]">) {
   return (
@@ -24,8 +41,9 @@ export default function CaseDetailPage({ params }: PageProps<"/cases/[caseId]">)
 
 async function CaseDetail({ params }: Pick<PageProps<"/cases/[caseId]">, "params">) {
   const { caseId } = await params;
-  const caseSummary = findPreviewCase(caseId);
-  if (!caseSummary) notFound();
+  const found = await loadCase(caseId);
+  if (!found) notFound();
+  const caseSummary = found.summary;
 
   return (
     <article className="flex flex-col gap-6">
@@ -39,7 +57,7 @@ async function CaseDetail({ params }: Pick<PageProps<"/cases/[caseId]">, "params
         <h2 id="intro-heading" className="mb-2 text-sm font-semibold text-primary">
           사건 개요
         </h2>
-        <p className="leading-relaxed break-keep">{caseSummary.intro}</p>
+        <p className="leading-relaxed break-keep whitespace-pre-line">{caseSummary.intro}</p>
       </section>
       <PreviewNotice>
         시작하면 익명으로 로그인합니다. 세션 생성·이어하기는 STEP 07에서 연결됩니다.

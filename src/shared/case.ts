@@ -39,9 +39,55 @@ export const PublicCaseSummarySchema = z.object({
 });
 export type PublicCaseSummary = z.infer<typeof PublicCaseSummarySchema>;
 
-/** 목록 필터(URL 쿼리). 알 수 없는 값은 STEP 06에서 400 처리한다. */
+export const CASE_SORTS = ["recommended", "easy-first", "short-first"] as const;
+export const CaseSortSchema = z.enum(CASE_SORTS);
+export type CaseSort = z.infer<typeof CaseSortSchema>;
+
+export const CASE_SORT_LABELS: Record<CaseSort, string> = {
+  recommended: "추천순",
+  "easy-first": "쉬운 순",
+  "short-first": "짧은 순",
+};
+
+/** 목록 필터·정렬(URL 쿼리). 값이 없으면 전체·추천순. */
 export const CaseListFilterSchema = z.object({
   genre: GenreSchema.optional(),
   difficulty: DifficultySchema.optional(),
+  sort: CaseSortSchema.optional(),
 });
 export type CaseListFilter = z.infer<typeof CaseListFilterSchema>;
+
+type RawQuery = Record<string, string | string[] | undefined> | URLSearchParams;
+
+/**
+ * URL 쿼리 → 목록 필터. 빈 값은 '전체'로 보고, 같은 키가 여러 번 오거나 알 수 없는 값이면 실패한다.
+ * 필터와 무관한 키(utm 등)는 무시한다.
+ */
+export function parseCaseListQuery(raw: RawQuery) {
+  const pick = (key: keyof CaseListFilter): string | string[] | undefined => {
+    if (raw instanceof URLSearchParams) {
+      const all = raw.getAll(key);
+      return all.length > 1 ? all : all[0];
+    }
+    return raw[key];
+  };
+  const input: Record<string, unknown> = {};
+  for (const key of ["genre", "difficulty", "sort"] as const) {
+    const value = pick(key);
+    if (value !== undefined && value !== "") input[key] = value;
+  }
+  return CaseListFilterSchema.safeParse(input);
+}
+
+const DIFFICULTY_RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
+
+/** 저장 순서(sortOrder)로 받은 목록을 정렬한다. 같은 값이면 원래 순서를 유지한다(안정 정렬). */
+export function sortCases<T extends PublicCaseSummary>(
+  cases: T[],
+  sort: CaseSort = "recommended",
+): T[] {
+  if (sort === "recommended") return cases;
+  const key =
+    sort === "easy-first" ? (c: T) => DIFFICULTY_RANK[c.difficulty] : (c: T) => c.estimatedMinutes;
+  return cases.toSorted((a, b) => key(a) - key(b));
+}
