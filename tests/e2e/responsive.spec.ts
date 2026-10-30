@@ -1,15 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { addQuestions, startCase } from "./helpers";
+import { addQuestions, adminDb, startCase } from "./helpers";
 
-// "/play"은 실제 세션을 시작해 연다(질문 기록 12개 주입).
+// "/play"은 실제 세션을 시작해 연다(질문 기록 12개 주입). "/result"는 포기한 세션의 결과 화면이다.
 const ROUTES = [
   { path: "/", ready: "heading" },
   { path: "/cases", ready: "heading" },
   { path: "/cases/e2e-beta", ready: "heading" },
   { path: "/play", ready: "log" },
-  { path: "/result/preview-session", ready: "heading" },
+  { path: "/result", ready: "heading" },
+  { path: "/history", ready: "heading" },
   { path: "/cases/does-not-exist", ready: "text" },
 ] as const;
 
@@ -19,6 +20,10 @@ async function gotoReady(page: Page, route: (typeof ROUTES)[number]) {
   if (route.path === "/play") {
     await addQuestions(await startCase(page, "e2e-beta"), 12);
     await page.reload();
+  } else if (route.path === "/result") {
+    const sessionId = await startCase(page, "e2e-beta");
+    await adminDb().doc(`gameSessions/${sessionId}`).update({ status: "GAVE_UP" });
+    await page.goto(`/result/${sessionId}`);
   } else {
     await page.goto(route.path);
   }

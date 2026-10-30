@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_JUDGE_MODEL, parseAiEnv, parseServerEnv } from "@/server/env";
+import {
+  DEFAULT_GRADER_MODEL,
+  DEFAULT_JUDGE_MODEL,
+  parseAiEnv,
+  parseServerEnv,
+} from "@/server/env";
 
 const FAKE_KEY = "-----BEGIN PRIVATE KEY-----\\nFAKEKEYDATA\\n-----END PRIVATE KEY-----\\n";
 
@@ -70,7 +75,11 @@ describe("parseServerEnv", () => {
 
 describe("parseAiEnv", () => {
   it("defaults to the free mock", () => {
-    expect(parseAiEnv({})).toMatchObject({ provider: "mock", judgeModel: DEFAULT_JUDGE_MODEL });
+    expect(parseAiEnv({})).toMatchObject({
+      provider: "mock",
+      judgeModel: DEFAULT_JUDGE_MODEL,
+      graderModel: DEFAULT_GRADER_MODEL,
+    });
   });
   it("requires a key for the real provider and never echoes values", () => {
     expect(() => parseAiEnv({ AI_PROVIDER: "anthropic" })).toThrow(/ANTHROPIC_API_KEY is required/);

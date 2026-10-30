@@ -62,12 +62,14 @@ export function getServerEnv(): ServerEnv {
 }
 
 export const DEFAULT_JUDGE_MODEL = "claude-haiku-5-5";
+export const DEFAULT_GRADER_MODEL = "claude-sonnet-5-5";
 
 const aiEnvSchema = z
   .object({
     provider: z.enum(["mock", "anthropic"]),
     apiKey: z.string().min(1).optional(),
     judgeModel: z.string().min(1),
+    graderModel: z.string().min(1),
     isProductionDeploy: z.boolean(),
   })
   .superRefine((env, ctx) => {
@@ -90,6 +92,7 @@ export function parseAiEnv(source: Record<string, string | undefined>): AiEnv {
     provider: source.AI_PROVIDER || "mock",
     apiKey: source.ANTHROPIC_API_KEY || undefined,
     judgeModel: source.AI_JUDGE_MODEL || DEFAULT_JUDGE_MODEL,
+    graderModel: source.AI_GRADER_MODEL || DEFAULT_GRADER_MODEL,
     isProductionDeploy: source.VERCEL_ENV === "production" || source.APP_ENV === "production",
   });
   if (!result.success) {

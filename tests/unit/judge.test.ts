@@ -2,13 +2,8 @@
 import { describe, expect, it } from "vitest";
 
 import { createAnthropicJudge } from "@/server/ai/anthropic-judge";
-import {
-  JudgeError,
-  resolveClueId,
-  toJudgeCase,
-  type JudgeInput,
-  type QuestionJudge,
-} from "@/server/ai/judge";
+import { AiError, type AiFailure } from "@/server/ai/ai-error";
+import { resolveClueId, toJudgeCase, type JudgeInput, type QuestionJudge } from "@/server/ai/judge";
 import {
   buildCaseData,
   buildUserMessage,
@@ -130,7 +125,7 @@ describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
     expect(sent.output_config).toMatchObject({ effort: "low", format: { type: "json_schema" } });
   });
 
-  const cases: [string, typeof fetch, JudgeError["failure"]][] = [
+  const cases: [string, typeof fetch, AiFailure][] = [
     ["refusal", async () => apiResponse(message("", "refusal")), "refused"],
     ["non-JSON output", async () => apiResponse(message("진상은 이렇습니다")), "invalid-output"],
     [
@@ -142,9 +137,9 @@ describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
     ["rate limit", async () => apiResponse({ type: "error" }, 429), "upstream"],
     ["bad key", async () => apiResponse({ type: "error" }, 401), "config"],
   ];
-  it.each(cases)("maps %s to a JudgeError", async (_name, fetchImpl, failure) => {
+  it.each(cases)("maps %s to a AiError", async (_name, fetchImpl, failure) => {
     await expect(judgeWith(fetchImpl).judge(input)).rejects.toMatchObject({
-      name: "JudgeError",
+      name: "AiError",
       failure,
     });
   });
@@ -172,7 +167,7 @@ describe("runRegression", () => {
     model: "scripted",
     async judge({ question }) {
       const verdict = answers[question];
-      if (!verdict) throw new JudgeError("upstream");
+      if (!verdict) throw new AiError("upstream");
       return {
         output: { verdict: verdict as "YES", clueId: null },
         usage: { inputTokens: 2, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0 },

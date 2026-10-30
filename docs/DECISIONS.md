@@ -48,11 +48,11 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 레이트 리밋: 외부 저장소 없이 Firestore `rateLimits/{uid}_{window}` 카운터(고정 윈도우). 비용 상한은 일일 전역 AI 호출 카운터.
 - clueId 응답: 클라이언트에 clueId를 내리면 단서 개수·ID 구조가 유추될 수 있음 → 응답에는 `isKeyClue: boolean`만 포함(API_SPEC 반영).
 
-## ADR-008 AI 모델 선택 — 판정 Accepted, 채점 Proposed (2026-10-30)
+## ADR-008 AI 모델 선택 — Accepted (2026-10-31)
 - 제안: 질문 판정은 비용/지연을 고려해 Haiku급, 채점은 정확도 우선 Sonnet급. 개발/CI는 mock adapter만 사용하며 실제 API 호출은 사용자 승인 후 소액 스모크로만.
 - 판정 확정(STEP 08): `claude-haiku-5-5`(입력 $0.10 / 출력 $0.50 per MTok, 2026-10 기준), `AI_JUDGE_MODEL`로 교체 가능. 실제 품질 측정 전 잠정값이며 회귀 실측에서 부족하면 올린다.
 - 이 모델은 `temperature`를 받지 않는다(400). 계획했던 "temperature 0"은 구조화 출력 + `effort: low` + 지침으로 대체한다. 같은 질문의 판정 일관성은 회귀 실측으로 확인해야 한다.
-- 채점 모델은 STEP 10에서 확정.
+- 채점 확정(STEP 10): `claude-sonnet-5-5`(입력 $2 / 출력 $10 per MTok, 2026-10 기준), `effort: high`, `AI_GRADER_MODEL`로 교체 가능. 실제 품질 측정 전 잠정값. 서버 측 대체(`fallbacks: "default"`, 베타 `server-side-fallback-2026-07-01`)를 켰다: 안전 분류기가 거절한 일부 범주를 다른 모델로 재시도한다. Claude API 전용이므로 다른 플랫폼이나 다른 모델로 바꾸면 이 설정을 재검토해야 한다.
 
 ## ADR-009 단계별 커밋 — Accepted (2026-10-30)
 - 결정: 각 STEP 검증 완료 후 `main`에 로컬 커밋 1개 이상(`[STEP NN] ...`). push는 사용자 요청 시에만.
@@ -160,3 +160,16 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 노트는 종료 후에도 읽고 쓸 수 있다(게임 상태와 무관한 개인 기록). 여러 탭은 마지막 저장 우선. 판정기 입력과 로그에 넣지 않는다.
 - 자동 저장: 입력 멈춤 800ms 후·포커스 이탈 시 저장, 한 번에 하나만 전송, 페이지를 떠날 때 `keepalive`로 전송. 불러오기 실패 시 빈 내용으로 덮어쓰지 않도록 편집을 막는다.
 - 바텀시트는 `shadcn add sheet`가 ADR-012로 수정한 `button.tsx` 덮어쓰기를 요구해 Base UI Dialog로 직접 작성했다.
+
+## ADR-022 최종 추리 채점과 결과 — Accepted (2026-10-31)
+- 흐름은 ADR-020과 같다(예약 → 호출 → 확정/해제). 질문과 제출은 세션의 `inFlight` 하나를 공유한다. 채점 lease 120초(시도당 45초 × 2 + 재시도 대기보다 길게). 시도 문서 ID는 requestId.
+- 합산(불변조건 8): 모델은 `{criterionId, met, rationale}`만 반환하고 서버가 `computeScore`로 합산한다. 배점·필수 여부는 모델에 보내지 않는다(`prompts/AI-GRADER.md` 입력에서 제외).
+- 항목이 빠지거나 모르는 ID·중복이 있으면 잘못된 출력(503, 미차감)이다. `computeScore`의 "결과 없는 항목은 미충족"을 그대로 쓰면 모델 오류로 플레이어가 제출 기회를 잃기 때문이다.
+- 진행 중 비노출(불변조건 6): 채점 모델은 진상을 입력으로 받으므로 그 문장을 진행 중에 내보내지 않는다. 제출 응답은 점수·정답 여부·서버 고정 피드백·남은 횟수·상태만 담는다. 대가로 무엇이 부족한지 구체적으로 알려 주지 못한다. 근거와 기준 설명은 종료 후 `GET /result`로만 나간다.
+- 포기: 진행 중인 AI 호출의 예약을 빼앗아 결과가 저장되지 않게 한다. 이미 비용을 낸 호출 결과는 버린다. 이미 끝난 세션의 새 포기 요청은 409.
+- 결과: 종료 상태 4종에서만 응답하고 진행 중이면 403(소유자에게 존재를 숨길 이유가 없어 404와 구분). 진상은 세션에 고정된 버전을 쓴다. 화면은 클라이언트에서 불러오므로 서버 HTML·RSC payload에 진상이 없다. 답변은 `no-store`.
+- 점수: 결과의 `score`는 시도별 최고점(ADR-016), 제출 응답의 `score`는 이번 시도 점수. 최고점이 80 이상이어도 필수 항목이 빠졌으면 오답이므로 화면은 상태와 함께 표시한다.
+- 내 기록: `/history`. `GET /api/me/sessions` 응답에 `caseTitle`·`score`를 추가했다(이미 플레이어에게 알려 준 값만). 전역 메뉴에는 넣지 않는다(360px 헤더 포화).
+- 다른 탭 동기화: 질문·힌트·제출·포기가 409를 받으면 세션을 다시 조회해 끝났을 때만 화면을 새로 불러온다. 입력 중인 내용을 불필요하게 잃지 않기 위해서다.
+- 노트: 화면이 사라질 때(결과로 이동 등) 저장하지 않은 내용을 `keepalive`로 보낸다.
+- 공용화: `AiError`(판정·채점), `acquireLeaseInTx`·`releaseLease`. `PreviewNotice`는 사용처가 없어져 삭제.

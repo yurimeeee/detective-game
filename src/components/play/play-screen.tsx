@@ -1,41 +1,58 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { CasePanel } from "@/components/play/case-panel";
+import { GiveUpButton } from "@/components/play/give-up-button";
 import { HintsPanel } from "@/components/play/hints-panel";
 import { MessageList } from "@/components/play/message-list";
 import { NotePanel } from "@/components/play/note-panel";
 import { PlayStatus } from "@/components/play/play-status";
 import { QuestionComposer } from "@/components/play/question-composer";
 import { SessionEnded } from "@/components/play/session-ended";
+import { SubmitPanel } from "@/components/play/submit-panel";
 import { useHints } from "@/components/play/use-hints";
 import { useNote } from "@/components/play/use-note";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { askQuestion, fetchOlderQuestions } from "@/features/session/session-api";
-import { apiErrorMessage, newRequestId } from "@/lib/api-client";
-import { QUESTION_LIMIT, isTerminalStatus, type SessionView } from "@/shared/game";
+import { askQuestion, fetchOlderQuestions, fetchSessionView } from "@/features/session/session-api";
+import { apiErrorMessage, ClientApiError, newRequestId } from "@/lib/api-client";
+import {
+  QUESTION_LIMIT,
+  SUBMIT_ATTEMPT_LIMIT,
+  isTerminalStatus,
+  type SessionView,
+  type SubmitAnswerResponse,
+} from "@/shared/game";
 
 /**
  * 플레이 화면. 데스크톱(lg 이상)은 사건 패널 + 대화 2패널, 모바일은 1컬럼에 입력창 하단 고정(ADR-013).
  * 힌트·노트는 데스크톱에서 사건 패널 아래, 모바일에서 바텀시트로 보여 주며 상태는 하나를 공유한다.
- * 제출(STEP 10)은 아직 연결되지 않았다.
  */
-export function PlayScreen({ view }: { view: SessionView }) {
+export function PlayScreen({
+  view,
+  onSessionChanged,
+}: {
+  view: SessionView;
+  /** 다른 탭에서 사건이 끝난 경우 등 서버 상태로 화면을 다시 불러온다. */
+  onSessionChanged: () => void;
+}) {
   const { session, case: caseSummary } = view;
   const { authFetch } = useAuth();
+  const router = useRouter();
   const [questions, setQuestions] = useState(view.questions);
   const [nextCursor, setNextCursor] = useState(view.nextCursor);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [questionCount, setQuestionCount] = useState(session.questionCount);
   // 실패 후 같은 질문을 다시 보내면 같은 requestId를 쓴다(응답만 유실된 경우 재판정·중복 차감 방지).
   const unsent = useRef<{ text: string; requestId: string } | null>(null);
-  const hints = useHints(authFetch, session.id, session.hintLevel);
+  const hints = useHints(authFetch, session.id, session.hintLevel, syncIfEnded);
   const note = useNote(authFetch, session.id);
-  const [sheet, setSheet] = useState<"hints" | "note" | null>(null);
+  const [attemptCount, setAttemptCount] = useState(session.attemptCount);
+  const [sheet, setSheet] = useState<"hints" | "note" | "submit" | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   // 이전 기록을 앞에 붙일 때 보던 위치를 유지하기 위한 스크롤 기준점
   const anchor = useRef<{ height: number; top: number } | null>(null);
@@ -71,8 +88,23 @@ export function PlayScreen({ view }: { view: SessionView }) {
     }
   }
 
-  function notConnected() {
-    toast.info("아직 연결되지 않은 기능입니다.");
+  /** 409를 받으면 다른 탭에서 사건이 끝났는지 확인하고, 끝났으면 종료 화면으로 바꾼다. */
+  function syncIfEnded(error: unknown) {
+    if (!(error instanceof ClientApiError) || error.status !== 409) return;
+    fetchSessionView(authFetch, session.id)
+      .then((latest) => {
+        if (isTerminalStatus(latest.session.status)) onSessionChanged();
+      })
+      .catch(() => {});
+  }
+
+  function goToResult() {
+    router.push(`/result/${session.id}`);
+  }
+
+  function handleGraded(result: SubmitAnswerResponse) {
+    setAttemptCount(SUBMIT_ATTEMPT_LIMIT - result.attemptsRemaining);
+    if (isTerminalStatus(result.status)) goToResult();
   }
 
   async function handleQuestion(text: string) {
@@ -88,6 +120,7 @@ export function PlayScreen({ view }: { view: SessionView }) {
       return true;
     } catch (error) {
       toast.error(apiErrorMessage(error));
+      syncIfEnded(error);
       return false;
     }
   }
@@ -139,7 +172,7 @@ export function PlayScreen({ view }: { view: SessionView }) {
           <PlayStatus
             questionCount={questionCount}
             hintLevel={hints.hintLevel}
-            attemptCount={session.attemptCount}
+            attemptCount={attemptCount}
           />
           <div className="flex gap-2">
             <Button
@@ -159,9 +192,17 @@ export function PlayScreen({ view }: { view: SessionView }) {
               노트
             </Button>
             {ended ? null : (
-              <Button variant="outline" size="lg" onClick={notConnected}>
-                추리 제출
-              </Button>
+              <>
+                <Button variant="outline" size="lg" onClick={() => setSheet("submit")}>
+                  추리 제출
+                </Button>
+                <GiveUpButton
+                  authFetch={authFetch}
+                  sessionId={session.id}
+                  onGaveUp={goToResult}
+                  onConflict={syncIfEnded}
+                />
+              </>
             )}
           </div>
         </div>
@@ -208,6 +249,18 @@ export function PlayScreen({ view }: { view: SessionView }) {
         <SheetContent>
           <SheetTitle>추리 노트</SheetTitle>
           {notePanel}
+        </SheetContent>
+      </Sheet>
+      <Sheet open={sheet === "submit"} onOpenChange={(open) => setSheet(open ? "submit" : null)}>
+        <SheetContent className="sm:mx-auto sm:max-w-2xl">
+          <SheetTitle>최종 추리 제출</SheetTitle>
+          <SubmitPanel
+            authFetch={authFetch}
+            sessionId={session.id}
+            attemptCount={attemptCount}
+            onGraded={handleGraded}
+            onConflict={syncIfEnded}
+          />
         </SheetContent>
       </Sheet>
     </div>

@@ -19,7 +19,10 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
       <header className="flex flex-col gap-2">
         <h1 className="font-heading text-2xl font-bold md:text-3xl">사건 목록</h1>
         <p className="text-sm text-muted-foreground">
-          검수를 마친 사건만 공개됩니다. 장르와 난이도로 골라 보세요.
+          검수를 마친 사건만 공개됩니다. 장르와 난이도로 골라 보세요.{" "}
+          <Link href="/history" className="font-medium text-primary underline underline-offset-4">
+            내 기록
+          </Link>
         </p>
       </header>
       <Suspense

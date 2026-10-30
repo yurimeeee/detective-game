@@ -100,6 +100,10 @@ export function useNote(authFetch: AuthFetch, sessionId: string) {
       document.removeEventListener("visibilitychange", leave);
       window.removeEventListener("pagehide", leave);
       clearTimeout(timer.current);
+      // 결과 화면으로 넘어가는 등 화면이 사라질 때도 입력을 잃지 않는다.
+      if (latest.current !== saved.current) {
+        saveNote(authFetch, sessionId, latest.current, { keepalive: true }).catch(() => {});
+      }
     };
   }, [authFetch, sessionId]);
 

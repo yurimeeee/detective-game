@@ -22,6 +22,7 @@ const FORBIDDEN = [
   { label: "server repo (sessions)", pattern: /session owned by another user/ },
   { label: "anthropic sdk", pattern: /@anthropic-ai\/sdk|api\.anthropic\.com/ },
   { label: "judge prompt", pattern: /MIGUNG_JUDGE_PROMPT/ },
+  { label: "grader prompt", pattern: /MIGUNG_GRADER_PROMPT/ },
 ];
 
 function* walk(dir) {

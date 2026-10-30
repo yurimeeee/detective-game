@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
+import type { AiUsage } from "@/server/ai/ai-error";
 import type { CaseSecret } from "@/server/schemas/case-docs";
 import { VerdictSchema, type Verdict } from "@/shared/game";
 
@@ -43,31 +44,11 @@ export const JudgeOutputSchema = z.object({
 });
 export type JudgeOutput = z.infer<typeof JudgeOutputSchema>;
 
-export type JudgeUsage = {
-  inputTokens: number;
-  outputTokens: number;
-  cacheReadTokens: number;
-  cacheWriteTokens: number;
-};
-
-export type JudgeResponse = { output: JudgeOutput; usage: JudgeUsage };
+export type JudgeResponse = { output: JudgeOutput; usage: AiUsage };
 
 export interface QuestionJudge {
   readonly model: string;
   judge(input: JudgeInput): Promise<JudgeResponse>;
-}
-
-export type JudgeFailure = "timeout" | "upstream" | "refused" | "invalid-output" | "config";
-
-/** 판정 실패. message에는 질문·사건 내용을 넣지 않는다(로그에 남는다). */
-export class JudgeError extends Error {
-  constructor(
-    readonly failure: JudgeFailure,
-    message: string = failure,
-  ) {
-    super(message);
-    this.name = "JudgeError";
-  }
 }
 
 /** 허용된 단서만 남긴다. 단서는 YES/NO로 사실이 밝혀질 때만 해당하고, 그 외 판정이나 모르는 ID는 버린다. */

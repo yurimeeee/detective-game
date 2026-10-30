@@ -1,13 +1,11 @@
 import "server-only";
 
-import { JudgeError, resolveClueId, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
+import { AiError } from "@/server/ai/ai-error";
+import { resolveClueId, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
 import { ApiError } from "@/server/http/api-error";
 import { getCaseSecret, getCaseSummaryForSession } from "@/server/repos/cases-repo";
-import {
-  confirmQuestion,
-  releaseQuestion,
-  reserveQuestion,
-} from "@/server/repos/question-requests-repo";
+import { releaseLease } from "@/server/repos/lease";
+import { confirmQuestion, reserveQuestion } from "@/server/repos/question-requests-repo";
 import { listSessionQuestions } from "@/server/repos/sessions-repo";
 import { QUESTION_LIMIT, type AskQuestionResponse } from "@/shared/game";
 
@@ -16,7 +14,7 @@ const RETRY_MESSAGE =
 const REFUSED_MESSAGE =
   "이 질문은 판정할 수 없습니다. 질문 횟수는 차감되지 않았으니 표현을 바꿔 주세요.";
 
-function toApiError(error: JudgeError): ApiError {
+function toApiError(error: AiError): ApiError {
   return error.failure === "refused"
     ? new ApiError("INVALID_ARGUMENT", REFUSED_MESSAGE, "judge refused")
     : new ApiError("UNAVAILABLE", RETRY_MESSAGE, `judge ${error.failure}: ${error.message}`);
@@ -73,10 +71,10 @@ export async function askQuestion(params: {
       clueId: resolveClueId(output, secret.keyClues),
     });
   } catch (error) {
-    await releaseQuestion(sessionId, requestId).catch((releaseError: unknown) => {
+    await releaseLease(sessionId, requestId).catch((releaseError: unknown) => {
       console.error(`[ai] release failed trace=${traceId}`, (releaseError as Error).message);
     });
-    if (error instanceof JudgeError) throw toApiError(error);
+    if (error instanceof AiError) throw toApiError(error);
     throw error;
   }
 }

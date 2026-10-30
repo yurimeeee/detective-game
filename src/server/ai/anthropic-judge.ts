@@ -3,8 +3,9 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 
+import { AiError } from "@/server/ai/ai-error";
+import { toAiError, toAiUsage, type AnthropicOptions } from "@/server/ai/anthropic-client";
 import {
-  JudgeError,
   JudgeOutputSchema,
   type JudgeInput,
   type JudgeResponse,
@@ -16,24 +17,7 @@ import { buildCaseData, buildUserMessage, JUDGE_SYSTEM_PROMPT } from "@/server/a
 export const JUDGE_TIMEOUT_MS = 15_000;
 export const JUDGE_MAX_RETRIES = 1;
 
-function toJudgeError(error: unknown): JudgeError {
-  if (error instanceof JudgeError) return error;
-  if (error instanceof Anthropic.APIConnectionTimeoutError) return new JudgeError("timeout");
-  if (error instanceof Anthropic.AuthenticationError) return new JudgeError("config", "auth");
-  if (error instanceof Anthropic.APIError) {
-    return new JudgeError("upstream", `status ${error.status ?? "none"}`);
-  }
-  // SDK의 구조화 출력 파싱 실패 등. 원문에 모델 출력이 있을 수 있어 메시지를 옮기지 않는다.
-  return new JudgeError("invalid-output");
-}
-
-export function createAnthropicJudge(options: {
-  apiKey: string;
-  model: string;
-  maxRetries?: number;
-  timeout?: number;
-  fetch?: typeof fetch;
-}): QuestionJudge {
+export function createAnthropicJudge(options: AnthropicOptions): QuestionJudge {
   const client = new Anthropic({
     apiKey: options.apiKey,
     timeout: options.timeout ?? JUDGE_TIMEOUT_MS,
@@ -61,20 +45,12 @@ export function createAnthropicJudge(options: {
           ],
           messages: [{ role: "user", content: buildUserMessage({ history, question }) }],
         });
-        if (response.stop_reason === "refusal") throw new JudgeError("refused");
+        if (response.stop_reason === "refusal") throw new AiError("refused");
         const parsed = JudgeOutputSchema.safeParse(response.parsed_output);
-        if (!parsed.success) throw new JudgeError("invalid-output");
-        return {
-          output: parsed.data,
-          usage: {
-            inputTokens: response.usage.input_tokens,
-            outputTokens: response.usage.output_tokens,
-            cacheReadTokens: response.usage.cache_read_input_tokens ?? 0,
-            cacheWriteTokens: response.usage.cache_creation_input_tokens ?? 0,
-          },
-        };
+        if (!parsed.success) throw new AiError("invalid-output");
+        return { output: parsed.data, usage: toAiUsage(response.usage) };
       } catch (error) {
-        throw toJudgeError(error);
+        throw toAiError(error);
       }
     },
   };

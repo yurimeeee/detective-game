@@ -36,6 +36,14 @@ export function isTerminalStatus(status: SessionStatus): status is TerminalStatu
   return status !== "IN_PROGRESS";
 }
 
+export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
+  IN_PROGRESS: "진행 중",
+  SOLVED: "해결",
+  FAILED: "제출 기회 소진",
+  GAVE_UP: "포기",
+  EXPIRED: "기간 만료",
+};
+
 /** 사용자 입력: 질문. 앞뒤 공백 제거 후 1~200자. */
 export const QuestionTextSchema = z.string().trim().min(1).max(QUESTION_MAX_LENGTH);
 /** 사용자 입력: 최종 추리. */
@@ -128,6 +136,55 @@ export const NoteResponseSchema = z.object({
 });
 export const SaveNoteResponseSchema = z.object({ updatedAt: z.iso.datetime() });
 
+export const SubmitAnswerBodySchema = z.object({
+  answer: AnswerTextSchema,
+  requestId: RequestIdSchema,
+});
+
+/** 채점 근거·기준 설명은 포함하지 않는다(진행 중 진상 유출 방지). 항목별 내역은 결과 조회로만 나간다. */
+export const SubmitAnswerResponseSchema = z.object({
+  /** 이번 제출의 점수 */
+  score: z.number().int().min(0).max(100),
+  isCorrect: z.boolean(),
+  feedback: z.string(),
+  attemptsRemaining: z.number().int().min(0).max(SUBMIT_ATTEMPT_LIMIT),
+  status: SessionStatusSchema,
+});
+export type SubmitAnswerResponse = z.infer<typeof SubmitAnswerResponseSchema>;
+
+export const GiveUpBodySchema = z.object({ requestId: RequestIdSchema });
+export const GiveUpResponseSchema = z.object({ session: PublicSessionSchema });
+export type GiveUpResponse = z.infer<typeof GiveUpResponseSchema>;
+
+/** 종료된 세션의 결과. 진상·루브릭 설명·채점 근거는 여기서만 내보낸다. */
+export const SessionResultSchema = z.object({
+  session: PublicSessionSchema,
+  case: PublicCaseSummarySchema,
+  /** 시도별 최고점. 제출하지 않았으면 null. */
+  score: z.number().int().min(0).max(100).nullable(),
+  isCorrect: z.boolean(),
+  solution: z.string(),
+  attempts: z.array(
+    z.object({
+      id: DocIdSchema,
+      answer: z.string(),
+      score: z.number().int().min(0).max(100),
+      passed: z.boolean(),
+      createdAt: z.iso.datetime(),
+      criteria: z.array(
+        z.object({
+          description: z.string(),
+          points: z.number().int(),
+          required: z.boolean(),
+          met: z.boolean(),
+          rationale: z.string(),
+        }),
+      ),
+    }),
+  ),
+});
+export type SessionResult = z.infer<typeof SessionResultSchema>;
+
 export const StartSessionBodySchema = z.object({
   caseId: CaseIdSchema,
   requestId: RequestIdSchema,
@@ -155,4 +212,10 @@ export const SessionViewSchema = QuestionPageSchema.extend({
 export type SessionView = z.infer<typeof SessionViewSchema>;
 
 export const ActiveSessionResponseSchema = z.object({ session: PublicSessionSchema.nullable() });
-export const SessionListResponseSchema = z.object({ sessions: z.array(PublicSessionSchema) });
+/** 내 기록 한 줄. 점수는 이미 플레이어에게 알려 준 값(시도별 최고점)만 담는다. */
+export const SessionRecordSchema = PublicSessionSchema.extend({
+  caseTitle: z.string(),
+  score: z.number().int().min(0).max(100).nullable(),
+});
+export type SessionRecord = z.infer<typeof SessionRecordSchema>;
+export const SessionListResponseSchema = z.object({ sessions: z.array(SessionRecordSchema) });

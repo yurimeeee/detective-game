@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST as ask } from "@/app/api/sessions/[sessionId]/questions/route";
 import { POST as startSession } from "@/app/api/sessions/route";
-import { JudgeError, type JudgeInput, type JudgeResponse } from "@/server/ai/judge";
+import { AiError } from "@/server/ai/ai-error";
+import type { JudgeInput, JudgeResponse } from "@/server/ai/judge";
 import { mockJudge } from "@/server/ai/mock-judge";
 import { getAdminDb } from "@/server/firebase-admin";
 import { QUESTION_LEASE_MS } from "@/server/repos/question-requests-repo";
@@ -219,11 +220,11 @@ describe("idempotency and concurrency", () => {
 
 describe("failure and recovery", () => {
   const failures: [string, unknown, number][] = [
-    ["timeout", new JudgeError("timeout"), 503],
-    ["upstream", new JudgeError("upstream", "status 500"), 503],
-    ["invalid output", new JudgeError("invalid-output"), 503],
-    ["bad key", new JudgeError("config", "auth"), 503],
-    ["refusal", new JudgeError("refused"), 400],
+    ["timeout", new AiError("timeout"), 503],
+    ["upstream", new AiError("upstream", "status 500"), 503],
+    ["invalid output", new AiError("invalid-output"), 503],
+    ["bad key", new AiError("config", "auth"), 503],
+    ["refusal", new AiError("refused"), 400],
     ["unexpected error", new Error(`boom ${SECRET}`), 500],
   ];
   it.each(failures)("%s: not counted, lease freed, no leak", async (_n, error, status) => {
@@ -245,7 +246,7 @@ describe("failure and recovery", () => {
   it("the same requestId can retry after a failure and counts once", async () => {
     const { token, sessionId } = await setup();
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    judgeFn.mockRejectedValueOnce(new JudgeError("timeout"));
+    judgeFn.mockRejectedValueOnce(new AiError("timeout"));
     const body = { question: "재시도 질문", requestId: newRequestId() };
     expect((await post(token, sessionId, body)).status).toBe(503);
     log.mockRestore();

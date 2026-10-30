@@ -20,9 +20,11 @@ import {
   PublicQuestionSchema,
   PublicSessionSchema,
   QUESTION_PAGE_SIZE,
+  SessionRecordSchema,
   type PublicQuestion,
   type PublicSession,
   type QuestionPage,
+  type SessionRecord,
 } from "@/shared/game";
 import { CaseIdSchema, DocIdSchema } from "@/shared/ids";
 
@@ -126,6 +128,31 @@ export function toPublicSession(session: OwnedSession): PublicSession {
     lastActivityAt: session.lastActivityAt.toISOString(),
     completedAt: session.completedAt?.toISOString(),
   });
+}
+
+const UNKNOWN_CASE_TITLE = "알 수 없는 사건";
+
+/** 내 기록 목록. 사건이 비공개로 바뀌어도 이미 플레이한 기록의 제목은 보여 준다. */
+export async function toSessionRecords(
+  sessions: OwnedSession[],
+  db: Firestore = getAdminDb(),
+): Promise<SessionRecord[]> {
+  const caseIds = [...new Set(sessions.map((s) => s.caseId))];
+  const snaps = caseIds.length
+    ? await db.getAll(...caseIds.map((id) => db.collection(COLLECTIONS.cases).doc(id)))
+    : [];
+  const titles = new Map(
+    snaps
+      .filter((snap) => snap.exists)
+      .map((snap) => [snap.id, parseSnapshot(CaseDocSchema, snap).title]),
+  );
+  return sessions.map((session) =>
+    SessionRecordSchema.parse({
+      ...toPublicSession(session),
+      caseTitle: titles.get(session.caseId) ?? UNKNOWN_CASE_TITLE,
+      score: session.score ?? null,
+    }),
+  );
 }
 
 export function activePointerRef(uid: string, caseId: string, db: Firestore = getAdminDb()) {

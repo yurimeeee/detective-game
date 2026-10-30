@@ -6,6 +6,7 @@ import { applyQuestionAnswered, checkCanAsk } from "@/domain/session-machine";
 import { getAdminDb } from "@/server/firebase-admin";
 import { ApiError } from "@/server/http/api-error";
 import { COLLECTIONS, parseSnapshot } from "@/server/repos/firestore-utils";
+import { acquireLeaseInTx } from "@/server/repos/lease";
 import {
   contentFingerprint,
   readOwnedSession,
@@ -63,12 +64,13 @@ export async function reserveQuestion(
 ): Promise<QuestionReservation> {
   if (!DocIdSchema.safeParse(sessionId).success)
     throw new ApiError("NOT_FOUND", undefined, "invalid session id");
-  const ref = sessionRef(sessionId, db);
-  const reqRef = requestRef(sessionId, requestId, db);
   const fingerprint = contentFingerprint(question);
 
   return db.runTransaction(async (tx): Promise<QuestionReservation> => {
-    const [sessionSnap, requestSnap] = await tx.getAll(ref, reqRef);
+    const [sessionSnap, requestSnap] = await tx.getAll(
+      sessionRef(sessionId, db),
+      requestRef(sessionId, requestId, db),
+    );
     const session = readOwnedSession(sessionSnap, uid);
 
     const existing = requestSnap.exists ? parseSnapshot(RequestDocSchema, requestSnap) : undefined;
@@ -80,37 +82,17 @@ export async function reserveQuestion(
     const allowed = checkCanAsk(session, now);
     if (!allowed.ok) throw cannotAskError(allowed.error);
 
-    const lease = session.inFlight;
-    if (lease && lease.expiresAt > now) {
-      throw new ApiError("CONFLICT", undefined, "another request is in flight");
-    }
-    // 서버가 판정 도중 죽어 남은 예약을 회수한다. 질문 횟수는 확정 때만 늘어나므로 되돌릴 것이 없다.
-    if (lease && lease.requestId !== requestId) {
-      const staleRef = requestRef(sessionId, lease.requestId, db);
-      const staleSnap = await tx.get(staleRef);
-      if (staleSnap.exists) tx.update(staleRef, { status: "FAILED", updatedAt: now });
-    }
-
-    const next = GameSessionDocSchema.parse({
-      ...session,
-      inFlight: {
-        requestId,
-        kind: "question",
-        expiresAt: new Date(now.getTime() + QUESTION_LEASE_MS),
-      },
-      version: session.version + 1,
+    const next = await acquireLeaseInTx(tx, {
+      sessionId,
+      session,
+      requestId,
+      kind: "question",
+      fingerprint,
+      existing,
+      leaseMs: QUESTION_LEASE_MS,
+      now,
+      db,
     });
-    tx.set(ref, next);
-    tx.set(
-      reqRef,
-      RequestDocSchema.parse({
-        kind: "question",
-        status: "PENDING",
-        fingerprint,
-        createdAt: existing?.createdAt ?? now,
-        updatedAt: now,
-      } satisfies RequestDoc),
-    );
     return { kind: "reserved", session: { ...next, id: sessionId } };
   });
 }
@@ -192,28 +174,4 @@ export async function confirmQuestion(
 
   if ("rejected" in outcome) throw cannotAskError(outcome.rejected);
   return outcome;
-}
-
-/** 판정 실패 시 예약을 푼다. 횟수는 그대로이고, 이 요청의 예약이 아니면 아무것도 하지 않는다. */
-export async function releaseQuestion(
-  sessionId: string,
-  requestId: string,
-  now: Date = new Date(),
-  db: Firestore = getAdminDb(),
-): Promise<void> {
-  const ref = sessionRef(sessionId, db);
-  const reqRef = requestRef(sessionId, requestId, db);
-  await db.runTransaction(async (tx) => {
-    const session = parseSnapshot(GameSessionDocSchema, await tx.get(ref));
-    if (session.inFlight?.requestId !== requestId) return;
-    tx.set(
-      ref,
-      GameSessionDocSchema.parse({
-        ...session,
-        inFlight: undefined,
-        version: session.version + 1,
-      }),
-    );
-    tx.update(reqRef, { status: "FAILED", updatedAt: now });
-  });
 }

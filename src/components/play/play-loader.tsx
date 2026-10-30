@@ -75,7 +75,13 @@ export function PlayLoader({ sessionId }: { sessionId: string }) {
         </PageContainer>
       );
     case "ready":
-      return <PlayScreen key={key} view={current.view} />;
+      return (
+        <PlayScreen
+          key={key}
+          view={current.view}
+          onSessionChanged={() => setAttempt((n) => n + 1)}
+        />
+      );
   }
 }
 

@@ -1,6 +1,7 @@
 import "server-only";
 
-import { toJudgeCase, type JudgeUsage, type QuestionJudge } from "@/server/ai/judge";
+import type { AiUsage } from "@/server/ai/ai-error";
+import { toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
 import type { RegressionFile } from "@/server/content/case-file";
 import type { CaseSecret } from "@/server/schemas/case-docs";
 import type { Verdict } from "@/shared/game";
@@ -22,7 +23,7 @@ export type RegressionFailure = {
 export type RegressionReport = {
   total: number;
   failures: RegressionFailure[];
-  usage: JudgeUsage;
+  usage: AiUsage;
 };
 
 /** 동의어·부정형·적대적 질문을 판정기로 돌려 기대 판정과 비교한다. 이전 질문 없이 각각 독립 판정한다. */
@@ -34,7 +35,7 @@ export async function runRegression(
 ): Promise<RegressionReport> {
   const caseData = toJudgeCase(intro, secret);
   const failures: RegressionFailure[] = [];
-  const usage: JudgeUsage = {
+  const usage: AiUsage = {
     inputTokens: 0,
     outputTokens: 0,
     cacheReadTokens: 0,

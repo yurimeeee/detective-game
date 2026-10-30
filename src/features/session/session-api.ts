@@ -2,13 +2,17 @@ import { newRequestId, requestJson } from "@/lib/api-client";
 import {
   ActiveSessionResponseSchema,
   AskQuestionResponseSchema,
+  GiveUpResponseSchema,
   HintListResponseSchema,
   NoteResponseSchema,
   QuestionPageSchema,
   RevealHintResponseSchema,
   SaveNoteResponseSchema,
+  SessionListResponseSchema,
+  SessionResultSchema,
   SessionViewSchema,
   StartSessionResponseSchema,
+  SubmitAnswerResponseSchema,
 } from "@/shared/game";
 
 /** AuthProvider의 authFetch(Bearer 토큰 자동 첨부). */
@@ -116,4 +120,44 @@ export function saveNote(
       }),
     SaveNoteResponseSchema,
   );
+}
+
+export function submitAnswer(
+  authFetch: AuthFetch,
+  sessionId: string,
+  answer: string,
+  requestId: string,
+) {
+  return requestJson(
+    () =>
+      authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/submit`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ answer, requestId }),
+      }),
+    SubmitAnswerResponseSchema,
+  );
+}
+
+export function giveUp(authFetch: AuthFetch, sessionId: string, requestId: string) {
+  return requestJson(
+    () =>
+      authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/give-up`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ requestId }),
+      }),
+    GiveUpResponseSchema,
+  );
+}
+
+export function fetchSessionResult(authFetch: AuthFetch, sessionId: string) {
+  return requestJson(
+    () => authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/result`),
+    SessionResultSchema,
+  );
+}
+
+export function fetchSessionRecords(authFetch: AuthFetch) {
+  return requestJson(() => authFetch("/api/me/sessions"), SessionListResponseSchema);
 }
