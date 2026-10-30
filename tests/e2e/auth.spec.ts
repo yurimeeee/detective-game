@@ -8,7 +8,7 @@ test.describe("anonymous auth (Auth emulator)", () => {
     await expect(page.getByRole("button", { name: "익명 플레이어" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "사건 시작하기" }).click();
-    await expect(page).toHaveURL(/\/play\/preview-session$/);
+    await expect(page).toHaveURL(/\/play\/[A-Za-z0-9_-]+$/);
     await expect(page.getByRole("button", { name: "익명 플레이어" })).toBeVisible();
 
     await page.reload();
@@ -57,7 +57,7 @@ test.describe("anonymous auth (Auth emulator)", () => {
 
     await page.unroute(AUTH_EMULATOR);
     await page.getByRole("button", { name: "다시 시도" }).click();
-    await expect(page).toHaveURL(/\/play\/preview-session$/);
+    await expect(page).toHaveURL(/\/play\/[A-Za-z0-9_-]+$/);
     await expect(page.getByRole("button", { name: "익명 플레이어" })).toBeVisible();
   });
 });

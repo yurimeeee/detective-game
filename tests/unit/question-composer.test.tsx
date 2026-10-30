@@ -31,6 +31,13 @@ describe("QuestionComposer", () => {
     expect(input).toHaveValue("");
   });
 
+  it("keeps the text when the handler reports it was not sent", async () => {
+    render(<QuestionComposer onSubmit={() => false} />);
+    const input = screen.getByLabelText("질문 입력");
+    await userEvent.type(input, "보내지 못한 질문{Enter}");
+    expect(input).toHaveValue("보내지 못한 질문");
+  });
+
   it("inserts a newline on Shift+Enter instead of submitting", async () => {
     const onSubmit = vi.fn();
     render(<QuestionComposer onSubmit={onSubmit} />);

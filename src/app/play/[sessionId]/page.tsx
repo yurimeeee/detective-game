@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { PlayScreen } from "@/components/play/play-screen";
-import { Skeleton } from "@/components/ui/skeleton";
-import { PREVIEW_CASES, PREVIEW_MESSAGES } from "@/features/preview/placeholder-data";
+import { PlayLoader } from "@/components/play/play-loader";
+import { PlaySkeleton } from "@/components/play/play-skeleton";
+import { DocIdSchema } from "@/shared/ids";
 
 export const metadata: Metadata = { title: "플레이" };
 
@@ -16,17 +17,8 @@ export default function PlayPage({ params }: PageProps<"/play/[sessionId]">) {
 }
 
 async function PlayContent({ params }: Pick<PageProps<"/play/[sessionId]">, "params">) {
-  // STEP 07에서 sessionId로 소유권 검증 후 세션을 조회한다. 지금은 미리보기 데이터만 사용.
-  await params;
-  return <PlayScreen caseSummary={PREVIEW_CASES[1]} initialMessages={PREVIEW_MESSAGES} />;
-}
-
-function PlaySkeleton() {
-  return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4" aria-busy="true">
-      <span className="sr-only">게임을 불러오는 중입니다</span>
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-64 w-full" />
-    </div>
-  );
+  const { sessionId } = await params;
+  // 형식이 잘못된 ID는 API를 부르지 않고 404. 소유권은 클라이언트가 토큰으로 API에서 확인한다.
+  if (!DocIdSchema.safeParse(sessionId).success) notFound();
+  return <PlayLoader sessionId={sessionId} />;
 }

@@ -7,7 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { QUESTION_MAX_LENGTH } from "@/shared/game";
 
 type QuestionComposerProps = {
-  onSubmit: (question: string) => void;
+  /** false를 반환하면 전송하지 않은 것으로 보고 입력을 유지한다. */
+  onSubmit: (question: string) => boolean | void;
   disabled?: boolean;
   /** 비활성 사유(질문 소진 등). 스크린리더에도 전달된다. */
   disabledReason?: string;
@@ -24,8 +25,7 @@ export function QuestionComposer({ onSubmit, disabled, disabledReason }: Questio
 
   function submit() {
     if (!canSubmit) return;
-    onSubmit(trimmed);
-    setValue("");
+    if (onSubmit(trimmed) !== false) setValue("");
   }
 
   return (

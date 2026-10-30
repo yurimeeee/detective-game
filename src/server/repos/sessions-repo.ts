@@ -6,9 +6,23 @@ import { applyExpiry } from "@/domain/session-machine";
 import { getAdminDb } from "@/server/firebase-admin";
 import { ApiError } from "@/server/http/api-error";
 import { COLLECTIONS, parseSnapshot } from "@/server/repos/firestore-utils";
-import { GameSessionDocSchema, type GameSessionDoc } from "@/server/schemas/session-docs";
-import { PublicSessionSchema, type PublicSession } from "@/shared/game";
-import { DocIdSchema } from "@/shared/ids";
+import { CaseDocSchema } from "@/server/schemas/case-docs";
+import {
+  ActiveSessionPointerSchema,
+  GameSessionDocSchema,
+  QuestionDocSchema,
+  type GameSessionDoc,
+  type QuestionDoc,
+} from "@/server/schemas/session-docs";
+import {
+  PublicQuestionSchema,
+  PublicSessionSchema,
+  QUESTION_PAGE_SIZE,
+  type PublicQuestion,
+  type PublicSession,
+  type QuestionPage,
+} from "@/shared/game";
+import { CaseIdSchema, DocIdSchema } from "@/shared/ids";
 
 export type OwnedSession = GameSessionDoc & { id: string };
 
@@ -92,4 +106,157 @@ export function toPublicSession(session: OwnedSession): PublicSession {
     lastActivityAt: session.lastActivityAt.toISOString(),
     completedAt: session.completedAt?.toISOString(),
   });
+}
+
+export function activePointerRef(uid: string, caseId: string, db: Firestore = getAdminDb()) {
+  return db
+    .collection(COLLECTIONS.users)
+    .doc(uid)
+    .collection(COLLECTIONS.activeSessions)
+    .doc(caseId);
+}
+
+const CASE_NOT_FOUND = "사건을 찾을 수 없습니다.";
+
+/**
+ * 사건을 시작하거나, 같은 사건의 진행 중 세션이 있으면 그것을 돌려준다(ADR-019).
+ * 포인터 문서를 트랜잭션에서 읽고 쓰므로 동시 요청(더블 클릭, 여러 탭)도 세션 하나로 수렴한다.
+ * 가리키던 세션이 만료됐으면 EXPIRED로 저장한 뒤 새 세션을 만든다.
+ */
+export async function startOrResumeSession(
+  uid: string,
+  caseId: string,
+  now: Date = new Date(),
+  db: Firestore = getAdminDb(),
+): Promise<{ session: OwnedSession; resumed: boolean }> {
+  if (!CaseIdSchema.safeParse(caseId).success) {
+    throw new ApiError("NOT_FOUND", CASE_NOT_FOUND, "invalid case id");
+  }
+  const pointerRef = activePointerRef(uid, caseId, db);
+  const caseRef = db.collection(COLLECTIONS.cases).doc(caseId);
+  const userRef = db.collection(COLLECTIONS.users).doc(uid);
+
+  return db.runTransaction(async (tx) => {
+    // 트랜잭션 규칙: 모든 읽기를 쓰기보다 먼저 한다.
+    const [pointerSnap, caseSnap, userSnap] = await tx.getAll(pointerRef, caseRef, userRef);
+
+    let expired: { ref: ReturnType<typeof sessionRef>; doc: GameSessionDoc } | undefined;
+    if (pointerSnap.exists) {
+      const pointer = parseSnapshot(ActiveSessionPointerSchema, pointerSnap);
+      const ref = sessionRef(pointer.sessionId, db);
+      const snap = await tx.get(ref);
+      if (snap.exists) {
+        const stored = parseSnapshot(GameSessionDocSchema, snap);
+        const current = applyExpiry(stored, now);
+        if (current.userId === uid && current.status === "IN_PROGRESS") {
+          return { session: { ...current, id: snap.id }, resumed: true };
+        }
+        if (stored.status === "IN_PROGRESS" && current.status === "EXPIRED") {
+          expired = { ref, doc: { ...current, version: stored.version + 1 } };
+        }
+      }
+    }
+
+    if (!caseSnap.exists) throw new ApiError("NOT_FOUND", CASE_NOT_FOUND, "case missing");
+    const caseDoc = parseSnapshot(CaseDocSchema, caseSnap);
+    if (!caseDoc.published) throw new ApiError("NOT_FOUND", CASE_NOT_FOUND, "case unpublished");
+    const secretSnap = await tx.get(
+      db
+        .collection(COLLECTIONS.caseSecrets)
+        .doc(caseId)
+        .collection(COLLECTIONS.caseSecretVersions)
+        .doc(String(caseDoc.contentVersion)),
+    );
+    if (!secretSnap.exists) {
+      throw new ApiError(
+        "UNAVAILABLE",
+        undefined,
+        `case ${caseId} v${caseDoc.contentVersion} has no secret`,
+      );
+    }
+
+    if (expired) tx.set(expired.ref, GameSessionDocSchema.parse(expired.doc));
+    const ref = db.collection(COLLECTIONS.sessions).doc();
+    const session = GameSessionDocSchema.parse({
+      userId: uid,
+      caseId,
+      // 시작 시점의 콘텐츠 버전을 고정한다. 이후 사건이 수정돼도 이 세션의 정답은 바뀌지 않는다.
+      caseVersion: caseDoc.contentVersion,
+      status: "IN_PROGRESS",
+      questionCount: 0,
+      hintLevel: 0,
+      attemptCount: 0,
+      startedAt: now,
+      lastActivityAt: now,
+      version: 0,
+    } satisfies GameSessionDoc);
+    tx.create(ref, session);
+    tx.set(pointerRef, { sessionId: ref.id, createdAt: now });
+    tx.set(
+      userRef,
+      userSnap.exists ? { lastPlayedAt: now } : { createdAt: now, lastPlayedAt: now },
+      { merge: true },
+    );
+    return { session: { ...session, id: ref.id }, resumed: false };
+  });
+}
+
+/** 사건의 진행 중 세션(만료 반영). 없으면 null. */
+export async function getActiveSession(
+  uid: string,
+  caseId: string,
+  now: Date = new Date(),
+  db: Firestore = getAdminDb(),
+): Promise<OwnedSession | null> {
+  if (!CaseIdSchema.safeParse(caseId).success) return null;
+  const pointerSnap = await activePointerRef(uid, caseId, db).get();
+  if (!pointerSnap.exists) return null;
+  const { sessionId } = parseSnapshot(ActiveSessionPointerSchema, pointerSnap);
+  try {
+    const session = await getOwnedSession(sessionId, uid, now, db);
+    return session.status === "IN_PROGRESS" ? session : null;
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "NOT_FOUND") return null;
+    throw error;
+  }
+}
+
+export function toPublicQuestion(id: string, doc: QuestionDoc): PublicQuestion {
+  return PublicQuestionSchema.parse({
+    id,
+    text: doc.text,
+    verdict: doc.verdict,
+    message: doc.message,
+    // 단서 ID 자체는 내보내지 않는다(ADR-007).
+    isKeyClue: Boolean(doc.clueId),
+    createdAt: doc.createdAt.toISOString(),
+  });
+}
+
+/**
+ * 질문 기록을 최신 쪽부터 페이지 단위로 읽는다. 반환 목록은 화면 표시 순서(오래된 것 → 최신).
+ * 호출자는 세션 소유권을 먼저 확인해야 한다. 커서는 이 세션의 질문 ID여야 한다.
+ */
+export async function listSessionQuestions(
+  sessionId: string,
+  { cursor, limit = QUESTION_PAGE_SIZE }: { cursor?: string; limit?: number } = {},
+  db: Firestore = getAdminDb(),
+): Promise<QuestionPage> {
+  const col = sessionRef(sessionId, db).collection(COLLECTIONS.questions);
+  let query = col.orderBy("createdAt", "desc");
+  if (cursor !== undefined) {
+    const invalid = new ApiError("INVALID_ARGUMENT", "잘못된 페이지 요청입니다.", "bad cursor");
+    if (!DocIdSchema.safeParse(cursor).success) throw invalid;
+    const cursorSnap = await col.doc(cursor).get();
+    if (!cursorSnap.exists) throw invalid;
+    query = query.startAfter(cursorSnap);
+  }
+  const snap = await query.limit(limit + 1).get();
+  const docs = snap.docs.slice(0, limit);
+  return {
+    questions: docs
+      .map((d) => toPublicQuestion(d.id, parseSnapshot(QuestionDocSchema, d)))
+      .reverse(),
+    nextCursor: snap.docs.length > limit ? docs.at(-1)?.id : undefined,
+  };
 }

@@ -4,6 +4,7 @@ import type { Firestore } from "firebase-admin/firestore";
 
 import { isPublishable } from "@/domain/content-status";
 import { getAdminDb } from "@/server/firebase-admin";
+import { ApiError } from "@/server/http/api-error";
 import {
   CaseDocSchema,
   CaseSecretSchema,
@@ -58,6 +59,19 @@ export async function getPublishedCase(
   const doc = parseSnapshot(CaseDocSchema, snap);
   if (!doc.published) return null;
   return { summary: toPublicCase(caseId, doc), contentVersion: doc.contentVersion };
+}
+
+/**
+ * 세션 화면용 공개 정보. 진행 중에 사건이 비공개로 바뀌어도 이미 시작한 세션은 이어서 볼 수 있도록
+ * 공개 여부를 확인하지 않는다. 호출자는 세션 소유권을 먼저 확인해야 한다.
+ */
+export async function getCaseSummaryForSession(
+  caseId: string,
+  db: Firestore = getAdminDb(),
+): Promise<PublicCaseSummary> {
+  const snap = await db.collection(COLLECTIONS.cases).doc(caseId).get();
+  if (!snap.exists) throw new ApiError("INTERNAL", undefined, `session case ${caseId} missing`);
+  return toPublicCase(caseId, parseSnapshot(CaseDocSchema, snap));
 }
 
 /** 서버 전용: 세션에 고정된 버전의 비공개 진상. 클라이언트 응답에 직접 넣지 말 것. */

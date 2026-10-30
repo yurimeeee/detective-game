@@ -1,49 +1,74 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { useAuth } from "@/components/auth/auth-provider";
 import { CasePanel } from "@/components/play/case-panel";
-import { MessageList, type QuestionMessage } from "@/components/play/message-list";
+import { MessageList } from "@/components/play/message-list";
 import { PlayStatus } from "@/components/play/play-status";
 import { QuestionComposer } from "@/components/play/question-composer";
+import { SessionEnded } from "@/components/play/session-ended";
 import { Button } from "@/components/ui/button";
-import type { PublicCaseSummary } from "@/shared/case";
-import { QUESTION_LIMIT } from "@/shared/game";
-
-type PlayScreenProps = {
-  caseSummary: PublicCaseSummary;
-  initialMessages: QuestionMessage[];
-};
+import { fetchOlderQuestions } from "@/features/session/session-api";
+import { apiErrorMessage } from "@/lib/api-client";
+import { QUESTION_LIMIT, isTerminalStatus, type SessionView } from "@/shared/game";
 
 /**
- * 플레이 화면 골격. 데스크톱(lg 이상)은 사건 패널 + 대화 2패널, 모바일은 1컬럼에 입력창 하단 고정.
- * STEP 02에서는 서버 연동 없이 로컬 상태로만 동작한다.
+ * 플레이 화면. 데스크톱(lg 이상)은 사건 패널 + 대화 2패널, 모바일은 1컬럼에 입력창 하단 고정(ADR-013).
+ * 질문 판정(STEP 08)·힌트(STEP 09)·제출(STEP 10)은 아직 연결되지 않았다.
  */
-export function PlayScreen({ caseSummary, initialMessages }: PlayScreenProps) {
-  const [messages, setMessages] = useState(initialMessages);
-  const endRef = useRef<HTMLDivElement>(null);
-  const questionCount = messages.length;
+export function PlayScreen({ view }: { view: SessionView }) {
+  const { session, case: caseSummary } = view;
+  const { authFetch } = useAuth();
+  const [questions, setQuestions] = useState(view.questions);
+  const [nextCursor, setNextCursor] = useState(view.nextCursor);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const logRef = useRef<HTMLDivElement>(null);
+  // 이전 기록을 앞에 붙일 때 보던 위치를 유지하기 위한 스크롤 기준점
+  const anchor = useRef<{ height: number; top: number } | null>(null);
+  const lastId = questions.at(-1)?.id;
 
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
-  }, [messages.length]);
+  useLayoutEffect(() => {
+    const log = logRef.current;
+    if (!log) return;
+    if (anchor.current) {
+      log.scrollTop = log.scrollHeight - anchor.current.height + anchor.current.top;
+      anchor.current = null;
+    }
+  }, [questions]);
 
-  function handleSubmit(question: string) {
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `local-${prev.length + 1}`,
-        question,
-        verdict: "UNKNOWN",
-        message: "미리보기 화면에서는 판정하지 않습니다.",
-      },
-    ]);
+  useLayoutEffect(() => {
+    // 처음 열 때와 새 질문이 뒤에 붙을 때 최신 질문으로 이동한다.
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+  }, [lastId]);
+
+  async function loadOlder() {
+    if (!nextCursor || !logRef.current) return;
+    setLoadingOlder(true);
+    try {
+      const page = await fetchOlderQuestions(authFetch, session.id, nextCursor);
+      anchor.current = { height: logRef.current.scrollHeight, top: logRef.current.scrollTop };
+      setQuestions((prev) => [...page.questions, ...prev]);
+      setNextCursor(page.nextCursor);
+    } catch (error) {
+      toast.error(apiErrorMessage(error));
+    } finally {
+      setLoadingOlder(false);
+    }
   }
 
   function notConnected() {
     toast.info("아직 연결되지 않은 기능입니다.");
   }
+
+  function handleQuestion() {
+    toast.info("질문 판정은 아직 연결되지 않았습니다.");
+    return false;
+  }
+
+  const ended = isTerminalStatus(session.status) ? session.status : null;
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-var(--header-height))] w-full max-w-6xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-6 lg:px-4 lg:py-6">
@@ -75,33 +100,55 @@ export function PlayScreen({ caseSummary, initialMessages }: PlayScreenProps) {
         className="flex min-h-0 flex-col lg:rounded-xl lg:border lg:border-border"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2">
-          <PlayStatus questionCount={questionCount} hintLevel={0} attemptCount={0} />
-          <div className="flex gap-2">
-            <Button variant="outline" size="lg" onClick={notConnected}>
-              힌트
-            </Button>
-            <Button variant="outline" size="lg" onClick={notConnected}>
-              추리 제출
-            </Button>
-          </div>
+          <PlayStatus
+            questionCount={session.questionCount}
+            hintLevel={session.hintLevel}
+            attemptCount={session.attemptCount}
+          />
+          {ended ? null : (
+            <div className="flex gap-2">
+              <Button variant="outline" size="lg" onClick={notConnected}>
+                힌트
+              </Button>
+              <Button variant="outline" size="lg" onClick={notConnected}>
+                추리 제출
+              </Button>
+            </div>
+          )}
         </div>
 
         <div
+          ref={logRef}
           role="log"
           aria-label="질문 기록"
           aria-live="polite"
-          className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4"
+          // 스크롤 영역을 키보드로도 스크롤할 수 있게 포커스 가능하게 둔다(WCAG 2.1.1).
+          tabIndex={0}
+          className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
-          <MessageList messages={messages} />
-          <div ref={endRef} />
+          {nextCursor ? (
+            <div className="mb-4 flex justify-center">
+              <Button variant="ghost" size="sm" onClick={loadOlder} disabled={loadingOlder}>
+                {loadingOlder ? "불러오는 중…" : "이전 질문 더 보기"}
+              </Button>
+            </div>
+          ) : null}
+          <MessageList
+            messages={questions}
+            startNumber={session.questionCount - questions.length + 1}
+          />
         </div>
 
         <div className="sticky bottom-0 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,var(--safe-bottom))] lg:rounded-b-xl">
-          <QuestionComposer
-            onSubmit={handleSubmit}
-            disabled={questionCount >= QUESTION_LIMIT}
-            disabledReason="질문 횟수를 모두 사용했습니다. 힌트나 추리 제출을 이용하세요."
-          />
+          {ended ? (
+            <SessionEnded sessionId={session.id} status={ended} />
+          ) : (
+            <QuestionComposer
+              onSubmit={handleQuestion}
+              disabled={session.questionCount >= QUESTION_LIMIT}
+              disabledReason="질문 횟수를 모두 사용했습니다. 힌트나 추리 제출을 이용하세요."
+            />
+          )}
         </div>
       </section>
     </div>

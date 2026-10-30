@@ -10,6 +10,7 @@ export const COLLECTIONS = {
   caseSecrets: "caseSecrets",
   caseSecretVersions: "versions",
   users: "users",
+  activeSessions: "activeSessions",
   sessions: "gameSessions",
   questions: "questions",
   attempts: "attempts",

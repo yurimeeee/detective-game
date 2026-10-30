@@ -5,8 +5,7 @@ import { connection } from "next/server";
 import { cache, Suspense } from "react";
 
 import { CaseMeta } from "@/components/case/case-meta";
-import { StartCaseButton } from "@/components/case/start-case-button";
-import { PreviewNotice } from "@/components/feedback/preview-notice";
+import { CaseActions } from "@/components/case/case-actions";
 import { PageContainer } from "@/components/layout/page-container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getPublishedCase } from "@/server/repos/cases-repo";
@@ -59,11 +58,11 @@ async function CaseDetail({ params }: Pick<PageProps<"/cases/[caseId]">, "params
         </h2>
         <p className="leading-relaxed break-keep whitespace-pre-line">{caseSummary.intro}</p>
       </section>
-      <PreviewNotice>
-        시작하면 익명으로 로그인합니다. 세션 생성·이어하기는 STEP 07에서 연결됩니다.
-      </PreviewNotice>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <StartCaseButton href="/play/preview-session" />
+      <div className="flex flex-col gap-2">
+        <CaseActions caseId={caseSummary.id} />
+        <p className="text-xs text-muted-foreground">
+          시작하면 익명으로 로그인합니다. 기록은 이 브라우저에 저장된 로그인으로 이어집니다.
+        </p>
       </div>
     </article>
   );

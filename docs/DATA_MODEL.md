@@ -14,7 +14,8 @@ Firestore 클라이언트 접근은 전부 거부(ADR-003). 모든 읽기·쓰�
   - `published=true`는 `setCasePublished()`만 설정하며, 현재 contentVersion의 진상이 APPROVED가 아니면 거부(PublishGateError).
 `caseSecrets/{caseId}/versions/{contentVersion}` (ADR-007, 서버 전용) — caseId, contentVersion, solution, facts[{id:F\d+,statement}](id 중복 금지), characters[{name,description}], timeline[{time,event}], keyClues[{id,description}], hints[정확히 3], qaExamples[{question,verdict,rationale,clueId?}](clueId는 keyClues에 존재해야 함), scoringRubric[{id:R\d+,description,points,required}](합계 100, required ≥1개), validation{status,issues,reviewedAt?,reviewedBy?}.
   - 25+ 질문·논리 검사 등 공개 승인 게이트는 STEP 05 validate-case.
-`users/{uid}` — createdAt, lastPlayedAt, displayName?(≤40).
+`users/{uid}` — createdAt, lastPlayedAt, displayName?(≤40). 세션 시작 시 생성·갱신.
+`users/{uid}/activeSessions/{caseId}` — sessionId, createdAt — 사용자+사건당 진행 세션 포인터(ADR-019). 시작 트랜잭션만 읽고 쓴다. 가리키는 세션이 종료·만료되면 다음 시작 때 교체(별도 삭제 없음).
 `gameSessions/{sessionId}` — userId, caseId, caseVersion, status, questionCount(0–40), hintLevel(0–3), attemptCount(0–3), score?(0–100, 최고점), startedAt, lastActivityAt, completedAt?, inFlight?{requestId,kind:question|submit,expiresAt}, **version**(낙관적 동시성: 서버 쓰기마다 +1).
 `gameSessions/{id}/questions/{qid}` — requestId, text(1–200, trim), verdict, message(≤500), clueId?, createdAt.
 `gameSessions/{id}/attempts/{aid}` — requestId, answer(1–2000), criteriaResults[{criterionId,met,rationale}], score, passed, feedback(≤1000), createdAt.
@@ -34,7 +35,7 @@ Firestore 클라이언트 접근은 전부 거부(ADR-003). 모든 읽기·쓰�
 ## Session status (ADR-004, `src/domain/session-machine.ts`)
 IN_PROGRESS → SOLVED(정답) | FAILED(3회 제출 모두 실패) | GAVE_UP(명시적 포기) | EXPIRED(마지막 활동 후 7일, 조회 시 반영). 종료 상태 간 전이 없음.
 종료 상태 4종 모두 진상 공개(`canRevealSolution`). 질문 40회 소진은 종료가 아님(질문만 차단).
-사용자+사건당 IN_PROGRESS 세션 1개(이어하기) — 유일성 보장 방식은 STEP 07에서 구현.
+사용자+사건당 IN_PROGRESS 세션 1개(이어하기) — `activeSessions` 포인터를 시작 트랜잭션에서 읽고 써서 보장(ADR-019). 만료된 세션은 다음 시작 때 EXPIRED로 저장.
 
 ## Content status (`src/domain/content-status.ts`)
 DRAFT → REVISE | APPROVED | REJECTED · REVISE → DRAFT · APPROVED → REVISE(회수) · REJECTED 종료. APPROVED만 공개 가능.
@@ -44,5 +45,6 @@ questionCount는 AI 판정이 확정된 질문만 증가(ADR-006). 점수(`src/d
 
 ## Indexes (`firestore.indexes.json`)
 cases: (published, sortOrder) · (published, genre, sortOrder) · (published, difficulty, sortOrder) · (published, genre, difficulty, sortOrder).
-gameSessions: (userId, lastActivityAt desc) · (userId, caseId, status).
+gameSessions: (userId, lastActivityAt desc). (userId, caseId, status)는 포인터 문서로 대체해 STEP 07에서 제거.
+gameSessions/{id}/questions: createdAt 단일 필드 정렬만 사용(자동 인덱스).
 에뮬레이터는 복합 인덱스를 강제하지 않으므로 실제 프로젝트 배포 시(STEP 12) 쿼리별 인덱스 누락을 재확인한다.

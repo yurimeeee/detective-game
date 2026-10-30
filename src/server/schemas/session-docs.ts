@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
-import { CaseIdSchema, RequestIdSchema } from "@/shared/ids";
+import { CaseIdSchema, DocIdSchema, RequestIdSchema } from "@/shared/ids";
 import {
   AnswerTextSchema,
   HINT_LEVELS,
@@ -20,6 +20,16 @@ export const UserDocSchema = z.object({
   displayName: z.string().max(40).optional(),
 });
 export type UserDoc = z.infer<typeof UserDocSchema>;
+
+/**
+ * `users/{uid}/activeSessions/{caseId}` — 사용자+사건당 진행 세션 포인터(ADR-019).
+ * 시작 트랜잭션이 이 문서를 읽고 쓰므로 동시 시작이 직렬화된다. 가리키는 세션이 종료되면 다음 시작 때 교체된다.
+ */
+export const ActiveSessionPointerSchema = z.object({
+  sessionId: DocIdSchema,
+  createdAt: z.date(),
+});
+export type ActiveSessionPointer = z.infer<typeof ActiveSessionPointerSchema>;
 
 export const IN_FLIGHT_KINDS = ["question", "submit"] as const;
 

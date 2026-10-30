@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { z } from "zod";
+
 import { ApiError } from "@/server/http/api-error";
 
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
@@ -45,7 +47,37 @@ export function withApi<Ctx>(handler: Handler<Ctx>) {
       if (!response.headers.has("cache-control")) response.headers.set("cache-control", "no-store");
       return response;
     } catch (error) {
+      if (request.signal.aborted) {
+        // 사용자가 새로고침·이동해 연결을 끊은 경우. 서버 오류로 기록하지 않는다(응답은 전달되지 않음).
+        console.warn(`[api] ${requestId} client aborted`);
+        return new Response(null, { status: 499 });
+      }
       return errorResponse(error, requestId);
     }
   };
+}
+
+const MAX_JSON_BYTES = 16 * 1024;
+
+/** JSON 본문을 읽어 스키마로 검증한다. 형식 오류·크기 초과·스키마 위반은 모두 400. */
+export async function readJsonBody<T extends z.ZodType>(
+  request: Request,
+  schema: T,
+): Promise<z.infer<T>> {
+  const text = await request.text();
+  if (text.length > MAX_JSON_BYTES) {
+    throw new ApiError("INVALID_ARGUMENT", undefined, "request body too large");
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new ApiError("INVALID_ARGUMENT", undefined, "malformed JSON");
+  }
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    const paths = parsed.error.issues.map((i) => i.path.join(".") || "(root)").join(", ");
+    throw new ApiError("INVALID_ARGUMENT", undefined, `invalid body: ${paths}`);
+  }
+  return parsed.data;
 }

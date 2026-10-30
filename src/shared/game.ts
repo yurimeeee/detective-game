@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { CaseIdSchema, DocIdSchema } from "@/shared/ids";
+import { PublicCaseSummarySchema } from "@/shared/case";
+import { CaseIdSchema, DocIdSchema, RequestIdSchema } from "@/shared/ids";
 
 /** 질문 판정 결과. 서버가 확정한 값만 클라이언트에 전달된다. */
 export const VERDICTS = ["YES", "NO", "IRRELEVANT", "CLARIFY", "UNKNOWN"] as const;
@@ -66,3 +67,35 @@ export const PublicQuestionSchema = z.object({
   createdAt: z.iso.datetime(),
 });
 export type PublicQuestion = z.infer<typeof PublicQuestionSchema>;
+
+/** 질문 기록 페이지 크기. 세션당 질문은 최대 QUESTION_LIMIT개. */
+export const QUESTION_PAGE_SIZE = 20;
+
+export const StartSessionBodySchema = z.object({
+  caseId: CaseIdSchema,
+  requestId: RequestIdSchema,
+});
+export type StartSessionBody = z.infer<typeof StartSessionBodySchema>;
+
+export const StartSessionResponseSchema = z.object({
+  session: PublicSessionSchema,
+  /** 같은 사건의 진행 중 세션을 돌려준 경우 true */
+  resumed: z.boolean(),
+});
+
+export const QuestionPageSchema = z.object({
+  /** 오래된 것 → 최신 순 */
+  questions: z.array(PublicQuestionSchema),
+  /** 더 오래된 질문을 가져올 커서. 없으면 처음까지 모두 받은 것. */
+  nextCursor: DocIdSchema.optional(),
+});
+export type QuestionPage = z.infer<typeof QuestionPageSchema>;
+
+export const SessionViewSchema = QuestionPageSchema.extend({
+  session: PublicSessionSchema,
+  case: PublicCaseSummarySchema,
+});
+export type SessionView = z.infer<typeof SessionViewSchema>;
+
+export const ActiveSessionResponseSchema = z.object({ session: PublicSessionSchema.nullable() });
+export const SessionListResponseSchema = z.object({ sessions: z.array(PublicSessionSchema) });

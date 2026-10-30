@@ -19,6 +19,7 @@ const PATHS = [
   "cases/case-a",
   "caseSecrets/case-a/versions/1",
   "users/alice",
+  "users/alice/activeSessions/case-a",
   "gameSessions/session-a",
   "gameSessions/session-a/questions/q1",
   "gameSessions/session-a/attempts/a1",

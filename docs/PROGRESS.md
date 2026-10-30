@@ -170,3 +170,22 @@ Current: **STEP 05 완료 — 사용자 승인 + 사건 검토 대기**. STEP 00
 | 실제 Firestore 인덱스 | — | **미실행**(STEP 12) |
 
 남은 위험: 이어하기 CTA는 STEP 07. 공개 사건이 100건을 넘으면 목록이 잘림(페이지네이션 없음). 목록은 캐시 없이 요청마다 Firestore 조회.
+
+## STEP 07 결과 (2026-10-30)
+- API: `POST /api/sessions`(시작/이어하기), `GET /api/sessions/:id`, `GET /api/sessions/:id/questions`(커서 페이지), `GET /api/me/sessions`, `GET /api/me/sessions/active?caseId=`. JSON 본문 검증 헬퍼(`readJsonBody`, 16KB).
+- 저장소: `startOrResumeSession`(포인터 트랜잭션), `getActiveSession`, `listSessionQuestions`, `toPublicQuestion`(clueId → isKeyClue), `getCaseSummaryForSession`. 스키마 `ActiveSessionPointerSchema`, 공개 응답 스키마(`StartSessionResponse`, `SessionView`, `QuestionPage` 등).
+- 화면: 상세 `CaseActions`(시작/이어하기, 진행 질문 수), `/play/[sessionId]`를 실제 세션으로 교체(`PlayLoader` 로딩·없음·오류·재시도, `PlayScreen` 상태 막대·이전 질문 불러오기·핵심 단서 표시·종료 상태 CTA `SessionEnded`). 미리보기 데이터(`placeholder-data.ts`)와 `StartCaseButton` 삭제. 결과 화면은 STEP 10까지 미리보기 유지.
+- 입력창: 전송 처리기가 false를 반환하면 입력 유지(STEP 07은 판정 미연결 안내).
+- 인덱스: (userId, caseId, status) 제거.
+
+| 검증 | 명령 | 결과 |
+|---|---|---|
+| lint / typecheck / format | | 통과 |
+| unit | `pnpm test` | 145/145 (+2: 입력 유지, 연결 끊긴 요청 499) |
+| integration | `pnpm test:integration` | 148/148 (+35 세션 API: 생성·버전 고정·사용자 문서, 이어하기 200, 동시 5건 → 1세션, 사용자·사건별 분리, 종료 후 새 세션, 만료 저장 후 새 세션, 미공개/없음 404·비밀 누락 503(세션 미생성), 본문 오류 400 ×4, 토큰 필수, 조회 공개 필드만·비밀/clueId/userId/version 비노출·isKeyClue, 비공개 전환 후 열람, 타인/없음/잘못된 ID 404, 만료 반영, 페이지 순서·커서·limit·잘못된 커서/limit 400 ×5·소유자 전용, 진행 세션 조회·종료 후 null·caseId 400, 본인 목록 + Rules 포인터 경로 거부 3) |
+| e2e | `pnpm test:e2e` | 76/76, 연속 통과 (+7: 시작→새로고침 복구→상세 이어하기 같은 세션(데스크톱+모바일), 다른 브라우저·다른 사용자 404, 잘못된 ID 404, 기록 최신순·이전 페이지·위치 유지·핵심 단서, 미연결 질문 입력 유지, 종료 세션 CTA·새 세션 시작; 기존 플레이 레이아웃·반응형·axe를 실제 세션(질문 주입)으로 전환) |
+| 번들 | `pnpm check:bundle` | 통과 |
+| 실기기 iOS 키보드 | — | **미실행**(STEP 11/12 수동 QA) |
+
+발견·수정: 기록이 실제로 스크롤되면서 axe `scrollable-region-focusable` 위반(→ tabIndex), 새로고침 중 끊긴 요청이 INTERNAL 500 로그로 남던 문제(→ 499 경고).
+남은 위험: 익명 로그인은 브라우저 저장소에 묶여 있어 저장소 삭제·다른 기기에서는 세션을 이어 할 수 없음(계정 연결은 MVP 범위 밖). 질문 판정·힌트·제출은 STEP 08~10.

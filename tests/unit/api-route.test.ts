@@ -50,4 +50,18 @@ describe("getTraceId", () => {
     const id = getTraceId(new Request("http://x", { headers: { "x-request-id": "<script>" } }));
     expect(id).not.toBe("<script>");
   });
+
+  it("does not report a client-aborted request as a server error", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const controller = new AbortController();
+    const handler = withApi(async () => {
+      controller.abort();
+      throw new Error("aborted");
+    });
+    const res = await handler(new Request("http://x", { signal: controller.signal }), {});
+    expect(res.status).toBe(499);
+    expect(error).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("client aborted"));
+  });
 });

@@ -1,11 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { addQuestions, startCase } from "./helpers";
+
+// "/play"은 실제 세션을 시작해 연다(질문 기록 12개 주입).
 const ROUTES = [
   { path: "/", ready: "heading" },
   { path: "/cases", ready: "heading" },
   { path: "/cases/e2e-beta", ready: "heading" },
-  { path: "/play/preview-session", ready: "log" },
+  { path: "/play", ready: "log" },
   { path: "/result/preview-session", ready: "heading" },
   { path: "/cases/does-not-exist", ready: "text" },
 ] as const;
@@ -13,7 +16,12 @@ const ROUTES = [
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
 async function gotoReady(page: Page, route: (typeof ROUTES)[number]) {
-  await page.goto(route.path);
+  if (route.path === "/play") {
+    await addQuestions(await startCase(page, "e2e-beta"), 12);
+    await page.reload();
+  } else {
+    await page.goto(route.path);
+  }
   if (route.ready === "log") await expect(page.getByRole("log")).toBeVisible();
   else if (route.ready === "text")
     await expect(page.getByText("페이지를 찾을 수 없습니다")).toBeVisible();
@@ -77,7 +85,7 @@ test.describe("keyboard", () => {
 test.describe("play layout", () => {
   test("desktop shows case panel and conversation side by side", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/play/preview-session");
+    await startCase(page);
     const aside = await page.getByRole("complementary", { name: "사건 정보" }).boundingBox();
     const chat = await page.getByRole("region", { name: "질문 대화" }).boundingBox();
     expect(aside && chat).toBeTruthy();
@@ -88,24 +96,15 @@ test.describe("play layout", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto("/play/preview-session");
-    // role 쿼리는 스트리밍 중 숨겨진 사본을 제외한다.
-    const input = page.getByRole("textbox", { name: "질문 입력" });
-    const send = page.getByRole("button", { name: "질문하기" });
-    // 하이드레이션 전 입력은 React 상태에 반영되지 않으므로, 버튼이 활성화될 때까지 다시 입력한다.
-    await expect(async () => {
-      await input.fill("하이드레이션 확인");
-      await expect(send).toBeEnabled({ timeout: 500 });
-    }).toPass();
-    await input.fill("");
-    for (let i = 0; i < 6; i++) {
-      await input.fill(`테스트 질문 ${i + 1}`);
-      await input.press("Enter");
-      await expect(page.getByText(`테스트 질문 ${i + 1}`)).toBeVisible();
-    }
-    await expect(page.getByText("테스트 질문 6")).toBeInViewport();
-    await expect(input).toBeInViewport();
+    await addQuestions(await startCase(page), 20);
+    await page.reload();
+    const log = page.getByRole("log", { name: "질문 기록" });
+    await expect(log.getByText("기록된 답변 20", { exact: true })).toBeInViewport();
+    await expect(page.getByRole("textbox", { name: "질문 입력" })).toBeInViewport();
     await expect(page.getByRole("button", { name: "질문하기" })).toBeInViewport();
+    // 기록은 내부에서만 스크롤되고 페이지 자체는 스크롤되지 않는다.
+    const logScrolls = await log.evaluate((el) => el.scrollHeight > el.clientHeight);
+    expect(logScrolls).toBe(true);
     const pageScroll = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight,
     );
