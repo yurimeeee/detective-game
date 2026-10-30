@@ -5,18 +5,24 @@ import { toast } from "sonner";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { CasePanel } from "@/components/play/case-panel";
+import { HintsPanel } from "@/components/play/hints-panel";
 import { MessageList } from "@/components/play/message-list";
+import { NotePanel } from "@/components/play/note-panel";
 import { PlayStatus } from "@/components/play/play-status";
 import { QuestionComposer } from "@/components/play/question-composer";
 import { SessionEnded } from "@/components/play/session-ended";
+import { useHints } from "@/components/play/use-hints";
+import { useNote } from "@/components/play/use-note";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { askQuestion, fetchOlderQuestions } from "@/features/session/session-api";
 import { apiErrorMessage, newRequestId } from "@/lib/api-client";
 import { QUESTION_LIMIT, isTerminalStatus, type SessionView } from "@/shared/game";
 
 /**
  * 플레이 화면. 데스크톱(lg 이상)은 사건 패널 + 대화 2패널, 모바일은 1컬럼에 입력창 하단 고정(ADR-013).
- * 힌트(STEP 09)·제출(STEP 10)은 아직 연결되지 않았다.
+ * 힌트·노트는 데스크톱에서 사건 패널 아래, 모바일에서 바텀시트로 보여 주며 상태는 하나를 공유한다.
+ * 제출(STEP 10)은 아직 연결되지 않았다.
  */
 export function PlayScreen({ view }: { view: SessionView }) {
   const { session, case: caseSummary } = view;
@@ -27,6 +33,9 @@ export function PlayScreen({ view }: { view: SessionView }) {
   const [questionCount, setQuestionCount] = useState(session.questionCount);
   // 실패 후 같은 질문을 다시 보내면 같은 requestId를 쓴다(응답만 유실된 경우 재판정·중복 차감 방지).
   const unsent = useRef<{ text: string; requestId: string } | null>(null);
+  const hints = useHints(authFetch, session.id, session.hintLevel);
+  const note = useNote(authFetch, session.id);
+  const [sheet, setSheet] = useState<"hints" | "note" | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   // 이전 기록을 앞에 붙일 때 보던 위치를 유지하기 위한 스크롤 기준점
   const anchor = useRef<{ height: number; top: number } | null>(null);
@@ -84,6 +93,8 @@ export function PlayScreen({ view }: { view: SessionView }) {
   }
 
   const ended = isTerminalStatus(session.status) ? session.status : null;
+  const hintsPanel = <HintsPanel {...hints} ended={ended !== null} />;
+  const notePanel = <NotePanel {...note} />;
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-var(--header-height))] w-full max-w-6xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-6 lg:px-4 lg:py-6">
@@ -107,6 +118,16 @@ export function PlayScreen({ view }: { view: SessionView }) {
         </details>
         <div className="hidden lg:block">
           <CasePanel caseSummary={caseSummary} />
+          <div className="mt-6 flex flex-col gap-6 border-t border-border pt-5">
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">힌트</h2>
+              {hintsPanel}
+            </section>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">추리 노트</h2>
+              {notePanel}
+            </section>
+          </div>
         </div>
       </aside>
 
@@ -117,19 +138,32 @@ export function PlayScreen({ view }: { view: SessionView }) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2">
           <PlayStatus
             questionCount={questionCount}
-            hintLevel={session.hintLevel}
+            hintLevel={hints.hintLevel}
             attemptCount={session.attemptCount}
           />
-          {ended ? null : (
-            <div className="flex gap-2">
-              <Button variant="outline" size="lg" onClick={notConnected}>
-                힌트
-              </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="lg"
+              className="lg:hidden"
+              onClick={() => setSheet("hints")}
+            >
+              힌트
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="lg:hidden"
+              onClick={() => setSheet("note")}
+            >
+              노트
+            </Button>
+            {ended ? null : (
               <Button variant="outline" size="lg" onClick={notConnected}>
                 추리 제출
               </Button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         <div
@@ -163,6 +197,19 @@ export function PlayScreen({ view }: { view: SessionView }) {
           )}
         </div>
       </section>
+
+      <Sheet open={sheet === "hints"} onOpenChange={(open) => setSheet(open ? "hints" : null)}>
+        <SheetContent>
+          <SheetTitle>힌트</SheetTitle>
+          {hintsPanel}
+        </SheetContent>
+      </Sheet>
+      <Sheet open={sheet === "note"} onOpenChange={(open) => setSheet(open ? "note" : null)}>
+        <SheetContent>
+          <SheetTitle>추리 노트</SheetTitle>
+          {notePanel}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

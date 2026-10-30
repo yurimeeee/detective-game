@@ -15,11 +15,13 @@ POST /api/sessions/:id/questions {question,requestId} → {verdict,message,isKey
   - question은 공백 제거 후 1–200자. message는 판정별 서버 고정 문구. question.id는 requestId.
   - 같은 requestId 재전송 → 저장된 결과(재판정·재차감 없음). 같은 requestId에 다른 질문 → 400.
   - 409 CONFLICT: 다른 판정 진행 중 · 질문 40회 소진 · 종료된 세션 · 판정 중 세션 종료. 404: 타인·없음·잘못된 ID. 400: 입력 오류·모델이 판정 거부. 503: 판정 실패·시간 초과. 실패는 모두 questionCount를 늘리지 않으며 같은 requestId로 재시도할 수 있다.
-POST /api/sessions/:id/hints {requestId} → {hintLevel,hintText}
+POST /api/sessions/:id/hints {requestId,level} → {hintLevel,hintText} (STEP 09, ADR-021)
+  - level은 공개하려는 단계(1–3)로 현재 단계 + 1이어야 한다. 건너뛰기·이미 공개한 단계·모두 공개·종료된 세션은 409. 같은 requestId 재전송은 저장된 결과. 같은 requestId에 다른 단계·다른 종류의 요청은 400. 비밀 버전 누락 503(단계 유지). 타인·없음·잘못된 ID 404.
+GET /api/sessions/:id/hints → {hints: [{level,text}]} — 공개된 단계만(새로고침 복구용). 종료 후에도 조회 가능. 타인·없음 404.
 POST /api/sessions/:id/submit {answer,requestId} → {score,isCorrect,feedback,attemptsRemaining,status}; no solution unless terminal
 POST /api/sessions/:id/give-up {requestId} → terminal state
-GET /api/sessions/:id/notes → {body,updatedAt}
-PUT /api/sessions/:id/notes {body} → {updatedAt}
+GET /api/sessions/:id/notes → {body,updatedAt} — 노트가 없으면 {body:"",updatedAt:null}. 타인·없음 404.
+PUT /api/sessions/:id/notes {body} → {updatedAt} — 전체 덮어쓰기(≤5,000자, 공백 보존, 빈 문자열 허용, 초과 400). 종료 후에도 가능. requestId 없음(같은 내용 재전송 결과 동일). 세션 문서를 바꾸지 않으며 판정 AI에 전달되지 않는다.
 GET /api/sessions/:id/result → terminal-only (SOLVED/FAILED/GAVE_UP/EXPIRED) score, solution, stats
 GET /api/me/sessions → {sessions: PublicSession[]} 본인 세션, 최근 활동 순 최대 50
 GET /api/me/sessions/active?caseId= → {session: PublicSession | null} 해당 사건의 진행 중 세션(상세 화면 "이어하기"). caseId 형식 오류 400.

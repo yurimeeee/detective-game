@@ -1,6 +1,8 @@
 import "server-only";
 
-import type { Firestore, Transaction } from "firebase-admin/firestore";
+import { createHash } from "node:crypto";
+
+import type { DocumentSnapshot, Firestore, Transaction } from "firebase-admin/firestore";
 
 import { applyExpiry } from "@/domain/session-machine";
 import { getAdminDb } from "@/server/firebase-admin";
@@ -30,6 +32,24 @@ const LIST_LIMIT = 50;
 
 export function sessionRef(sessionId: string, db: Firestore = getAdminDb()) {
   return db.collection(COLLECTIONS.sessions).doc(sessionId);
+}
+
+export function requestRef(sessionId: string, requestId: string, db: Firestore = getAdminDb()) {
+  return sessionRef(sessionId, db).collection(COLLECTIONS.requests).doc(requestId);
+}
+
+/** 멱등 요청의 내용 지문. 같은 requestId로 다른 내용을 보내면 거부하는 데 쓴다. */
+export function contentFingerprint(content: string): string {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+/** 트랜잭션에서 읽은 세션 문서의 존재·소유권을 확인한다. 없음과 타인 소유는 구분하지 않는다. */
+export function readOwnedSession(snap: DocumentSnapshot, uid: string): GameSessionDoc {
+  if (!snap.exists) throw new ApiError("NOT_FOUND", undefined, "session missing");
+  const session = parseSnapshot(GameSessionDocSchema, snap);
+  if (session.userId !== uid)
+    throw new ApiError("NOT_FOUND", undefined, "session owned by another user");
+  return session;
 }
 
 /**

@@ -1,19 +1,23 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
-
-import type { DocumentSnapshot, Firestore } from "firebase-admin/firestore";
+import type { Firestore } from "firebase-admin/firestore";
 
 import { applyQuestionAnswered, checkCanAsk } from "@/domain/session-machine";
 import { getAdminDb } from "@/server/firebase-admin";
 import { ApiError } from "@/server/http/api-error";
 import { COLLECTIONS, parseSnapshot } from "@/server/repos/firestore-utils";
-import { sessionRef, toPublicQuestion, type OwnedSession } from "@/server/repos/sessions-repo";
+import {
+  contentFingerprint,
+  readOwnedSession,
+  requestRef,
+  sessionRef,
+  toPublicQuestion,
+  type OwnedSession,
+} from "@/server/repos/sessions-repo";
 import {
   GameSessionDocSchema,
   QuestionDocSchema,
   RequestDocSchema,
-  type GameSessionDoc,
   type RequestDoc,
 } from "@/server/schemas/session-docs";
 import {
@@ -29,22 +33,6 @@ export const QUESTION_LEASE_MS = 60_000;
 
 const TERMINAL_MESSAGE = "이미 끝난 사건입니다.";
 const LIMIT_MESSAGE = "질문 횟수를 모두 사용했습니다. 힌트나 추리 제출을 이용하세요.";
-
-function requestRef(sessionId: string, requestId: string, db: Firestore) {
-  return sessionRef(sessionId, db).collection(COLLECTIONS.requests).doc(requestId);
-}
-
-function questionFingerprint(question: string): string {
-  return createHash("sha256").update(question).digest("hex");
-}
-
-function readOwnedSession(snap: DocumentSnapshot, uid: string): GameSessionDoc {
-  if (!snap.exists) throw new ApiError("NOT_FOUND", undefined, "session missing");
-  const session = parseSnapshot(GameSessionDocSchema, snap);
-  if (session.userId !== uid)
-    throw new ApiError("NOT_FOUND", undefined, "session owned by another user");
-  return session;
-}
 
 function cachedResponse(request: RequestDoc): AskQuestionResponse {
   return AskQuestionResponseSchema.parse(request.response);
@@ -77,7 +65,7 @@ export async function reserveQuestion(
     throw new ApiError("NOT_FOUND", undefined, "invalid session id");
   const ref = sessionRef(sessionId, db);
   const reqRef = requestRef(sessionId, requestId, db);
-  const fingerprint = questionFingerprint(question);
+  const fingerprint = contentFingerprint(question);
 
   return db.runTransaction(async (tx): Promise<QuestionReservation> => {
     const [sessionSnap, requestSnap] = await tx.getAll(ref, reqRef);

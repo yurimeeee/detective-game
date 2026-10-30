@@ -99,6 +99,35 @@ export const AskQuestionResponseSchema = z.object({
 });
 export type AskQuestionResponse = z.infer<typeof AskQuestionResponseSchema>;
 
+export const RevealHintBodySchema = z.object({
+  requestId: RequestIdSchema,
+  /** 공개하려는 단계. 서버의 현재 단계 + 1이어야 한다(건너뛰기·여러 탭 중복 공개 차단). */
+  level: z.number().int().min(1).max(HINT_LEVELS),
+});
+export type RevealHintBody = z.infer<typeof RevealHintBodySchema>;
+
+export const RevealHintResponseSchema = z.object({
+  hintLevel: z.number().int().min(1).max(HINT_LEVELS),
+  hintText: z.string(),
+});
+export type RevealHintResponse = z.infer<typeof RevealHintResponseSchema>;
+
+export const PublicHintSchema = z.object({
+  level: z.number().int().min(1).max(HINT_LEVELS),
+  text: z.string(),
+});
+export type PublicHint = z.infer<typeof PublicHintSchema>;
+
+/** 이미 공개된 힌트만 담는다. 아직 공개하지 않은 단계는 응답에 없다. */
+export const HintListResponseSchema = z.object({ hints: z.array(PublicHintSchema) });
+
+export const SaveNoteBodySchema = z.object({ body: NoteBodySchema });
+export const NoteResponseSchema = z.object({
+  body: NoteBodySchema,
+  updatedAt: z.iso.datetime().nullable(),
+});
+export const SaveNoteResponseSchema = z.object({ updatedAt: z.iso.datetime() });
+
 export const StartSessionBodySchema = z.object({
   caseId: CaseIdSchema,
   requestId: RequestIdSchema,

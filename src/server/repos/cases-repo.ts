@@ -74,18 +74,25 @@ export async function getCaseSummaryForSession(
   return toPublicCase(caseId, parseSnapshot(CaseDocSchema, snap));
 }
 
+export function caseSecretRef(
+  caseId: string,
+  contentVersion: number,
+  db: Firestore = getAdminDb(),
+) {
+  return db
+    .collection(COLLECTIONS.caseSecrets)
+    .doc(caseId)
+    .collection(COLLECTIONS.caseSecretVersions)
+    .doc(String(contentVersion));
+}
+
 /** 서버 전용: 세션에 고정된 버전의 비공개 진상. 클라이언트 응답에 직접 넣지 말 것. */
 export async function getCaseSecret(
   caseId: string,
   contentVersion: number,
   db: Firestore = getAdminDb(),
 ): Promise<CaseSecret | null> {
-  const snap = await db
-    .collection(COLLECTIONS.caseSecrets)
-    .doc(caseId)
-    .collection(COLLECTIONS.caseSecretVersions)
-    .doc(String(contentVersion))
-    .get();
+  const snap = await caseSecretRef(caseId, contentVersion, db).get();
   return snap.exists ? parseSnapshot(CaseSecretSchema, snap) : null;
 }
 

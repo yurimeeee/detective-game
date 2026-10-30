@@ -83,6 +83,26 @@ test.describe("keyboard", () => {
 });
 
 test.describe("play layout", () => {
+  for (const name of ["힌트", "노트"]) {
+    test(`the open ${name} sheet has no axe violations and fits a small phone`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 360, height: 640 });
+      await startCase(page);
+      await page.getByRole("button", { name, exact: true }).click();
+      const sheet = page.getByRole("dialog");
+      await expect(sheet).toBeVisible();
+      const box = await sheet.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+
   test("desktop shows case panel and conversation side by side", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await startCase(page);

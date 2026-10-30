@@ -138,6 +138,156 @@ test.describe("game session", () => {
     expect(text).not.toContain('"C1"');
   });
 
+  test("hints reveal one by one and survive reload", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const sessionId = await startCase(page);
+    const aside = page.getByRole("complementary", { name: "사건 정보" });
+
+    const revealed = aside.getByRole("list", { name: "공개한 힌트" }).getByRole("listitem");
+
+    // 공개 전에는 어떤 응답에도 힌트 원문이 없다.
+    const hintBodies: string[] = [];
+    page.on("response", async (r) => {
+      if (r.url().includes(`/api/sessions/${sessionId}/hints`)) hintBodies.push(await r.text());
+    });
+
+    await expect(aside.getByText("힌트 1", { exact: true })).toHaveCount(0);
+    await expect(async () => {
+      await aside.getByRole("button", { name: "힌트 1 공개" }).click({ timeout: 1000 });
+      await expect(page.getByText("1/3")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await expect(aside.getByRole("button", { name: "힌트 2 공개" })).toBeVisible();
+    expect(hintBodies.join()).not.toContain("힌트 2");
+
+    await page.reload();
+    await expect(aside.getByRole("button", { name: "힌트 2 공개" })).toBeVisible();
+    await expect(revealed).toHaveCount(1);
+    await expect(revealed).toContainText("힌트 1");
+    await expect(page.getByText("1/3")).toBeVisible();
+
+    await aside.getByRole("button", { name: "힌트 2 공개" }).click();
+    await aside.getByRole("button", { name: "힌트 3 공개" }).click();
+    await expect(aside.getByText("힌트를 모두 공개했습니다.")).toBeVisible();
+    await expect(revealed).toHaveCount(3);
+    await expect(aside.getByRole("button", { name: /공개$/ })).toHaveCount(0);
+  });
+
+  test("a stale tab cannot burn an extra hint and catches up", async ({ page, context }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await startCase(page);
+    const other = await context.newPage();
+    await other.setViewportSize({ width: 1440, height: 900 });
+    await other.goto(page.url());
+
+    const staleButton = other.getByRole("button", { name: "힌트 1 공개" });
+    await expect(staleButton).toBeVisible();
+    await expect(async () => {
+      await page.getByRole("button", { name: "힌트 1 공개" }).click({ timeout: 1000 });
+      await expect(page.getByRole("button", { name: "힌트 2 공개" })).toBeVisible({
+        timeout: 1000,
+      });
+    }).toPass();
+
+    await staleButton.click();
+    await expect(other.getByText("힌트 단계가 달라졌습니다.")).toBeVisible();
+    await expect(other.getByRole("button", { name: "힌트 2 공개" })).toBeVisible();
+    await expect(other.getByText("1/3")).toBeVisible();
+  });
+
+  test("a failed reveal retries with the same requestId", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await startCase(page);
+    const bodies: { requestId: string; level: number }[] = [];
+    let failNext = true;
+    await page.route("**/api/sessions/*/hints", async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      bodies.push(route.request().postDataJSON());
+      if (!failNext) return route.continue();
+      failNext = false;
+      await route.fulfill({
+        status: 503,
+        json: { code: "UNAVAILABLE", message: "잠시 후 다시 시도해 주세요.", requestId: "trace" },
+      });
+    });
+    const button = page.getByRole("button", { name: "힌트 1 공개" });
+    await expect(async () => {
+      await button.click({ timeout: 1000 });
+      await expect(page.getByText("잠시 후 다시 시도해 주세요.")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await expect(button).toBeVisible(); // 실패했으므로 단계가 그대로다.
+
+    await button.click();
+    await expect(page.getByText("1/3")).toBeVisible();
+    expect(bodies.at(-1)!.requestId).toBe(bodies.at(-2)!.requestId);
+  });
+
+  test("the note saves automatically and is restored on reload", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await startCase(page);
+    const note = page.getByRole("textbox", { name: "추리 노트 입력" });
+    await expect(note).toBeEnabled();
+    await note.fill("용의자는 둘이다\n둘째 줄");
+    await expect(page.getByRole("status").filter({ hasText: "저장됨" })).toBeVisible();
+
+    await page.reload();
+    await expect(note).toHaveValue("용의자는 둘이다\n둘째 줄");
+  });
+
+  test("a note typed right before leaving is not lost", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await startCase(page);
+    const note = page.getByRole("textbox", { name: "추리 노트 입력" });
+    await expect(note).toBeEnabled();
+    await note.fill("떠나기 직전 메모");
+    await page.reload(); // 자동 저장 지연(800ms) 안에 떠난다.
+    await expect(note).toHaveValue("떠나기 직전 메모");
+  });
+
+  test("mobile opens hints and notes in bottom sheets @mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await startCase(page);
+
+    await page.getByRole("button", { name: "힌트", exact: true }).click();
+    const hintSheet = page.getByRole("dialog", { name: "힌트" });
+    await expect(hintSheet).toBeVisible();
+    await hintSheet.getByRole("button", { name: "힌트 1 공개" }).click();
+    await expect(hintSheet.getByRole("listitem")).toContainText("힌트 1");
+    await hintSheet.getByRole("button", { name: "닫기" }).click();
+    await expect(hintSheet).toBeHidden();
+    await expect(page.getByText("1/3")).toBeVisible();
+
+    await page.getByRole("button", { name: "노트", exact: true }).click();
+    const noteSheet = page.getByRole("dialog", { name: "추리 노트" });
+    const note = noteSheet.getByRole("textbox", { name: "추리 노트 입력" });
+    await note.fill("모바일 메모");
+    await expect(noteSheet.getByText("저장됨")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(noteSheet).toBeHidden();
+
+    await page.reload();
+    await page.getByRole("button", { name: "노트", exact: true }).click();
+    await expect(page.getByRole("textbox", { name: "추리 노트 입력" })).toHaveValue("모바일 메모");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "힌트", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "힌트" }).getByRole("listitem")).toContainText(
+      "힌트 1",
+    );
+  });
+
+  test("an ended session keeps revealed hints but cannot reveal more", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const sessionId = await startCase(page);
+    await expect(async () => {
+      await page.getByRole("button", { name: "힌트 1 공개" }).click({ timeout: 1000 });
+      await expect(page.getByText("1/3")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await adminDb().doc(`gameSessions/${sessionId}`).update({ status: "GAVE_UP" });
+    await page.reload();
+    const aside = page.getByRole("complementary", { name: "사건 정보" });
+    await expect(aside.getByRole("list", { name: "공개한 힌트" })).toContainText("힌트 1");
+    await expect(aside.getByRole("button", { name: /공개$/ })).toHaveCount(0);
+  });
+
   test("an ended session shows result CTA and the case starts fresh", async ({ page }) => {
     const sessionId = await startCase(page);
     await adminDb().doc(`gameSessions/${sessionId}`).update({ status: "GAVE_UP" });
