@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { normalizeQuestion, validateCaseBundle } from "@/server/content/validate-case";
@@ -29,6 +32,12 @@ describe("content files on disk", () => {
     expect(reviewedBy).toBeTruthy();
     expect(reviewedBy).not.toMatch(/claude/i);
     expect(reviewedAt).toBeTruthy();
+  });
+
+  it.each(caseFileNames())("%s has a thumbnail file that exists", (id) => {
+    const { thumbnailUrl } = readJson(`cases/${id}.json`) as { thumbnailUrl?: string };
+    expect(thumbnailUrl).toBe(`/case-images/${id}.jpg`);
+    expect(existsSync(path.resolve("public", `case-images/${id}.jpg`))).toBe(true);
   });
 
   it("the example draft stays DRAFT and is blocked", () => {

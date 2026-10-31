@@ -20,6 +20,17 @@ test.describe("case list", () => {
     await expect(page.getByText(E2E_HIDDEN_TITLE)).toHaveCount(0);
   });
 
+  test("a case with a thumbnail shows a loaded image on the card and the detail page", async ({
+    page,
+  }) => {
+    const loaded = (img: HTMLImageElement) => img.complete && img.naturalWidth > 0;
+    await page.goto("/cases");
+    const card = page.getByRole("listitem").filter({ hasText: "테스트 사건 베타" });
+    await expect.poll(() => card.locator("img").evaluate(loaded)).toBe(true);
+    await card.getByRole("link").click();
+    await expect.poll(() => page.locator("article img").first().evaluate(loaded)).toBe(true);
+  });
+
   test("genre filter updates the URL and marks the active option @mobile", async ({ page }) => {
     await page.goto("/cases");
     const genre = page.getByRole("list", { name: "장르" });

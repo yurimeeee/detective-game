@@ -9,7 +9,7 @@ Firestore 클라이언트 접근은 전부 거부(ADR-003). 모든 읽기·쓰�
 - requestId(멱등 키): `^[A-Za-z0-9_-]{8,64}$` (클라이언트 UUID 권장)
 
 ## Collections
-`cases/{caseId}` — title(≤100), intro(≤2000), genre(mystery|crime|horror|everyday), difficulty(easy|medium|hard), estimatedMinutes(1–240), thumbnailUrl?, published, sortOrder, contentVersion(≥1). `id`는 저장하지 않고 문서 ID 사용.
+`cases/{caseId}` — title(≤100), intro(≤2000), genre(mystery|crime|horror|everyday), difficulty(easy|medium|hard), estimatedMinutes(1–240), thumbnailUrl?(`/case-images/{id}.jpg`), published, sortOrder, contentVersion(≥1). `id`는 저장하지 않고 문서 ID 사용.
   - 공개 응답은 `PublicCaseSummarySchema`(화이트리스트) 통과 후 반환 → 문서에 잘못 섞인 필드도 제거됨.
   - `published=true`는 `setCasePublished()`만 설정하며, 현재 contentVersion의 진상이 APPROVED가 아니면 거부(PublishGateError).
 `caseSecrets/{caseId}/versions/{contentVersion}` (ADR-007, 서버 전용) — caseId, contentVersion, solution, facts[{id:F\d+,statement}](id 중복 금지), characters[{name,description}], timeline[{time,event}], keyClues[{id,description}], hints[정확히 3], qaExamples[{question,verdict,rationale,clueId?}](clueId는 keyClues에 존재해야 함), scoringRubric[{id:R\d+,description,points,required}](합계 100, required ≥1개), validation{status,issues,reviewedAt?,reviewedBy?}.

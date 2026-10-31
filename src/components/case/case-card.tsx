@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { CaseMeta } from "@/components/case/case-meta";
@@ -7,6 +8,17 @@ import type { PublicCaseSummary } from "@/shared/case";
 export function CaseCard({ caseSummary }: { caseSummary: PublicCaseSummary }) {
   return (
     <Card className="relative h-full transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-accent">
+      {caseSummary.thumbnailUrl ? (
+        <div className="relative -mt-(--card-spacing) aspect-video overflow-hidden rounded-t-xl">
+          <Image
+            src={caseSummary.thumbnailUrl}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
       <CardHeader>
         <CardTitle className="text-base leading-snug break-keep">
           {/* 목록 페이지 h1 아래 카드 제목을 h2로 둬 스크린 리더의 제목 탐색을 지원한다. */}

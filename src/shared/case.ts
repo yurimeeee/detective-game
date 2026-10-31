@@ -37,7 +37,11 @@ export const PublicCaseSummarySchema = z.object({
   estimatedMinutes: z.number().int().min(1).max(240),
   /** 맞혀야 할 핵심 키워드 개수(루브릭 필수 항목 수). 내용은 공개하지 않는다. */
   keywordCount: z.number().int().min(1).max(10),
-  thumbnailUrl: z.url().optional(),
+  /** public/case-images 아래의 공개 이미지 경로. 진상을 드러내지 않는 그림만 쓴다. */
+  thumbnailUrl: z
+    .string()
+    .regex(/^\/case-images\/[a-z0-9-]+\.jpg$/)
+    .optional(),
 });
 export type PublicCaseSummary = z.infer<typeof PublicCaseSummarySchema>;
 

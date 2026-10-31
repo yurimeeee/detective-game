@@ -17,7 +17,7 @@ export const CaseFileSchema = z.object({
   genre: CaseDocSchema.shape.genre,
   difficulty: CaseDocSchema.shape.difficulty,
   estimatedMinutes: CaseDocSchema.shape.estimatedMinutes,
-  thumbnailUrl: z.url().optional(),
+  thumbnailUrl: CaseDocSchema.shape.thumbnailUrl,
   sortOrder: z.number().int(),
   contentVersion: z.number().int().min(1),
   solution: z.string().min(1),

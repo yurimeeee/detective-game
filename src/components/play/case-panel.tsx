@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { CaseMeta } from "@/components/case/case-meta";
 import type { PublicCaseSummary } from "@/shared/case";
 
@@ -5,6 +7,17 @@ import type { PublicCaseSummary } from "@/shared/case";
 export function CasePanel({ caseSummary }: { caseSummary: PublicCaseSummary }) {
   return (
     <div className="flex flex-col gap-3">
+      {caseSummary.thumbnailUrl ? (
+        <div className="relative aspect-video overflow-hidden rounded-lg">
+          <Image
+            src={caseSummary.thumbnailUrl}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 22rem, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
       <h1 className="font-heading text-lg leading-snug font-bold break-keep">
         {caseSummary.title}
       </h1>

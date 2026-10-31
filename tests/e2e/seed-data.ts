@@ -25,6 +25,7 @@ export const E2E_CASES = [
     genre: "crime",
     difficulty: "easy",
     estimatedMinutes: 25,
+    thumbnailUrl: "/case-images/funeral-envelope.jpg",
     keywordCount: 1,
     sortOrder: 2,
   },

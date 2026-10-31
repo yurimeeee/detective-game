@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,6 +47,18 @@ async function CaseDetail({ params }: Pick<PageProps<"/cases/[caseId]">, "params
 
   return (
     <article className="flex flex-col gap-6">
+      {caseSummary.thumbnailUrl ? (
+        <div className="relative aspect-video overflow-hidden rounded-xl">
+          <Image
+            src={caseSummary.thumbnailUrl}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
       <header className="flex flex-col gap-3">
         <h1 className="font-heading text-2xl leading-snug font-bold break-keep md:text-3xl">
           {caseSummary.title}
