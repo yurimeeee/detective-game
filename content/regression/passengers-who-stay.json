@@ -1,0 +1,143 @@
+{
+  "caseId": "passengers-who-stay",
+  "items": [
+    {
+      "group": "purpose",
+      "polarity": "base",
+      "question": "기준을 넘기려고 탄 건가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "purpose",
+      "polarity": "same",
+      "question": "승차 실적을 높이려고 탄 건가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "purpose",
+      "polarity": "negated",
+      "question": "실적과 상관없이 탄 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "errand",
+      "polarity": "base",
+      "question": "노인들은 종점에 볼일이 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "errand",
+      "polarity": "same",
+      "question": "노인들은 종점에 일이 있어서 간 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "errand",
+      "polarity": "negated",
+      "question": "노인들은 종점에 아무 볼일이 없었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "closure",
+      "polarity": "base",
+      "question": "이 노선이 없어질 위기였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "closure",
+      "polarity": "same",
+      "question": "이 노선은 폐지될 수도 있었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "closure",
+      "polarity": "negated",
+      "question": "이 노선은 폐지될 걱정이 전혀 없었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "forge",
+      "polarity": "base",
+      "question": "카드 기록을 조작한 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F13"
+      ]
+    },
+    {
+      "group": "forge",
+      "polarity": "same",
+      "question": "승차 기록을 위조했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F13"
+      ]
+    },
+    {
+      "group": "forge",
+      "polarity": "negated",
+      "question": "실제로 요금을 내고 탄 기록인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F13"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "base",
+      "question": "동철은 처음부터 이유를 알고 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F14"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "same",
+      "question": "동철은 미리 사정을 들었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F14"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "negated",
+      "question": "동철은 처음에 이유를 몰랐나요?",
+      "expected": "YES",
+      "factIds": [
+        "F14"
+      ]
+    }
+  ]
+}

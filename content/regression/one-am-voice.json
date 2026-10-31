@@ -1,0 +1,143 @@
+{
+  "caseId": "one-am-voice",
+  "items": [
+    {
+      "group": "ghost",
+      "polarity": "base",
+      "question": "목소리는 귀신인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F20"
+      ]
+    },
+    {
+      "group": "ghost",
+      "polarity": "same",
+      "question": "유령의 짓인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F20"
+      ]
+    },
+    {
+      "group": "ghost",
+      "polarity": "negated",
+      "question": "귀신이 아니라 사람의 목소리인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F20"
+      ]
+    },
+    {
+      "group": "hack",
+      "polarity": "base",
+      "question": "카메라가 해킹당한 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "hack",
+      "polarity": "same",
+      "question": "해커가 카메라에 침입했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "hack",
+      "polarity": "negated",
+      "question": "카메라는 해킹당하지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "secondhand",
+      "polarity": "base",
+      "question": "카메라는 중고인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "secondhand",
+      "polarity": "same",
+      "question": "서연은 이 카메라를 다른 사람에게서 샀나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "secondhand",
+      "polarity": "negated",
+      "question": "카메라는 새 제품인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "mistake",
+      "polarity": "base",
+      "question": "남자는 서연의 아기를 자기 딸로 착각했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F12",
+        "F14"
+      ]
+    },
+    {
+      "group": "mistake",
+      "polarity": "same",
+      "question": "남자는 화면 속 아기가 자기 딸이라고 믿었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F12",
+        "F14"
+      ]
+    },
+    {
+      "group": "mistake",
+      "polarity": "negated",
+      "question": "남자는 그 아기가 자기 딸이 아니라는 걸 알고 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F12",
+        "F14"
+      ]
+    },
+    {
+      "group": "know",
+      "polarity": "base",
+      "question": "남자는 서연 부부를 알고 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "know",
+      "polarity": "same",
+      "question": "남자와 서연 부부는 아는 사이인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "know",
+      "polarity": "negated",
+      "question": "남자는 서연 부부를 몰랐나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    }
+  ]
+}

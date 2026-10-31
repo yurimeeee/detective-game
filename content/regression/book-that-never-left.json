@@ -1,0 +1,143 @@
+{
+  "caseId": "book-that-never-left",
+  "items": [
+    {
+      "group": "box",
+      "polarity": "base",
+      "question": "상자는 비어 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "box",
+      "polarity": "same",
+      "question": "상자 안에 아무것도 없었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "box",
+      "polarity": "negated",
+      "question": "상자 안에 무언가 들어 있었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "현수가 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F14",
+        "F18"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "현수가 이 일을 꾸몄나요?",
+      "expected": "YES",
+      "factIds": [
+        "F14",
+        "F18"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "현수는 이 일과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F14",
+        "F18"
+      ]
+    },
+    {
+      "group": "disguise",
+      "polarity": "base",
+      "question": "다른 책의 표지 속에 넣었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "disguise",
+      "polarity": "same",
+      "question": "다른 책으로 위장했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "disguise",
+      "polarity": "negated",
+      "question": "원래 모습 그대로 나갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "bag",
+      "polarity": "base",
+      "question": "현수가 직접 가방에 넣어 나갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "bag",
+      "polarity": "same",
+      "question": "현수가 가방에 숨겨 가지고 나갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "bag",
+      "polarity": "negated",
+      "question": "현수는 가방에 넣어 나간 적이 없나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "inspect",
+      "polarity": "base",
+      "question": "그 행사에서는 가방을 검사하나요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "inspect",
+      "polarity": "same",
+      "question": "나눔 행사 때 소지품 검사를 하나요?",
+      "expected": "NO",
+      "factIds": [
+        "F11"
+      ]
+    },
+    {
+      "group": "inspect",
+      "polarity": "negated",
+      "question": "나눔 행사 때는 검사 없이 가져갈 수 있나요?",
+      "expected": "YES",
+      "factIds": [
+        "F11"
+      ]
+    }
+  ]
+}

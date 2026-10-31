@@ -1,0 +1,377 @@
+{
+  "id": "passengers-who-stay",
+  "title": "내리지 않는 손님들",
+  "intro": "마을버스 기사 동철은 석 달 동안 이상한 손님들을 태웠다. 매일 오전 10시 차와 오후 2시 차에 노인 한 명이 타서 종점까지 갔다가, 내리지 않고 교통카드만 한 번 더 찍은 뒤 그대로 돌아왔다. 손님은 요일마다 달랐지만 모두 같은 동네 사람이었다. 석 달이 지난 날, 동철은 그 노인들에게서 떡 한 상자를 받았다. 노인들은 왜 그렇게 버스를 탔을까?",
+  "genre": "everyday",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "sortOrder": 40,
+  "contentVersion": 1,
+  "solution": "구청은 이 마을버스 노선을 폐지할지 정하려고 9월부터 석 달 동안 이용 실적을 조사한다고 공고했다. 하루 평균 승차가 40회 미만이면 폐선 대상이었고, 평소 승차는 37회쯤이었다. 이 버스가 없어지면 일주일에 세 번 종점 근처 병원에서 혈액 투석을 받는 순옥 할머니는 병원에 갈 방법이 없었다. 그래서 경로당 회장 춘배는 회원 12명과 요일별 당번표를 짰다. 당번은 오전 10시 차와 오후 2시 차를 타고 종점까지 갔다가, 카드를 다시 찍어 새 운행의 승차로 잡히게 한 뒤 돌아왔다. 하루 4회가 늘어 승차 실적은 41회쯤이 되었고, 요금은 노인들이 각자 냈다. 석 달 뒤 노선은 유지되었다. 내막을 모르면서도 말없이 태워 준 동철에게 노인들은 고맙다고 떡을 보냈다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "동철은 마을버스 기사다. 이 노선은 동네와 종점 사이를 오가는 유일한 대중교통이다."
+    },
+    {
+      "id": "F2",
+      "statement": "구청은 9월부터 석 달 동안 이 노선의 이용 실적을 조사해, 하루 평균 승차가 40회 미만이면 폐지하겠다고 공고했다."
+    },
+    {
+      "id": "F3",
+      "statement": "조사 직전 이 노선의 하루 승차는 평균 37회쯤이었다."
+    },
+    {
+      "id": "F4",
+      "statement": "승차 실적은 교통카드를 찍은 횟수로 집계된다. 종점에서 차가 돌아 나갈 때부터는 새 운행으로 집계되므로, 내리지 않아도 다시 찍으면 승차 1회가 더 잡히고 요금도 다시 나간다."
+    },
+    {
+      "id": "F5",
+      "statement": "노인 당번은 하루에 오전 10시 차와 오후 2시 차를 한 번씩 탔다. 갈 때 1회, 돌아올 때 1회씩이라 하루에 승차 4회가 늘었다."
+    },
+    {
+      "id": "F6",
+      "statement": "그 결과 석 달 동안 하루 평균 승차는 41회쯤이 되어 기준을 넘었다."
+    },
+    {
+      "id": "F7",
+      "statement": "노인들은 경로당 회원 12명이고, 회장 춘배가 요일별 당번표를 짰다. 그래서 날마다 탄 사람이 달랐다."
+    },
+    {
+      "id": "F8",
+      "statement": "요금은 노인들이 각자 자기 카드로 냈다. 구청이나 버스 회사가 돈을 대지 않았다."
+    },
+    {
+      "id": "F9",
+      "statement": "같은 동네의 78세 순옥 할머니는 일주일에 세 번 종점 근처 병원에서 혈액 투석을 받는다. 순옥 할머니는 운전을 하지 못하고 가까운 가족이 없어 이 버스로 병원에 다닌다."
+    },
+    {
+      "id": "F10",
+      "statement": "순옥 할머니는 경로당 회원이며 당번표의 이유를 알고 있었다. 건강 때문에 당번은 맡지 않았다."
+    },
+    {
+      "id": "F11",
+      "statement": "당번 노인들은 종점에 볼일이 없었다. 종점까지 간 목적은 승차 횟수를 늘리는 것뿐이다."
+    },
+    {
+      "id": "F12",
+      "statement": "노인들이 탄 이유는 운동, 냉난방, 심심풀이가 아니다. 치매 등으로 길을 잃은 것도 아니다."
+    },
+    {
+      "id": "F13",
+      "statement": "실제로 요금을 내고 탄 승차이므로 카드 기록을 조작한 것은 아니다. 다른 사람의 카드를 쓰거나 기기를 건드린 일도 없다."
+    },
+    {
+      "id": "F14",
+      "statement": "동철은 처음에는 이유를 몰랐다. 하지만 노인들이 종점에서 내리지 않아도 뭐라 하지 않고 태워 주었고, 회사에 따로 보고하지도 않았다."
+    },
+    {
+      "id": "F15",
+      "statement": "석 달 뒤 구청은 이 노선을 유지하기로 했다."
+    },
+    {
+      "id": "F16",
+      "statement": "떡 상자는 노선이 유지된 뒤 노인들이 보냈고, 춘배가 그때 동철에게 이유를 털어놓았다. 동철은 노인들의 친척이 아니다."
+    },
+    {
+      "id": "F17",
+      "statement": "구청이 노인들의 당번표를 알았는지는 정해져 있지 않다."
+    },
+    {
+      "id": "F18",
+      "statement": "노선이 유지된 뒤 다음 조사가 언제 있는지는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "동철",
+      "description": "마을버스 기사. 이유를 모른 채 말없이 노인들을 태워 준다."
+    },
+    {
+      "name": "춘배",
+      "description": "경로당 회장. 요일별 당번표를 짰다."
+    },
+    {
+      "name": "순옥",
+      "description": "78세. 일주일에 세 번 이 버스로 투석을 받으러 간다."
+    },
+    {
+      "name": "경로당 회원들",
+      "description": "12명. 요일별로 당번을 맡아 버스를 탄다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "8월",
+      "event": "구청이 이용 실적 조사와 폐지 기준을 공고. 경로당이 당번표를 짬."
+    },
+    {
+      "time": "9월부터 석 달",
+      "event": "매일 오전 10시·오후 2시 차에 당번이 종점까지 왕복, 하루 승차 4회 증가."
+    },
+    {
+      "time": "석 달 뒤",
+      "event": "구청이 노선 유지 결정."
+    },
+    {
+      "time": "그 뒤",
+      "event": "노인들이 동철에게 떡 한 상자를 보내고 춘배가 이유를 설명."
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "구청이 이 노선의 폐지 여부를 조사하고 있었다."
+    },
+    {
+      "id": "C2",
+      "description": "폐지 기준은 하루 평균 승차 40회이고 평소에는 37회쯤이었다."
+    },
+    {
+      "id": "C3",
+      "description": "카드를 다시 찍으면 내리지 않아도 승차가 한 번 더 집계된다."
+    },
+    {
+      "id": "C4",
+      "description": "노인들은 경로당 회원이고 요일별 당번표가 있었다."
+    },
+    {
+      "id": "C5",
+      "description": "순옥 할머니에게 이 버스는 투석을 받으러 가는 유일한 수단이다."
+    }
+  ],
+  "hints": [
+    "노인들이 사고 싶었던 것은 버스표가 아니라 어떤 숫자입니다.",
+    "이 버스 노선에는 석 달 안에 결정될 일이 있었습니다.",
+    "이 버스가 없어지면 가장 곤란해질 사람이 동네에 있습니다. 왜 내리지 않고 카드만 다시 찍었는지 생각해 보세요."
+  ],
+  "qaExamples": [
+    {
+      "question": "노인들은 종점에 볼일이 있었나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "노인들은 일부러 그렇게 탔나요?",
+      "verdict": "YES",
+      "rationale": "F7, F11"
+    },
+    {
+      "question": "노인들은 서로 아는 사이인가요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "노인들은 같은 모임에 속해 있나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "누군가 순서를 정했나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "요일마다 사람이 달랐던 데 이유가 있나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "노인들은 운동하려고 탔나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "노인들은 더위나 추위를 피하려고 탔나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "노인들이 길을 잃은 건가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "카드를 다시 찍으면 요금이 또 나가나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C3"
+    },
+    {
+      "question": "카드를 다시 찍으면 승차 횟수가 늘어나나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C3"
+    },
+    {
+      "question": "카드를 찍는 횟수가 중요한가요?",
+      "verdict": "YES",
+      "rationale": "F4, F11",
+      "clueId": "C3"
+    },
+    {
+      "question": "이 노선이 없어질 위기였나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C1"
+    },
+    {
+      "question": "구청이 관련되어 있나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C1"
+    },
+    {
+      "question": "노선 이용객이 적었나요?",
+      "verdict": "YES",
+      "rationale": "F2, F3",
+      "clueId": "C2"
+    },
+    {
+      "question": "기준을 넘기려고 탄 건가요?",
+      "verdict": "YES",
+      "rationale": "F5, F6",
+      "clueId": "C2"
+    },
+    {
+      "question": "평소 승차가 기준보다 많았나요?",
+      "verdict": "NO",
+      "rationale": "F2, F3",
+      "clueId": "C2"
+    },
+    {
+      "question": "이 버스가 꼭 필요한 사람이 있나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C5"
+    },
+    {
+      "question": "환자와 관련이 있나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C5"
+    },
+    {
+      "question": "병원과 관련이 있나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C5"
+    },
+    {
+      "question": "순옥 할머니도 당번을 맡았나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "순옥 할머니는 이유를 알고 있었나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "버스 회사가 시킨 일인가요?",
+      "verdict": "NO",
+      "rationale": "F8"
+    },
+    {
+      "question": "요금은 노인들이 냈나요?",
+      "verdict": "YES",
+      "rationale": "F8"
+    },
+    {
+      "question": "카드 기록을 조작한 건가요?",
+      "verdict": "NO",
+      "rationale": "F13"
+    },
+    {
+      "question": "노선은 유지되었나요?",
+      "verdict": "YES",
+      "rationale": "F15"
+    },
+    {
+      "question": "동철은 처음부터 이유를 알고 있었나요?",
+      "verdict": "NO",
+      "rationale": "F14"
+    },
+    {
+      "question": "동철이 회사에 보고했나요?",
+      "verdict": "NO",
+      "rationale": "F14"
+    },
+    {
+      "question": "떡은 고맙다는 뜻인가요?",
+      "verdict": "YES",
+      "rationale": "F14, F16"
+    },
+    {
+      "question": "동철은 노인들의 친척인가요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "구청은 당번표를 알고 있었나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "F17 — 정해져 있지 않음"
+    },
+    {
+      "question": "다음 조사가 또 있나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "F18 — 정해져 있지 않음"
+    },
+    {
+      "question": "그 손님은 이유를 알고 있었나요?",
+      "verdict": "CLARIFY",
+      "rationale": "대상이 모호함(어느 손님인지)"
+    },
+    {
+      "question": "몇 명이 탔나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "떡이 맛있었나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "버스 색깔이 중요한가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "노선이 폐지될 위기였고 이용 실적 기준이 있었다는 점",
+      "points": 40,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "노인들이 일부러 타서 승차 횟수를 늘려 기준을 넘기려 했다는 점",
+      "points": 45,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "그 버스가 꼭 필요한 이웃(투석 받는 순옥 할머니)을 위해서였다는 점",
+      "points": 10,
+      "required": false
+    },
+    {
+      "id": "R4",
+      "description": "경로당 당번표와 카드를 다시 찍는 방법",
+      "points": 5,
+      "required": false
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/passengers-who-stay.md"
+    ]
+  }
+}

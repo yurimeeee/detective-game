@@ -1,0 +1,143 @@
+{
+  "caseId": "overpriced-lottery",
+  "items": [
+    {
+      "group": "illegal",
+      "polarity": "base",
+      "question": "남자의 돈은 불법으로 번 돈인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "illegal",
+      "polarity": "same",
+      "question": "남자의 현금은 범죄로 번 돈인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "illegal",
+      "polarity": "negated",
+      "question": "남자의 현금은 합법적으로 번 돈인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "knew",
+      "polarity": "base",
+      "question": "남자는 자기가 손해 본다는 걸 알고 있었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "group": "knew",
+      "polarity": "same",
+      "question": "남자는 손해를 알면서 제안했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "group": "knew",
+      "polarity": "negated",
+      "question": "남자는 손해를 모르고 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "group": "launder",
+      "polarity": "base",
+      "question": "남자가 돈세탁을 하려던 건가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "launder",
+      "polarity": "same",
+      "question": "남자는 불법 수익을 합법적인 돈으로 바꾸려 했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "launder",
+      "polarity": "negated",
+      "question": "남자의 목적이 돈세탁이 아니었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "base",
+      "question": "남자와 미란은 아는 사이인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "same",
+      "question": "미란은 남자의 지인인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "group": "acquaintance",
+      "polarity": "negated",
+      "question": "남자와 미란은 서로 모르는 사이인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "group": "deal",
+      "polarity": "base",
+      "question": "거래가 실제로 이루어졌나요?",
+      "expected": "NO",
+      "factIds": [
+        "F17"
+      ]
+    },
+    {
+      "group": "deal",
+      "polarity": "same",
+      "question": "남자가 복권을 손에 넣었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F17"
+      ]
+    },
+    {
+      "group": "deal",
+      "polarity": "negated",
+      "question": "거래가 끝내 이루어지지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F17"
+      ]
+    }
+  ]
+}
