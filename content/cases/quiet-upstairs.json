@@ -1,0 +1,317 @@
+{
+  "id": "quiet-upstairs",
+  "title": "사흘의 정적",
+  "intro": "윗집 남자는 3년 동안 매일 밤 일부러 아랫집 천장을 쿵쿵 울렸다. 어느 날 밤부터 그 소리가 뚝 끊겼다. 사흘 뒤 아랫집 여자가 집에서 숨진 채 발견되었고, 경찰은 그 소리가 끊긴 기록을 보고 곧장 윗집을 찾아갔다. 사건의 진상은?",
+  "genre": "crime",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "sortOrder": 20,
+  "contentVersion": 1,
+  "solution": "윗집 남자가 아랫집 여자를 죽였다. 여자는 층간소음 소송을 위해 측정기를 켜 두고 있었고, 재판을 앞두고 남자가 여자의 집에 찾아가 다투다 여자를 살해했다. 괴롭힐 상대가 사라지자 남자는 3년간 하루도 빠지지 않던 소음을 그날 밤부터 멈췄다. 아무도 여자의 죽음을 모르던 사흘 동안 남자만 소음을 멈출 이유가 있었으므로, 측정기 기록이 그가 죽음을 먼저 알았다는 증거가 되었다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "윗집 남자가 아랫집 여자를 죽였다. 혼자 저지른 일이다."
+    },
+    {
+      "id": "F2",
+      "statement": "남자는 여자를 괴롭히려고 3년 동안 매일 밤 일부러 소음을 냈다. 명절이나 아플 때도 빠뜨리지 않았다."
+    },
+    {
+      "id": "F3",
+      "statement": "여자는 층간소음 소송을 냈고 재판을 앞두고 있었다."
+    },
+    {
+      "id": "F4",
+      "statement": "여자는 소송 증거로 쓰려고 소음 측정기를 계속 켜 두었다. 측정기는 숨진 뒤에도 사흘 동안 기록을 남겼다."
+    },
+    {
+      "id": "F5",
+      "statement": "측정기 기록에는 그 밤을 끝으로 소음이 전혀 없다. 사망 추정 시각과 같은 밤이다."
+    },
+    {
+      "id": "F6",
+      "statement": "그날 밤 남자는 소송 문제로 여자의 집에 찾아가 다투다 머리를 쳐 숨지게 했다."
+    },
+    {
+      "id": "F7",
+      "statement": "남자가 소음을 멈춘 것은 괴롭힐 상대가 죽었음을 알았기 때문이다. 일부러 의심을 사려고 한 것은 아니다."
+    },
+    {
+      "id": "F8",
+      "statement": "여자가 발견되기 전 사흘 동안 그의 죽음을 아는 사람은 남자뿐이었다."
+    },
+    {
+      "id": "F9",
+      "statement": "남자는 그 사흘 동안 집에 있었다. 여행이나 입원으로 집을 비우지 않았다."
+    },
+    {
+      "id": "F10",
+      "statement": "소음이 끊긴 것은 화해나 재판 때문이 아니다. 남자는 사과하지 않았고 소송도 끝나지 않았다."
+    },
+    {
+      "id": "F11",
+      "statement": "여자는 연락이 닿지 않자 찾아온 언니가 발견했다. 언니는 범행과 무관하다."
+    },
+    {
+      "id": "F12",
+      "statement": "소음은 다른 집이나 기계에서 난 것이 아니라 남자가 낸 것이다. 귀신이나 초자연적인 일은 없다."
+    },
+    {
+      "id": "F13",
+      "statement": "남자의 직업과 소음을 낸 도구는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "윗집 남자",
+      "description": "3년 동안 일부러 소음을 냈다."
+    },
+    {
+      "name": "아랫집 여자",
+      "description": "피해자. 소송을 내고 측정기를 켜 두었다."
+    },
+    {
+      "name": "언니",
+      "description": "여자를 발견했다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "3년 전부터",
+      "event": "남자가 매일 밤 소음을 냄"
+    },
+    {
+      "time": "그날 밤",
+      "event": "다툼 끝에 남자가 여자를 죽임. 소음이 끊김"
+    },
+    {
+      "time": "사흘 뒤",
+      "event": "언니가 여자를 발견, 경찰이 측정기 기록을 확인"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "측정기가 사망 후에도 사흘간 기록했다."
+    },
+    {
+      "id": "C2",
+      "description": "소음이 끊긴 밤과 사망 추정 시각의 밤이 같다."
+    },
+    {
+      "id": "C3",
+      "description": "남자는 그 사흘 동안 집에 있었다."
+    },
+    {
+      "id": "C4",
+      "description": "남자는 3년 동안 하루도 빠짐없이 소음을 냈다."
+    }
+  ],
+  "hints": [
+    "소음이 끊겼을 때 여자가 죽은 사실을 아는 사람은 몇 명이었을까요?",
+    "남자는 왜 소음을 냈을까요? 그 이유가 사라지면 어떻게 될까요?",
+    "여자는 소음을 왜, 어떻게 기록했을까요? 그 기록은 죽은 뒤에도 남았습니다."
+  ],
+  "qaExamples": [
+    {
+      "question": "윗집 남자가 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "남자가 여자를 죽였나요?",
+      "verdict": "YES",
+      "rationale": "F1, F6"
+    },
+    {
+      "question": "언니가 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "소음이 살인 방법인가요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "여자가 소음 때문에 병으로 죽었나요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "여자가 스스로 목숨을 끊었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "소음은 일부러 낸 건가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "남자가 3년간 하루도 안 빠졌나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C4"
+    },
+    {
+      "question": "소음이 끊긴 날이 여자가 죽은 날인가요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "남자는 여자가 죽은 걸 알았나요?",
+      "verdict": "YES",
+      "rationale": "F7, F8"
+    },
+    {
+      "question": "소음이 끊겼을 때 다른 사람도 죽음을 알았나요?",
+      "verdict": "NO",
+      "rationale": "F8"
+    },
+    {
+      "question": "남자가 일부러 끊은 건가요?",
+      "verdict": "YES",
+      "rationale": "F7"
+    },
+    {
+      "question": "남자는 괴롭힐 사람이 없어져서 멈췄나요?",
+      "verdict": "YES",
+      "rationale": "F7"
+    },
+    {
+      "question": "남자가 집을 비웠나요?",
+      "verdict": "NO",
+      "rationale": "F9",
+      "clueId": "C3"
+    },
+    {
+      "question": "남자가 여행을 갔나요?",
+      "verdict": "NO",
+      "rationale": "F9",
+      "clueId": "C3"
+    },
+    {
+      "question": "남자가 아팠나요?",
+      "verdict": "NO",
+      "rationale": "F9",
+      "clueId": "C3"
+    },
+    {
+      "question": "두 사람이 화해했나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "재판 결과로 소음이 멈췄나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "여자가 소음을 기록했나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "측정기가 죽은 뒤에도 켜져 있었나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "경찰이 측정기 기록을 보았나요?",
+      "verdict": "YES",
+      "rationale": "F4, F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "여자가 소송을 냈나요?",
+      "verdict": "YES",
+      "rationale": "F3"
+    },
+    {
+      "question": "소송이 살해 동기와 관련 있나요?",
+      "verdict": "YES",
+      "rationale": "F3, F6"
+    },
+    {
+      "question": "범행 장소는 여자의 집인가요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "귀신이 소음을 냈나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "언니가 시신을 발견했나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "소음은 언제 시작됐나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 소리를 냈나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "남자는 망치를 썼나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "남자는 회사원인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "아파트가 몇 층인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "여자가 강아지를 키웠나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "윗집 남자가 아랫집 여자를 죽였다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "괴롭힐 상대가 죽어 남자가 3년간의 소음을 멈췄다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "아무도 죽음을 모르던 때 소음이 끊긴 기록(측정기)이 남자가 죽음을 먼저 알았다는 증거라는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/quiet-upstairs.md"
+    ]
+  }
+}

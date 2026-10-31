@@ -1,332 +1,281 @@
 {
   "id": "last-note",
-  "title": "자필 유서",
-  "intro": "은퇴한 출판 편집자 정희(67)가 자신이 사는 아파트 화단에서 숨진 채 발견되었다. 15층 정희의 집 식탁에는 손으로 쓴 종이 한 장이 놓여 있었다. '이제 더는 견딜수 없다. 모든 것을 내려 놓고 먼저 간다. 아무도 탓하지 마라.' 필적 감정 결과 그것은 틀림없이 정희의 글씨였고, 쓸 때 누가 강요한 흔적도 없었다. 그러나 정희는 스스로 목숨을 끊은 것이 아니었다. 정희는 왜 그 글을 썼고, 누가 정희를 죽였을까?",
+  "title": "먼저 간다",
+  "intro": "여자는 자기 손으로 '먼저 간다. 아무도 탓하지 마라.'라고 썼다. 쓸 때 여자에게 죽을 마음은 전혀 없었고 누구의 강요도 없었다. 3주 뒤 여자는 살해되었고, 그 글은 유서처럼 현장에서 발견되었다. 사건의 진상은?",
   "genre": "mystery",
-  "difficulty": "easy",
+  "difficulty": "medium",
   "estimatedMinutes": 15,
-  "sortOrder": 20,
+  "sortOrder": 50,
   "contentVersion": 1,
-  "solution": "범인은 정희가 다니던 필사 모임의 모임장이자 소설가인 태민이다. 모임에서는 모임장이 고른 문장을 전용 낱장 종이에 원문 그대로 손으로 베껴 제출했고, 태민이 그 종이를 걷어 보관했다. 정희가 태민의 등단작 표절을 밝히겠다고 하자, 태민은 자신의 미발표 소설 속 편지 한 단락을 유서로 쓸 수 있도록 일부러 과제로 냈다. 3주 뒤 태민은 정희의 집을 찾아가 베란다에서 밀어 숨지게 했다. 그리고 보관하던 정희의 필사 종이에서 날짜와 출처가 적힌 윗줄을 잘라 내 식탁에 두었다. 정희는 유서를 쓴 것이 아니라 숙제를 한 것이다. 종이는 규격보다 짧았고, 40년 경력 편집자답지 않은 띄어쓰기 실수는 원문을 고치지 않는 필사 규칙 때문이었다. 장례식장에서 유서를 본 회원 수아가 자신도 3주 전에 같은 문장을 베꼈다는 것을 알아보면서 진상이 드러났다.",
+  "solution": "여자는 필사 모임의 회원이었고, 그 글은 모임 과제로 소설의 한 단락을 손으로 베낀 것이다. 범인은 그 소설을 쓴 모임장이다. 여자가 그의 표절을 밝히려 하자, 그는 자신의 미발표 소설에서 유서처럼 읽히는 단락을 일부러 과제로 냈다. 3주 뒤 여자를 죽인 그는 보관하던 여자의 필사 종이에서 날짜와 출처 줄을 잘라 내 현장에 두었다.",
   "facts": [
     {
       "id": "F1",
-      "statement": "정희는 일요일 밤 아파트 화단에서 숨진 채 발견되었다. 15층 자기 집 베란다에서 떨어졌다."
+      "statement": "그 글은 틀림없이 여자의 글씨다. 위조가 아니다."
     },
     {
       "id": "F2",
-      "statement": "식탁의 종이에는 '이제 더는 견딜수 없다. 모든 것을 내려 놓고 먼저 간다. 아무도 탓하지 마라.'라고 쓰여 있었다. 필적은 틀림없이 정희의 것이다."
+      "statement": "여자는 유서를 쓴다는 생각이 전혀 없었다. 협박이나 강요도 없었다."
     },
     {
       "id": "F3",
-      "statement": "정희는 협박이나 강요를 받고 쓴 것이 아니다. 쓸 때 자기 죽음이나 유서를 전혀 생각하지 않았다."
+      "statement": "여자는 필사 모임의 회원이었다. 모임장은 소설가다."
     },
     {
       "id": "F4",
-      "statement": "정희는 스스로 뛰어내리지 않았다. 태민이 베란다에서 밀었다."
+      "statement": "그 글은 모임의 과제로 베낀 문장이다. 소설 속 인물의 편지 한 단락이다."
     },
     {
       "id": "F5",
-      "statement": "정희는 일곱 명이 모이는 필사 모임 '한 줄'의 회원이었다. 모임장은 소설가 태민이다."
+      "statement": "모임의 규칙은 전용 종이 맨 윗줄에 날짜와 출처를 적고, 원문을 고치지 않고 손으로 베끼는 것이다."
     },
     {
       "id": "F6",
-      "statement": "모임의 규칙은 모임장이 고른 문장을 전용 낱장 종이에 손으로 베끼는 것이다. 맨 윗줄에 날짜와 출처를 적고, 원문에 틀린 곳이 있어도 고치지 않는다."
+      "statement": "회원들이 쓴 종이는 모임장이 걷어 보관한다."
     },
     {
       "id": "F7",
-      "statement": "회원들이 쓴 종이는 모임장 태민이 걷어 파일철에 보관한다."
+      "statement": "그 단락은 모임장의 미발표 소설에 있다. 모임장이 유서로 쓰려고 일부러 골랐다."
     },
     {
       "id": "F8",
-      "statement": "유서의 문장은 정희가 숨지기 3주 전 모임 과제였다. 태민의 미발표 소설에서 인물이 남기는 편지 한 단락이다."
+      "statement": "모임장은 보관하던 여자의 종이에서 날짜와 출처가 적힌 윗줄을 잘라 냈다. 그래서 종이가 규격보다 짧다."
     },
     {
       "id": "F9",
-      "statement": "태민은 그 단락을 유서로 쓰려고 일부러 과제로 골랐다. 띄어쓰기 실수도 원문에 있던 것이다."
+      "statement": "모임장이 범인이다. 여자의 집에서 여자를 살해하고 종이를 놓아두고 나왔다. 계획된 범행이다."
     },
     {
       "id": "F10",
-      "statement": "태민은 보관하던 정희의 종이에서 날짜와 출처가 적힌 윗줄을 잘라 냈다. 그래서 유서 종이는 모임 전용 종이보다 세로로 2센티미터 짧다."
+      "statement": "여자는 전직 편집자로, 모임장의 등단작이 표절임을 알고 공개하려 했다."
     },
     {
       "id": "F11",
-      "statement": "'견딜수'는 띄어쓰기가 틀렸다. 정희는 40년 경력의 편집자로, 평소 자기 글에서 이런 실수를 하지 않았다."
+      "statement": "다른 회원들도 같은 문장을 베꼈지만 공범이 아니고 유서의 내용을 몰랐다."
     },
     {
       "id": "F12",
-      "statement": "다른 회원 여섯 명도 3주 전 같은 문장을 베꼈다. 그들은 공범이 아니고 유서의 내용을 몰랐다."
+      "statement": "유서 내용은 경찰과 유족만 알았다. 장례식장에서 딸이 사진을 보여 준 회원이 자기가 베낀 문장임을 알아보았다."
     },
     {
       "id": "F13",
-      "statement": "유서 전문은 경찰과 유족만 알고 있었다. 장례식장에서 딸 유라가 유서 사진을 회원 수아에게 보여 주자, 수아가 자신이 베낀 문장임을 알아보았다."
+      "statement": "여자에게 우울증이나 신변을 비관한 흔적은 없다. 일주일 뒤 여행도 예약해 두었다."
     },
     {
       "id": "F14",
-      "statement": "태민의 파일철에는 그 주의 종이가 여섯 장뿐이었다. 정희의 것만 없었다."
-    },
-    {
-      "id": "F15",
-      "statement": "정희는 태민의 등단작이 자신이 20년 전 편집한 고인의 소설을 표절했음을 확인했다. 5주 전 태민에게 공개하겠다고 말했다."
-    },
-    {
-      "id": "F16",
-      "statement": "정희는 그날 태민에게 저녁 8시에 집으로 오라는 문자를 보냈다. 태민은 가지 않았다고 진술했지만 공동현관 카메라에 찍혔다."
-    },
-    {
-      "id": "F17",
-      "statement": "태민은 장갑을 끼고 종이를 식탁에 올려 둔 뒤 집을 나왔다. 처음부터 계획한 살인이다."
-    },
-    {
-      "id": "F18",
-      "statement": "정희에게 우울증 진단이나 신변을 비관한 흔적은 없었다. 일주일 뒤 떠날 여행도 예약해 두었다."
-    },
-    {
-      "id": "F19",
-      "statement": "딸 유라와 수아는 범행과 무관하다."
-    },
-    {
-      "id": "F20",
-      "statement": "표절한 소설의 제목과 태민이 받을 형량은 정해져 있지 않다."
+      "statement": "표절한 소설의 제목과 모임 이름은 정해져 있지 않다."
     }
   ],
   "characters": [
     {
-      "name": "정희",
-      "description": "피해자. 은퇴한 출판 편집자. 필사 모임 회원."
+      "name": "여자",
+      "description": "피해자. 전직 편집자. 필사 모임 회원."
     },
     {
-      "name": "태민",
-      "description": "소설가이자 필사 모임의 모임장."
+      "name": "모임장",
+      "description": "소설가. 필사 모임을 이끈다."
     },
     {
-      "name": "수아",
-      "description": "필사 모임 회원. 유서의 문장을 알아본다."
-    },
-    {
-      "name": "유라",
-      "description": "정희의 딸."
+      "name": "딸",
+      "description": "유서 사진을 회원에게 보여 준다."
     }
   ],
   "timeline": [
     {
       "time": "5주 전",
-      "event": "정희가 표절을 공개하겠다고 태민에게 말함"
+      "event": "여자가 표절을 공개하겠다고 말함"
     },
     {
       "time": "3주 전",
-      "event": "태민이 편지 단락을 과제로 내고 종이를 걷어 보관함"
+      "event": "모임장이 단락을 과제로 내고 종이를 걷음"
     },
     {
-      "time": "당일 20:00",
-      "event": "태민이 정희의 집에 찾아가 베란다에서 밀고 종이를 식탁에 둠"
+      "time": "당일",
+      "event": "모임장이 여자를 살해하고 자른 종이를 둠"
     },
     {
       "time": "장례식",
-      "event": "수아가 유서의 문장을 알아봄"
+      "event": "회원이 문장을 알아봄"
     }
   ],
   "keyClues": [
     {
       "id": "C1",
-      "description": "유서의 문장은 필사 모임의 3주 전 과제와 똑같다."
+      "description": "여자는 필사 모임에 다녔다."
     },
     {
       "id": "C2",
-      "description": "유서 종이는 모임 전용 종이의 윗줄을 잘라 낸 것이다."
+      "description": "그 글은 모임 과제로 베낀 문장이다."
     },
     {
       "id": "C3",
-      "description": "편집자답지 않은 띄어쓰기 실수는 원문을 고치지 않는 규칙 때문이다."
+      "description": "종이는 모임장이 보관했다."
     },
     {
       "id": "C4",
-      "description": "태민의 파일철에서 그 주의 정희 종이만 없다."
-    },
-    {
-      "id": "C5",
-      "description": "태민은 그날 정희의 집에 가지 않았다고 했지만 공동현관 카메라에 찍혔다."
-    },
-    {
-      "id": "C6",
-      "description": "정희에게 신변을 비관한 흔적이 없고 여행까지 예약해 두었다."
+      "description": "종이 윗부분이 잘려 규격보다 짧다."
     }
   ],
   "hints": [
-    "정희는 그 글을 쓸 때 유서라고 생각하지 않았습니다. 정희는 평소 어떤 이유로 남의 문장을 손으로 썼을까요?",
-    "종이를 자세히 보세요. 원래의 종이와 무엇이 다를까요? 정희가 쓴 뒤 누가 그 종이를 가지고 있었을까요?",
-    "편집자 정희는 왜 띄어쓰기 실수를 고치지 않았을까요? 정희가 다닌 모임의 규칙을 물어보세요."
+    "여자는 자기 말을 쓴 것이 아닙니다. 왜 다른 사람의 문장을 손으로 썼을까요?",
+    "요즘 좋은 문장을 손으로 베끼는 모임이 있습니다. 쓴 종이는 그 뒤 어디로 갔을까요?",
+    "종이의 크기를 살펴보세요. 잘려 나간 부분에는 무엇이 적혀 있었을까요?"
   ],
   "qaExamples": [
     {
-      "question": "정희가 그 글을 직접 썼나요?",
+      "question": "여자가 직접 썼나요?",
       "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "글씨가 위조되었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "누가 불러 준 대로 썼나요?",
+      "verdict": "NO",
       "rationale": "F2"
     },
     {
-      "question": "정희가 유서라고 생각하며 썼나요?",
+      "question": "협박받아 썼나요?",
       "verdict": "NO",
-      "rationale": "F3"
+      "rationale": "F2"
     },
     {
-      "question": "누가 협박해서 쓰게 했나요?",
+      "question": "여자가 스스로 목숨을 끊었나요?",
       "verdict": "NO",
-      "rationale": "F3"
-    },
-    {
-      "question": "정희가 스스로 뛰어내렸나요?",
-      "verdict": "NO",
-      "rationale": "F4"
-    },
-    {
-      "question": "누군가 정희를 밀었나요?",
-      "verdict": "YES",
-      "rationale": "F4"
-    },
-    {
-      "question": "태민이 범인인가요?",
-      "verdict": "YES",
-      "rationale": "F4, F17"
-    },
-    {
-      "question": "유라가 범인인가요?",
-      "verdict": "NO",
-      "rationale": "F19"
-    },
-    {
-      "question": "수아가 범인인가요?",
-      "verdict": "NO",
-      "rationale": "F19"
-    },
-    {
-      "question": "다른 회원이 공범인가요?",
-      "verdict": "NO",
-      "rationale": "F12"
-    },
-    {
-      "question": "정희가 모임에 다녔나요?",
-      "verdict": "YES",
-      "rationale": "F5"
-    },
-    {
-      "question": "그 글은 다른 사람의 문장인가요?",
-      "verdict": "YES",
-      "rationale": "F8",
-      "clueId": "C1"
-    },
-    {
-      "question": "그 글은 필사 과제였나요?",
-      "verdict": "YES",
-      "rationale": "F8",
-      "clueId": "C1"
-    },
-    {
-      "question": "다른 회원도 같은 문장을 썼나요?",
-      "verdict": "YES",
-      "rationale": "F12",
-      "clueId": "C1"
-    },
-    {
-      "question": "그 문장은 태민의 소설에 나오나요?",
-      "verdict": "YES",
-      "rationale": "F8"
-    },
-    {
-      "question": "태민이 일부러 그 문장을 골랐나요?",
-      "verdict": "YES",
       "rationale": "F9"
     },
     {
-      "question": "종이가 잘려 있었나요?",
-      "verdict": "YES",
-      "rationale": "F10",
-      "clueId": "C2"
-    },
-    {
-      "question": "잘린 부분에 날짜가 있었나요?",
-      "verdict": "YES",
-      "rationale": "F10, F6",
-      "clueId": "C2"
-    },
-    {
-      "question": "유서 종이는 모임 종이보다 짧나요?",
-      "verdict": "YES",
-      "rationale": "F10",
-      "clueId": "C2"
-    },
-    {
-      "question": "필사한 종이를 태민이 보관했나요?",
-      "verdict": "YES",
-      "rationale": "F7",
-      "clueId": "C2"
-    },
-    {
-      "question": "띄어쓰기 실수를 정희가 평소에 자주 했나요?",
+      "question": "유서라고 생각하며 썼나요?",
       "verdict": "NO",
+      "rationale": "F2"
+    },
+    {
+      "question": "연기나 연극 대본인가요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "편지를 쓴 건가요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "여자의 말이 아닌 남의 문장인가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "여자가 모임에 다녔나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C1"
+    },
+    {
+      "question": "글쓰기와 관련된 모임인가요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C1"
+    },
+    {
+      "question": "필사 과제였나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "소설의 한 단락인가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "다른 사람들도 같은 문장을 썼나요?",
+      "verdict": "YES",
       "rationale": "F11",
-      "clueId": "C3"
+      "clueId": "C2"
     },
     {
-      "question": "필사할 때 틀린 곳을 고치나요?",
+      "question": "회원들이 공범인가요?",
       "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "종이를 다른 사람이 보관했나요?",
+      "verdict": "YES",
       "rationale": "F6",
       "clueId": "C3"
     },
     {
-      "question": "띄어쓰기 실수는 원문에 있던 것인가요?",
+      "question": "모임장이 종이를 보관했나요?",
       "verdict": "YES",
-      "rationale": "F9",
+      "rationale": "F6",
       "clueId": "C3"
     },
     {
-      "question": "태민의 파일철에 정희의 종이가 있었나요?",
-      "verdict": "NO",
-      "rationale": "F14",
+      "question": "모임장이 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "모임장이 일부러 그 문장을 골랐나요?",
+      "verdict": "YES",
+      "rationale": "F7"
+    },
+    {
+      "question": "그 문장은 모임장의 소설에 있나요?",
+      "verdict": "YES",
+      "rationale": "F7"
+    },
+    {
+      "question": "종이가 잘렸나요?",
+      "verdict": "YES",
+      "rationale": "F8",
       "clueId": "C4"
     },
     {
-      "question": "태민이 그날 정희의 집에 갔나요?",
+      "question": "잘린 부분에 출처가 있었나요?",
       "verdict": "YES",
-      "rationale": "F16",
-      "clueId": "C5"
+      "rationale": "F8, F5",
+      "clueId": "C4"
     },
     {
-      "question": "태민은 집에 갔다고 인정했나요?",
+      "question": "계획된 범행인가요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "여자의 딸이 범인인가요?",
       "verdict": "NO",
-      "rationale": "F16",
-      "clueId": "C5"
+      "rationale": "F9"
     },
     {
-      "question": "정희에게 우울증이 있었나요?",
-      "verdict": "NO",
-      "rationale": "F18",
-      "clueId": "C6"
-    },
-    {
-      "question": "정희가 여행을 예약해 두었나요?",
+      "question": "여자가 표절을 알았나요?",
       "verdict": "YES",
-      "rationale": "F18",
-      "clueId": "C6"
+      "rationale": "F10"
     },
     {
-      "question": "태민이 표절을 했나요?",
-      "verdict": "YES",
-      "rationale": "F15"
-    },
-    {
-      "question": "정희가 표절을 공개하려 했나요?",
-      "verdict": "YES",
-      "rationale": "F15"
-    },
-    {
-      "question": "우발적인 범행인가요?",
-      "verdict": "NO",
-      "rationale": "F17"
-    },
-    {
-      "question": "유서를 경찰 말고 수아도 처음부터 알았나요?",
+      "question": "여자에게 우울증이 있었나요?",
       "verdict": "NO",
       "rationale": "F13"
+    },
+    {
+      "question": "여자가 여행을 예약해 두었나요?",
+      "verdict": "YES",
+      "rationale": "F13"
+    },
+    {
+      "question": "다른 회원이 문장을 알아보았나요?",
+      "verdict": "YES",
+      "rationale": "F12"
+    },
+    {
+      "question": "여자는 왜 그 글을 썼나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
     },
     {
       "question": "그 사람이 범인인가요?",
@@ -334,27 +283,22 @@
       "rationale": "'그 사람'이 누구인지 모호함"
     },
     {
-      "question": "필사 모임은 몇 시에 열리나요?",
-      "verdict": "CLARIFY",
-      "rationale": "예/아니오로 답할 수 없는 질문"
-    },
-    {
       "question": "표절한 소설은 베스트셀러였나요?",
       "verdict": "UNKNOWN",
       "rationale": "정해져 있지 않음"
     },
     {
-      "question": "태민은 중형을 받나요?",
+      "question": "모임 이름이 있나요?",
       "verdict": "UNKNOWN",
       "rationale": "정해져 있지 않음"
     },
     {
-      "question": "정희가 커피를 좋아했나요?",
+      "question": "여자가 커피를 좋아했나요?",
       "verdict": "IRRELEVANT",
       "rationale": "사건과 무관"
     },
     {
-      "question": "아파트에 엘리베이터가 몇 대 있나요?",
+      "question": "모임은 일요일에 열렸나요?",
       "verdict": "IRRELEVANT",
       "rationale": "사건과 무관"
     }
@@ -362,33 +306,21 @@
   "scoringRubric": [
     {
       "id": "R1",
-      "description": "범인이 필사 모임장 태민이라는 점",
-      "points": 30,
+      "description": "그 글이 유서가 아니라 필사 모임 과제로 베낀 문장이라는 점",
+      "points": 40,
       "required": true
     },
     {
       "id": "R2",
-      "description": "유서가 실제 유서가 아니라 필사 과제로 베껴 쓴 문장이라는 점",
+      "description": "모임장이 범인이며 일부러 유서처럼 읽히는 문장을 골랐다는 점",
       "points": 35,
       "required": true
     },
     {
       "id": "R3",
-      "description": "태민이 보관하던 종이의 날짜·출처 부분을 잘라 유서처럼 현장에 두었다는 점",
-      "points": 20,
+      "description": "보관하던 종이의 날짜와 출처 부분을 잘라 유서처럼 현장에 두었다는 점",
+      "points": 25,
       "required": true
-    },
-    {
-      "id": "R4",
-      "description": "표절 공개를 막으려는 동기",
-      "points": 10,
-      "required": false
-    },
-    {
-      "id": "R5",
-      "description": "띄어쓰기 실수, 파일철, 공동현관 카메라 등의 증거",
-      "points": 5,
-      "required": false
     }
   ],
   "validation": {

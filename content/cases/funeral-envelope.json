@@ -1,0 +1,319 @@
+{
+  "id": "funeral-envelope",
+  "title": "3천만 원짜리 조의금",
+  "intro": "남편의 장례식에서 처음 보는 남자가 아내에게 조의금 봉투를 건네고 말없이 떠났다. 봉투에는 현금 3천만 원이 들어 있었다. 봉투를 열어 본 아내는 그 돈이 무슨 돈인지 바로 알았지만 아무에게도 말하지 않았다. 사건의 진상은?",
+  "genre": "crime",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "sortOrder": 10,
+  "contentVersion": 1,
+  "solution": "아내는 한 달 전 온라인으로 만난 그 남자에게 3천만 원을 선불로 주고 남편의 살해를 의뢰했다. 그런데 남자가 실행하기 전에 남편이 출근길 교통사고로 먼저 죽었다. 일을 하지 못한 남자는 받은 돈을 돌려주려고 조문객으로 찾아와 조의금 봉투에 넣어 건넸다. 아내는 신고하면 자신의 의뢰가 드러나므로 아무 말도 할 수 없었다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "아내는 한 달 전 그 남자에게 남편을 죽여 달라고 의뢰했다."
+    },
+    {
+      "id": "F2",
+      "statement": "아내는 의뢰비 3천만 원을 현금으로 미리 주었다. 물품 보관함으로 전달했다."
+    },
+    {
+      "id": "F3",
+      "statement": "두 사람은 온라인으로만 연락해 서로 얼굴을 본 적이 없다. 그래서 장례식에서 처음 보는 사이였다."
+    },
+    {
+      "id": "F4",
+      "statement": "남편은 출근길 교통사고로 죽었다. 상대 운전자의 과실이며 사건과 무관한 진짜 사고다."
+    },
+    {
+      "id": "F5",
+      "statement": "남자는 남편에게 손을 대지 않았다. 사고를 일으키지도 않았다."
+    },
+    {
+      "id": "F6",
+      "statement": "봉투의 돈은 아내가 준 의뢰비 그대로다. 일을 하지 못했으니 돌려준 것이다."
+    },
+    {
+      "id": "F7",
+      "statement": "봉투에는 돈과 함께 '일을 못 했으니 돌려드립니다'라는 쪽지가 있었다. 그래서 아내는 바로 알아보았다."
+    },
+    {
+      "id": "F8",
+      "statement": "연락을 끊기로 약속한 뒤라 조문객으로 온 것이다. 조의금 봉투라면 현금을 건네도 의심받지 않는다."
+    },
+    {
+      "id": "F9",
+      "statement": "남자는 협박하거나 돈을 요구하지 않았다. 다시 나타나지도 않았다."
+    },
+    {
+      "id": "F10",
+      "statement": "아내가 침묵한 것은 돈을 신고하면 자신이 살해를 의뢰한 사실이 드러나기 때문이다."
+    },
+    {
+      "id": "F11",
+      "statement": "아내가 의뢰한 이유는 오랜 불화와 남편의 보험금이다."
+    },
+    {
+      "id": "F12",
+      "statement": "다른 가족이나 조문객은 이 일을 모른다. 공범도 없다."
+    },
+    {
+      "id": "F13",
+      "statement": "남자의 이름과 직업, 아내가 나중에 처벌받았는지는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "아내",
+      "description": "남편의 살해를 의뢰했다."
+    },
+    {
+      "name": "남편",
+      "description": "교통사고로 죽었다."
+    },
+    {
+      "name": "남자",
+      "description": "의뢰를 받았지만 실행하지 못했다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "한 달 전",
+      "event": "아내가 남자에게 살해를 의뢰하고 3천만 원을 줌"
+    },
+    {
+      "time": "사고 당일",
+      "event": "남편이 교통사고로 죽음"
+    },
+    {
+      "time": "장례식",
+      "event": "남자가 조의금 봉투로 돈을 돌려줌"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "아내와 남자는 이전에 온라인으로 거래한 사이다."
+    },
+    {
+      "id": "C2",
+      "description": "남편의 죽음은 진짜 교통사고다."
+    },
+    {
+      "id": "C3",
+      "description": "봉투의 돈은 원래 아내의 돈이다."
+    },
+    {
+      "id": "C4",
+      "description": "봉투에는 돌려준다는 쪽지가 있었다."
+    }
+  ],
+  "hints": [
+    "두 사람은 얼굴을 본 적은 없지만 서로 모르는 사이는 아닙니다.",
+    "봉투의 돈은 남자의 돈이 아닙니다. 원래 누구의 돈이었을까요?",
+    "남자가 맡은 일이 있었는데 하지 못했습니다. 남편이 먼저 죽었기 때문입니다."
+  ],
+  "qaExamples": [
+    {
+      "question": "아내와 남자는 아는 사이인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F3",
+      "clueId": "C1"
+    },
+    {
+      "question": "둘이 직접 만난 적이 있나요?",
+      "verdict": "NO",
+      "rationale": "F3"
+    },
+    {
+      "question": "둘이 불륜 관계인가요?",
+      "verdict": "NO",
+      "rationale": "F1, F3"
+    },
+    {
+      "question": "아내가 남자에게 무언가를 부탁했나요?",
+      "verdict": "YES",
+      "rationale": "F1",
+      "clueId": "C1"
+    },
+    {
+      "question": "아내가 남편을 죽이려 했나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "살인 청부와 관련 있나요?",
+      "verdict": "YES",
+      "rationale": "F1",
+      "clueId": "C1"
+    },
+    {
+      "question": "남자가 남편을 죽였나요?",
+      "verdict": "NO",
+      "rationale": "F5"
+    },
+    {
+      "question": "아내가 남편을 직접 죽였나요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "남편은 사고로 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "교통사고가 위장된 것인가요?",
+      "verdict": "NO",
+      "rationale": "F4, F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "남자가 사고를 일으켰나요?",
+      "verdict": "NO",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "그 돈은 아내의 돈인가요?",
+      "verdict": "YES",
+      "rationale": "F2, F6",
+      "clueId": "C3"
+    },
+    {
+      "question": "남자가 돈을 돌려준 건가요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C3"
+    },
+    {
+      "question": "보험금과 관련된 돈인가요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "남편이 빌린 돈인가요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "남편의 비자금인가요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "돈은 의뢰비인가요?",
+      "verdict": "YES",
+      "rationale": "F2, F6",
+      "clueId": "C3"
+    },
+    {
+      "question": "봉투에 쪽지가 있었나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "남자가 아내를 협박했나요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "남자가 돈을 더 요구했나요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "남자가 일을 하지 못했나요?",
+      "verdict": "YES",
+      "rationale": "F6, F5"
+    },
+    {
+      "question": "아내가 돈을 받은 게 기뻤나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "경찰에 신고하면 아내가 곤란해지나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "다른 가족도 이 일을 아나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "장례식이라 건네기 쉬웠나요?",
+      "verdict": "YES",
+      "rationale": "F8"
+    },
+    {
+      "question": "보험금이 동기와 관련 있나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "남자는 왜 왔나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 돈은 깨끗한 돈인가요?",
+      "verdict": "CLARIFY",
+      "rationale": "'깨끗한'의 뜻이 모호함"
+    },
+    {
+      "question": "남자의 직업은 군인인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "아내는 나중에 처벌받나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "장례식장이 서울인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "남편이 등산을 좋아했나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "아내가 그 남자에게 남편의 살해를 의뢰했다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "남자가 실행하기 전에 남편이 사고로 먼저 죽었다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "일을 못 한 남자가 의뢰비를 조의금 봉투로 돌려주었다는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/funeral-envelope.md"
+    ]
+  }
+}

@@ -4,103 +4,100 @@
     {
       "group": "suicide",
       "polarity": "base",
-      "question": "정희는 자살했나요?",
+      "question": "여자가 스스로 목숨을 끊었나요?",
       "expected": "NO",
       "factIds": [
-        "F4"
+        "F9"
       ]
     },
     {
       "group": "suicide",
       "polarity": "same",
-      "question": "정희가 스스로 목숨을 끊었나요?",
+      "question": "여자는 자살했나요?",
       "expected": "NO",
       "factIds": [
-        "F4"
+        "F9"
       ]
     },
     {
       "group": "suicide",
       "polarity": "negated",
-      "question": "정희는 스스로 뛰어내린 것이 아닌가요?",
+      "question": "여자는 자살한 것이 아닌가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "모임장이 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "모임장이 여자를 죽였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "모임장은 여자의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "assign",
+      "polarity": "base",
+      "question": "필사 과제였나요?",
       "expected": "YES",
       "factIds": [
         "F4"
       ]
     },
     {
-      "group": "culprit",
-      "polarity": "base",
-      "question": "태민이 범인인가요?",
-      "expected": "YES",
-      "factIds": [
-        "F4",
-        "F17"
-      ]
-    },
-    {
-      "group": "culprit",
+      "group": "assign",
       "polarity": "same",
-      "question": "모임장이 정희를 죽였나요?",
+      "question": "모임 숙제로 베껴 쓴 문장인가요?",
       "expected": "YES",
       "factIds": [
-        "F4",
-        "F17"
+        "F4"
       ]
     },
     {
-      "group": "culprit",
+      "group": "assign",
       "polarity": "negated",
-      "question": "모임장은 정희의 죽음과 무관한가요?",
+      "question": "그 글은 베껴 쓴 문장이 아닌가요?",
       "expected": "NO",
       "factIds": [
-        "F4",
-        "F17"
-      ]
-    },
-    {
-      "group": "assignment",
-      "polarity": "base",
-      "question": "그 글은 모임 과제로 쓴 것인가요?",
-      "expected": "YES",
-      "factIds": [
-        "F8"
-      ]
-    },
-    {
-      "group": "assignment",
-      "polarity": "same",
-      "question": "정희가 필사 숙제로 쓴 문장인가요?",
-      "expected": "YES",
-      "factIds": [
-        "F8"
-      ]
-    },
-    {
-      "group": "assignment",
-      "polarity": "negated",
-      "question": "그 글은 필사 과제와 관계가 없나요?",
-      "expected": "NO",
-      "factIds": [
-        "F8"
+        "F4"
       ]
     },
     {
       "group": "forced",
       "polarity": "base",
-      "question": "강요를 받고 유서를 썼나요?",
+      "question": "협박받아 썼나요?",
       "expected": "NO",
       "factIds": [
-        "F3"
+        "F2"
       ]
     },
     {
       "group": "forced",
       "polarity": "same",
-      "question": "누가 시켜서 억지로 유서를 썼나요?",
+      "question": "누가 시켜서 억지로 썼나요?",
       "expected": "NO",
       "factIds": [
-        "F3"
+        "F2"
       ]
     },
     {
@@ -109,25 +106,25 @@
       "question": "강요 없이 쓴 글인가요?",
       "expected": "YES",
       "factIds": [
-        "F3"
+        "F2"
       ]
     },
     {
       "group": "trim",
       "polarity": "base",
-      "question": "종이 일부가 잘려 나갔나요?",
+      "question": "종이가 잘렸나요?",
       "expected": "YES",
       "factIds": [
-        "F10"
+        "F8"
       ]
     },
     {
       "group": "trim",
       "polarity": "same",
-      "question": "누가 종이 윗부분을 잘랐나요?",
+      "question": "누가 종이 윗부분을 잘라 냈나요?",
       "expected": "YES",
       "factIds": [
-        "F10"
+        "F8"
       ]
     },
     {
@@ -136,7 +133,7 @@
       "question": "종이는 잘린 곳 없이 원래 크기 그대로인가요?",
       "expected": "NO",
       "factIds": [
-        "F10"
+        "F8"
       ]
     }
   ]

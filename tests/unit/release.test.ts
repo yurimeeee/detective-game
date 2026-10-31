@@ -76,12 +76,12 @@ describe("checkReleaseEnv", () => {
 describe("checkReleaseContent", () => {
   it("the only case today is a DRAFT, so a release is blocked", () => {
     const read = (dir: string) =>
-      JSON.parse(readFileSync(`content/${dir}/midnight-chicken.json`, "utf8"));
+      JSON.parse(readFileSync(`content/${dir}/snoring-passenger.json`, "utf8"));
     const report = checkReleaseContent([
       {
         file: read("cases"),
         regression: read("regression"),
-        expectedId: "midnight-chicken",
+        expectedId: "snoring-passenger",
       },
     ]);
     expect(report.approved).toEqual([]);

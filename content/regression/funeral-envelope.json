@@ -1,0 +1,140 @@
+{
+  "caseId": "funeral-envelope",
+  "items": [
+    {
+      "group": "hire",
+      "polarity": "base",
+      "question": "아내가 남자에게 남편 살해를 의뢰했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "hire",
+      "polarity": "same",
+      "question": "아내가 살인 청부를 했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "hire",
+      "polarity": "negated",
+      "question": "아내는 살해를 의뢰한 적이 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "killer",
+      "polarity": "base",
+      "question": "그 남자가 남편을 죽였나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "killer",
+      "polarity": "same",
+      "question": "남자가 남편을 살해했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "killer",
+      "polarity": "negated",
+      "question": "그 남자는 남편을 죽이지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "accident",
+      "polarity": "base",
+      "question": "남편의 죽음은 진짜 사고인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "accident",
+      "polarity": "same",
+      "question": "남편은 교통사고로 죽었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "accident",
+      "polarity": "negated",
+      "question": "남편의 사고는 꾸며진 것인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "refund",
+      "polarity": "base",
+      "question": "남자가 받은 돈을 돌려준 건가요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "refund",
+      "polarity": "same",
+      "question": "그 돈은 환불인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "refund",
+      "polarity": "negated",
+      "question": "남자가 자기 돈을 준 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "threat",
+      "polarity": "base",
+      "question": "남자가 아내를 협박했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "threat",
+      "polarity": "same",
+      "question": "돈으로 아내에게 겁을 주려 했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "threat",
+      "polarity": "negated",
+      "question": "남자는 아내를 협박하지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    }
+  ]
+}
