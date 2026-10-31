@@ -32,7 +32,7 @@ describe("public case mapping", () => {
     const publicCase = toPublicCase("test-case", tainted);
     expect(JSON.stringify(publicCase)).not.toContain("LEAK");
     expect(Object.keys(publicCase).sort()).toEqual(
-      ["difficulty", "estimatedMinutes", "genre", "id", "intro", "title"].sort(),
+      ["difficulty", "estimatedMinutes", "genre", "id", "intro", "keywordCount", "title"].sort(),
     );
     expect(publicCase).not.toHaveProperty("published");
     expect(publicCase).not.toHaveProperty("contentVersion");

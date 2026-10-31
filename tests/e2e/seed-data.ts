@@ -14,6 +14,7 @@ export const E2E_CASES = [
     genre: "mystery",
     difficulty: "hard",
     estimatedMinutes: 40,
+    keywordCount: 1,
     sortOrder: 1,
   },
   {
@@ -24,6 +25,7 @@ export const E2E_CASES = [
     genre: "crime",
     difficulty: "easy",
     estimatedMinutes: 25,
+    keywordCount: 1,
     sortOrder: 2,
   },
   {
@@ -33,6 +35,7 @@ export const E2E_CASES = [
     genre: "everyday",
     difficulty: "medium",
     estimatedMinutes: 10,
+    keywordCount: 1,
     sortOrder: 3,
   },
 ] as const;
@@ -65,6 +68,7 @@ export function e2eDocuments() {
       genre: "mystery",
       difficulty: "easy",
       estimatedMinutes: 10,
+      keywordCount: 1,
       published: false,
       sortOrder: 0,
       contentVersion: 1,

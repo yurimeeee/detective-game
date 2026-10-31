@@ -118,6 +118,10 @@ export function PlayScreen({
         prev.some((q) => q.id === answer.question.id) ? prev : [...prev, answer.question],
       );
       setQuestionCount(answer.questionCount);
+      if (answer.hintLevel > hints.hintLevel) {
+        toast.info(`질문 ${answer.questionCount}개를 채워 새 힌트가 열렸습니다.`);
+        void hints.reload();
+      }
       return true;
     } catch (error) {
       toast.error(apiErrorMessage(error));
@@ -127,7 +131,7 @@ export function PlayScreen({
   }
 
   const ended = isTerminalStatus(session.status) ? session.status : null;
-  const hintsPanel = <HintsPanel {...hints} ended={ended !== null} />;
+  const hintsPanel = <HintsPanel {...hints} questionCount={questionCount} ended={ended !== null} />;
   const notePanel = <NotePanel {...note} />;
 
   return (
@@ -261,6 +265,7 @@ export function PlayScreen({
             authFetch={authFetch}
             sessionId={session.id}
             attemptCount={attemptCount}
+            keywordCount={caseSummary.keywordCount}
             onGraded={handleGraded}
             onConflict={syncIfEnded}
           />

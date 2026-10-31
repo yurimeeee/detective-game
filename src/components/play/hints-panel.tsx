@@ -1,11 +1,12 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { HINT_LEVELS, type PublicHint } from "@/shared/game";
+import { EARLY_HINT_COST, HINT_EVERY, HINT_LEVELS, type PublicHint } from "@/shared/game";
 
 type HintsPanelProps = {
   hints: PublicHint[];
   hintLevel: number;
+  questionCount: number;
   loadFailed: boolean;
   revealing: boolean;
   ended: boolean;
@@ -13,10 +14,11 @@ type HintsPanelProps = {
   reload: () => void;
 };
 
-/** 공개된 힌트와 다음 단계 공개 버튼. 힌트 원문은 공개된 뒤에만 이 화면으로 전달된다. */
+/** 공개된 힌트와 다음 단계를 먼저 여는 버튼. 힌트 원문은 공개된 뒤에만 이 화면으로 전달된다. */
 export function HintsPanel({
   hints,
   hintLevel,
+  questionCount,
   loadFailed,
   revealing,
   ended,
@@ -25,6 +27,7 @@ export function HintsPanel({
 }: HintsPanelProps) {
   const loading = hints.length < hintLevel && !loadFailed;
   const canReveal = !ended && !loadFailed && !loading && hintLevel < HINT_LEVELS;
+  const questionsLeft = (hintLevel + 1) * HINT_EVERY - questionCount;
 
   return (
     <div className="flex flex-col gap-3 text-sm">
@@ -52,10 +55,11 @@ export function HintsPanel({
       {canReveal ? (
         <div className="flex flex-col items-start gap-1.5">
           <Button variant="outline" size="lg" onClick={reveal} disabled={revealing}>
-            {revealing ? "공개하는 중…" : `힌트 ${hintLevel + 1} 공개`}
+            {revealing ? "공개하는 중…" : `힌트 ${hintLevel + 1} 공개 (-${EARLY_HINT_COST}점)`}
           </Button>
           <p className="text-xs text-muted-foreground">
-            단계별로 하나씩 공개되며 점수에는 영향을 주지 않습니다.
+            질문 {questionsLeft}개를 더 하면 무료로 열립니다. 먼저 보면 최종 점수에서{" "}
+            {EARLY_HINT_COST}점이 깎입니다.
           </p>
         </div>
       ) : null}

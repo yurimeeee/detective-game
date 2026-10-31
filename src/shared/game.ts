@@ -17,7 +17,13 @@ export const VERDICT_LABELS: Record<Verdict, string> = {
 };
 
 export const QUESTION_MAX_LENGTH = 200;
-export const QUESTION_LIMIT = 40;
+export const QUESTION_LIMIT = 35;
+/** 권장 질문 수. 화면에 목표로만 보여 주며 제한이나 점수에는 쓰지 않는다. */
+export const TARGET_QUESTIONS = 15;
+/** 질문을 이만큼 할 때마다 다음 힌트가 무료로 열린다(ADR-025). */
+export const HINT_EVERY = 10;
+/** 자동 공개 전에 힌트를 직접 열 때 최종 점수에서 깎는 점수(ADR-025). */
+export const EARLY_HINT_COST = 10;
 export const HINT_LEVELS = 3;
 export const SUBMIT_ATTEMPT_LIMIT = 3;
 export const ANSWER_MAX_LENGTH = 2000;
@@ -25,6 +31,16 @@ export const NOTE_MAX_LENGTH = 5000;
 export const PASS_SCORE = 80;
 /** 마지막 활동 후 이 기간이 지나면 EXPIRED(ADR-004). */
 export const SESSION_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** 질문 수만으로 열리는 힌트 단계. */
+export function hintsUnlockedBy(questionCount: number): number {
+  return Math.min(HINT_LEVELS, Math.floor(questionCount / HINT_EVERY));
+}
+
+/** 추리 점수에서 힌트 감점을 뺀 최종 점수. 정답 판정에는 쓰지 않는다(ADR-025). */
+export function finalScore(score: number, earlyHintCount: number): number {
+  return Math.max(0, score - earlyHintCount * EARLY_HINT_COST);
+}
 
 /** ADR-004 세션 상태. IN_PROGRESS 외에는 모두 종료 상태이며 진상 공개 대상이다. */
 export const SESSION_STATUSES = ["IN_PROGRESS", "SOLVED", "FAILED", "GAVE_UP", "EXPIRED"] as const;
@@ -58,6 +74,7 @@ export const PublicSessionSchema = z.object({
   status: SessionStatusSchema,
   questionCount: z.number().int().min(0).max(QUESTION_LIMIT),
   hintLevel: z.number().int().min(0).max(HINT_LEVELS),
+  earlyHintCount: z.number().int().min(0).max(HINT_LEVELS),
   attemptCount: z.number().int().min(0).max(SUBMIT_ATTEMPT_LIMIT),
   startedAt: z.iso.datetime(),
   lastActivityAt: z.iso.datetime(),
@@ -102,6 +119,8 @@ export const AskQuestionResponseSchema = z.object({
   message: z.string(),
   isKeyClue: z.boolean(),
   questionCount: z.number().int().min(0).max(QUESTION_LIMIT),
+  /** 이 질문으로 힌트가 자동 공개되면 올라간 단계. 원문은 GET /hints로 받는다. */
+  hintLevel: z.number().int().min(0).max(HINT_LEVELS),
   /** 화면 기록에 그대로 붙일 수 있는 저장된 질문 */
   question: PublicQuestionSchema,
 });

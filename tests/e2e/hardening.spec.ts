@@ -63,13 +63,13 @@ test.describe("recovery from limits and outages", () => {
       await expect(page.getByText("요청이 너무 많습니다")).toBeVisible({ timeout: 1000 });
     }).toPass();
     await expect(input).toHaveValue("제한에 걸린 질문");
-    await expect(page.getByText("0/40")).toBeVisible();
+    await expect(page.getByText("0/35")).toBeVisible();
 
     await input.press("Enter");
     await expect(
       page.getByRole("log", { name: "질문 기록" }).getByText("제한에 걸린 질문"),
     ).toBeVisible();
-    await expect(page.getByText("1/40")).toBeVisible();
+    await expect(page.getByText("1/35")).toBeVisible();
   });
 
   test("the real budget limit reaches the player as a clear message", async ({ page }) => {
@@ -93,7 +93,7 @@ test.describe("recovery from limits and outages", () => {
       });
     }).toPass();
     await expect(input).toHaveValue("한도를 넘긴 질문");
-    await expect(page.getByText("0/40")).toBeVisible();
+    await expect(page.getByText("0/35")).toBeVisible();
   });
 
   test("a lost connection while submitting keeps the answer and the attempt", async ({ page }) => {

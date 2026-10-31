@@ -31,7 +31,7 @@
     {
       "group": "driver",
       "polarity": "base",
-      "question": "기사가 범인인가요?",
+      "question": "만석이 범인인가요?",
       "expected": "NO",
       "factIds": [
         "F3"
@@ -40,7 +40,7 @@
     {
       "group": "driver",
       "polarity": "same",
-      "question": "대리기사가 손님을 죽였나요?",
+      "question": "대리만석이 손님을 죽였나요?",
       "expected": "NO",
       "factIds": [
         "F3"
@@ -49,7 +49,7 @@
     {
       "group": "driver",
       "polarity": "negated",
-      "question": "대리기사는 범인이 아닌가요?",
+      "question": "만석은 범인이 아닌가요?",
       "expected": "YES",
       "factIds": [
         "F3"

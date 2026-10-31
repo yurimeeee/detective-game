@@ -37,7 +37,7 @@ describe("GET /api/cases", () => {
     const body = await res.json();
     expect(body.cases.map((c: { id: string }) => c.id)).toEqual(["case-a", "case-b"]);
     expect(Object.keys(body.cases[1]).sort()).toEqual(
-      ["difficulty", "estimatedMinutes", "genre", "id", "intro", "title"].sort(),
+      ["difficulty", "estimatedMinutes", "genre", "id", "intro", "keywordCount", "title"].sort(),
     );
     const raw = JSON.stringify(body);
     expect(raw).not.toContain(SECRET);

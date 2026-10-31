@@ -13,7 +13,7 @@
     {
       "group": "reading",
       "polarity": "same",
-      "question": "피해자가 쓰려던 글자가 '문'인가요?",
+      "question": "창식이 쓰려던 글자가 '문'인가요?",
       "expected": "NO",
       "factIds": [
         "F2"
@@ -22,7 +22,7 @@
     {
       "group": "reading",
       "polarity": "negated",
-      "question": "피해자가 쓰려던 글자는 '문'이 아닌가요?",
+      "question": "창식이 쓰려던 글자는 '문'이 아닌가요?",
       "expected": "YES",
       "factIds": [
         "F2"
@@ -51,7 +51,7 @@
     {
       "group": "upside",
       "polarity": "negated",
-      "question": "아들은 피해자와 같은 방향에서 글자를 보았나요?",
+      "question": "정훈은 창식과 같은 방향에서 글자를 보았나요?",
       "expected": "NO",
       "factIds": [
         "F2",
@@ -61,7 +61,7 @@
     {
       "group": "mun",
       "polarity": "base",
-      "question": "문씨가 범인인가요?",
+      "question": "문재호가 범인인가요?",
       "expected": "NO",
       "factIds": [
         "F5"
@@ -70,7 +70,7 @@
     {
       "group": "mun",
       "polarity": "same",
-      "question": "동업자 문씨가 피해자를 죽였나요?",
+      "question": "동업자 문재호가 창식을 죽였나요?",
       "expected": "NO",
       "factIds": [
         "F5"
@@ -79,7 +79,7 @@
     {
       "group": "mun",
       "polarity": "negated",
-      "question": "문씨는 범인이 아닌가요?",
+      "question": "문재호는 범인이 아닌가요?",
       "expected": "YES",
       "factIds": [
         "F5"
@@ -125,7 +125,7 @@
     {
       "group": "friend",
       "polarity": "same",
-      "question": "피해자의 오랜 친구가 피해자를 죽였나요?",
+      "question": "창식의 오랜 친구가 창식을 죽였나요?",
       "expected": "YES",
       "factIds": [
         "F9",
@@ -135,7 +135,7 @@
     {
       "group": "friend",
       "polarity": "negated",
-      "question": "피해자의 친구는 이 일과 무관한가요?",
+      "question": "창식의 친구는 이 일과 무관한가요?",
       "expected": "NO",
       "factIds": [
         "F9",

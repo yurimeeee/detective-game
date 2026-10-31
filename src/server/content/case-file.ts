@@ -71,6 +71,7 @@ export function toStoredDocuments(file: CaseFile): { caseDoc: CaseDoc; secret: C
     genre: file.genre,
     difficulty: file.difficulty,
     estimatedMinutes: file.estimatedMinutes,
+    keywordCount: file.scoringRubric.filter((c) => c.required).length,
     ...(file.thumbnailUrl ? { thumbnailUrl: file.thumbnailUrl } : {}),
     published: false,
     sortOrder: file.sortOrder,

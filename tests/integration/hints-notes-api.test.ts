@@ -159,6 +159,40 @@ describe("POST /hints", () => {
     expect((await sessionDoc(sessionId)).hintLevel).toBe(1);
   });
 
+  it("opens a hint for free on the 10th question, without a penalty", async () => {
+    const { token, sessionId } = await setup();
+    await db().doc(`gameSessions/${sessionId}`).update({ questionCount: 9 });
+    expect(await (await hintsOf(token, sessionId)).json()).toEqual({ hints: [] });
+
+    const res = await call(ask, "POST", token, sessionId, {
+      question: "열 번째 질문",
+      requestId: newRequestId(),
+    });
+    const body = await res.json();
+    expect(body).toMatchObject({ questionCount: 10, hintLevel: 1 });
+    expect(JSON.stringify(body)).not.toContain("힌트 1");
+    expect(await sessionDoc(sessionId)).toMatchObject({ hintLevel: 1, earlyHintCount: 0 });
+    expect(await (await hintsOf(token, sessionId)).json()).toEqual({
+      hints: [{ level: 1, text: "힌트 1" }],
+    });
+  });
+
+  it("counts a hint opened before its turn, and a replay does not count twice", async () => {
+    const { token, sessionId } = await setup();
+    const body = { level: 1, requestId: newRequestId() };
+    expect((await postHint(token, sessionId, body)).status).toBe(200);
+    expect((await postHint(token, sessionId, body)).status).toBe(200);
+    expect(await sessionDoc(sessionId)).toMatchObject({ hintLevel: 1, earlyHintCount: 1 });
+  });
+
+  it("rejects an early hint request for a level that just opened by itself", async () => {
+    const { token, sessionId } = await setup();
+    await db().doc(`gameSessions/${sessionId}`).update({ questionCount: 9 });
+    await call(ask, "POST", token, sessionId, { question: "열 번째", requestId: newRequestId() });
+    expect((await revealLevel(token, sessionId, 1)).status).toBe(409);
+    expect((await sessionDoc(sessionId)).earlyHintCount).toBe(0);
+  });
+
   it("a hint revealed during a judgment is not lost when the judgment confirms", async () => {
     const { token, sessionId } = await setup();
     judgeFn.mockImplementationOnce(async () => {

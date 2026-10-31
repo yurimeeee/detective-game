@@ -1,4 +1,4 @@
-import { HINT_LEVELS, QUESTION_LIMIT, SUBMIT_ATTEMPT_LIMIT } from "@/shared/game";
+import { HINT_LEVELS, QUESTION_LIMIT, SUBMIT_ATTEMPT_LIMIT, TARGET_QUESTIONS } from "@/shared/game";
 
 type PlayStatusProps = {
   questionCount: number;
@@ -9,6 +9,7 @@ type PlayStatusProps = {
 export function PlayStatus({ questionCount, hintLevel, attemptCount }: PlayStatusProps) {
   const items = [
     { label: "질문", value: `${questionCount}/${QUESTION_LIMIT}` },
+    { label: "목표", value: `${TARGET_QUESTIONS}개` },
     { label: "힌트", value: `${hintLevel}/${HINT_LEVELS}` },
     { label: "제출", value: `${attemptCount}/${SUBMIT_ATTEMPT_LIMIT}` },
   ];

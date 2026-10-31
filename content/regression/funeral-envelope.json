@@ -4,7 +4,7 @@
     {
       "group": "hire",
       "polarity": "base",
-      "question": "아내가 남자에게 남편 살해를 의뢰했나요?",
+      "question": "미란이 남자에게 남편 살해를 의뢰했나요?",
       "expected": "YES",
       "factIds": [
         "F1"
@@ -13,7 +13,7 @@
     {
       "group": "hire",
       "polarity": "same",
-      "question": "아내가 살인 청부를 했나요?",
+      "question": "미란이 살인 청부를 했나요?",
       "expected": "YES",
       "factIds": [
         "F1"
@@ -22,7 +22,7 @@
     {
       "group": "hire",
       "polarity": "negated",
-      "question": "아내는 살해를 의뢰한 적이 없나요?",
+      "question": "미란은 살해를 의뢰한 적이 없나요?",
       "expected": "NO",
       "factIds": [
         "F1"
@@ -112,7 +112,7 @@
     {
       "group": "threat",
       "polarity": "base",
-      "question": "남자가 아내를 협박했나요?",
+      "question": "남자가 미란을 협박했나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -121,7 +121,7 @@
     {
       "group": "threat",
       "polarity": "same",
-      "question": "돈으로 아내에게 겁을 주려 했나요?",
+      "question": "돈으로 미란에게 겁을 주려 했나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -130,7 +130,7 @@
     {
       "group": "threat",
       "polarity": "negated",
-      "question": "남자는 아내를 협박하지 않았나요?",
+      "question": "남자는 미란을 협박하지 않았나요?",
       "expected": "YES",
       "factIds": [
         "F9"

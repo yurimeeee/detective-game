@@ -11,7 +11,7 @@ import {
   checkCanAsk,
   type SessionState,
 } from "@/domain/session-machine";
-import { SESSION_EXPIRY_MS, SESSION_STATUSES } from "@/shared/game";
+import { finalScore, QUESTION_LIMIT, SESSION_EXPIRY_MS, SESSION_STATUSES } from "@/shared/game";
 
 const T0 = new Date("2026-10-30T00:00:00Z");
 const later = (ms: number) => new Date(T0.getTime() + ms);
@@ -20,6 +20,7 @@ const base = (overrides: Partial<SessionState> = {}): SessionState => ({
   status: "IN_PROGRESS",
   questionCount: 0,
   hintLevel: 0,
+  earlyHintCount: 0,
   attemptCount: 0,
   lastActivityAt: T0,
   ...overrides,
@@ -48,8 +49,36 @@ describe("questions", () => {
     expect(next.lastActivityAt).toEqual(later(1000));
   });
 
-  it("blocks the 41st question without ending the session", () => {
-    const full = base({ questionCount: 40 });
+  it("opens the next hint for free at 10, 20 and 30 questions", () => {
+    const at = (questionCount: number, hintLevel = 0) =>
+      unwrap(applyQuestionAnswered(base({ questionCount, hintLevel }), T0));
+    expect(at(8)).toMatchObject({ questionCount: 9, hintLevel: 0, earlyHintCount: 0 });
+    expect(at(9)).toMatchObject({ questionCount: 10, hintLevel: 1, earlyHintCount: 0 });
+    expect(at(19, 1).hintLevel).toBe(2);
+    expect(at(29, 2).hintLevel).toBe(3);
+    expect(at(34, 3).hintLevel).toBe(3);
+  });
+
+  it("never lowers a hint level that was opened early", () => {
+    const next = unwrap(applyQuestionAnswered(base({ questionCount: 9, hintLevel: 3 }), T0));
+    expect(next.hintLevel).toBe(3);
+  });
+
+  it("counts a hint opened by hand as early", () => {
+    expect(unwrap(applyHintRevealed(base(), T0))).toMatchObject({
+      hintLevel: 1,
+      earlyHintCount: 1,
+    });
+  });
+
+  it("final score subtracts 10 per early hint and stops at 0", () => {
+    expect(finalScore(90, 0)).toBe(90);
+    expect(finalScore(90, 2)).toBe(70);
+    expect(finalScore(20, 3)).toBe(0);
+  });
+
+  it("blocks the question after the limit without ending the session", () => {
+    const full = base({ questionCount: QUESTION_LIMIT });
     expect(applyQuestionAnswered(full, T0)).toEqual({ ok: false, error: "QUESTION_LIMIT_REACHED" });
     expect(unwrap(applyHintRevealed(full, T0)).status).toBe("IN_PROGRESS");
     expect(unwrap(applyGiveUp(full, T0)).status).toBe("GAVE_UP");

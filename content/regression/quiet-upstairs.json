@@ -4,7 +4,7 @@
     {
       "group": "culprit",
       "polarity": "base",
-      "question": "윗집 남자가 여자를 죽였나요?",
+      "question": "병철이 지은을 죽였나요?",
       "expected": "YES",
       "factIds": [
         "F1"
@@ -13,7 +13,7 @@
     {
       "group": "culprit",
       "polarity": "same",
-      "question": "윗집 사람이 범인인가요?",
+      "question": "904호 사람이 범인인가요?",
       "expected": "YES",
       "factIds": [
         "F1"
@@ -22,7 +22,7 @@
     {
       "group": "culprit",
       "polarity": "negated",
-      "question": "윗집 남자는 여자의 죽음과 무관한가요?",
+      "question": "병철은 지은의 죽음과 무관한가요?",
       "expected": "NO",
       "factIds": [
         "F1"
@@ -31,7 +31,7 @@
     {
       "group": "knew",
       "polarity": "base",
-      "question": "남자는 소음을 멈출 때 여자의 죽음을 알았나요?",
+      "question": "병철은 소음을 멈출 때 지은의 죽음을 알았나요?",
       "expected": "YES",
       "factIds": [
         "F7",
@@ -41,7 +41,7 @@
     {
       "group": "knew",
       "polarity": "same",
-      "question": "소리가 끊겼을 때 남자는 여자가 죽은 걸 알고 있었나요?",
+      "question": "소리가 끊겼을 때 병철은 지은이 죽은 걸 알고 있었나요?",
       "expected": "YES",
       "factIds": [
         "F7",
@@ -51,7 +51,7 @@
     {
       "group": "knew",
       "polarity": "negated",
-      "question": "남자는 여자가 죽은 줄 몰랐나요?",
+      "question": "병철은 지은이 죽은 줄 몰랐나요?",
       "expected": "NO",
       "factIds": [
         "F7",
@@ -61,7 +61,7 @@
     {
       "group": "away",
       "polarity": "base",
-      "question": "남자가 그 사흘 동안 집을 비웠나요?",
+      "question": "병철이 그 사흘 동안 집을 비웠나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -70,7 +70,7 @@
     {
       "group": "away",
       "polarity": "same",
-      "question": "남자가 어디 멀리 가서 소리가 끊겼나요?",
+      "question": "병철이 어디 멀리 가서 소리가 끊겼나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -79,7 +79,7 @@
     {
       "group": "away",
       "polarity": "negated",
-      "question": "남자는 사흘 동안 집에 있었나요?",
+      "question": "병철은 사흘 동안 집에 있었나요?",
       "expected": "YES",
       "factIds": [
         "F9"
@@ -88,7 +88,7 @@
     {
       "group": "record",
       "polarity": "base",
-      "question": "여자의 측정기가 계속 기록했나요?",
+      "question": "지은의 측정기가 계속 기록했나요?",
       "expected": "YES",
       "factIds": [
         "F4"
@@ -106,7 +106,7 @@
     {
       "group": "record",
       "polarity": "negated",
-      "question": "측정기는 여자가 죽을 때 꺼졌나요?",
+      "question": "측정기는 지은이 죽을 때 꺼졌나요?",
       "expected": "NO",
       "factIds": [
         "F4"

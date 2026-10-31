@@ -10,6 +10,7 @@ import { ResultSkeleton } from "@/components/result/result-skeleton";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { fetchSessionRecords } from "@/features/session/session-api";
 import { apiErrorMessage } from "@/lib/api-client";
+import { finalScore } from "@/shared/game";
 import { isTerminalStatus, SESSION_STATUS_LABELS, type SessionRecord } from "@/shared/game";
 
 type LoadResult = { kind: "ready"; records: SessionRecord[] } | { kind: "error"; message: string };
@@ -80,7 +81,9 @@ export function HistoryList() {
               <span className="font-semibold break-keep">{record.caseTitle}</span>
               <span className="text-sm text-muted-foreground tabular-nums">
                 {SESSION_STATUS_LABELS[record.status]}
-                {record.score === null ? "" : ` · 최고 ${record.score}점`}
+                {record.score === null
+                  ? ""
+                  : ` · 최종 ${finalScore(record.score, record.earlyHintCount)}점`}
                 {` · 질문 ${record.questionCount}개`}
               </span>
             </Link>

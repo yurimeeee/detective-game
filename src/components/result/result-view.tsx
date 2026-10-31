@@ -3,7 +3,12 @@ import Link from "next/link";
 import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { SESSION_STATUS_LABELS, type SessionResult } from "@/shared/game";
+import {
+  EARLY_HINT_COST,
+  finalScore,
+  SESSION_STATUS_LABELS,
+  type SessionResult,
+} from "@/shared/game";
 
 export function ResultView({ result }: { result: SessionResult }) {
   const { session, case: caseSummary, score, solution, attempts } = result;
@@ -28,16 +33,22 @@ export function ResultView({ result }: { result: SessionResult }) {
         className="flex flex-col gap-4 rounded-xl bg-card p-5"
       >
         <h2 id="score-heading" className="text-sm font-semibold text-primary">
-          최고 점수
+          최종 점수
         </h2>
         {score === null ? (
           <p className="text-lg font-semibold">제출 기록 없음</p>
         ) : (
           <p className="text-4xl font-bold tabular-nums">
-            {score}
+            {finalScore(score, session.earlyHintCount)}
             <span className="text-lg text-muted-foreground"> / 100</span>
           </p>
         )}
+        {score !== null && session.earlyHintCount > 0 ? (
+          <p className="text-sm text-muted-foreground">
+            추리 {score}점에서 힌트를 먼저 본 {session.earlyHintCount}회로{" "}
+            {session.earlyHintCount * EARLY_HINT_COST}점이 깎였습니다.
+          </p>
+        ) : null}
         <dl className="grid grid-cols-3 gap-2 text-center">
           {stats.map((s) => (
             <div key={s.label} className="rounded-lg bg-background p-3">

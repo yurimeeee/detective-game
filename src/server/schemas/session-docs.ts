@@ -51,6 +51,8 @@ export const GameSessionDocSchema = z.object({
   status: SessionStatusSchema,
   questionCount: z.number().int().min(0).max(QUESTION_LIMIT),
   hintLevel: z.number().int().min(0).max(HINT_LEVELS),
+  /** 자동 공개 전에 직접 연 힌트 수(ADR-025). */
+  earlyHintCount: z.number().int().min(0).max(HINT_LEVELS).default(0),
   attemptCount: z.number().int().min(0).max(SUBMIT_ATTEMPT_LIMIT),
   score: z.number().int().min(0).max(100).optional(),
   startedAt: z.date(),

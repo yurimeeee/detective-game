@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { caseListHref } from "@/components/case/case-filters";
 import { parseCaseListQuery, sortCases, type PublicCaseSummary } from "@/shared/case";
 
-const base = { intro: "도입문", genre: "mystery" } as const;
+const base = { intro: "도입문", genre: "mystery", keywordCount: 3 } as const;
 const CASES: PublicCaseSummary[] = [
   { ...base, id: "a", title: "A", difficulty: "hard", estimatedMinutes: 40 },
   { ...base, id: "b", title: "B", difficulty: "easy", estimatedMinutes: 25 },

@@ -87,6 +87,20 @@ test.describe("submit and result", () => {
     expect(bodies[1].requestId).toBe(bodies[0].requestId);
   });
 
+  test("an early hint lowers the final score but not the verdict", async ({ page }) => {
+    const sessionId = await startCase(page);
+    await adminDb().doc(`gameSessions/${sessionId}`).update({ hintLevel: 1, earlyHintCount: 1 });
+    await page.reload();
+    await submitAnswer(page, "R1 R2 가 진상입니다");
+
+    await expect(page).toHaveURL(new RegExp(`/result/${sessionId}$`));
+    await expect(page.getByRole("status")).toHaveText("해결");
+    await expect(page.getByText("80 / 100")).toBeVisible();
+    await expect(page.getByText("추리 90점에서", { exact: false })).toBeVisible();
+    await page.goto("/history");
+    await expect(page.getByText("최종 80점", { exact: false })).toBeVisible();
+  });
+
   test("giving up asks first, then reveals; the case starts fresh @mobile", async ({ page }) => {
     const sessionId = await startCase(page);
     const button = page.getByRole("button", { name: "포기", exact: true });

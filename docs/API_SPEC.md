@@ -15,11 +15,11 @@ POST /api/sessions {caseId,requestId} → 201 {session: PublicSession, resumed:f
   - 시작 시 사건의 contentVersion을 세션에 고정. 미공개·없음·잘못된 caseId 404 "사건을 찾을 수 없습니다.", 비밀 버전 누락 503, 본문 오류(JSON·스키마·16KB 초과) 400.
 GET /api/sessions/:id → {session: PublicSession, case: PublicCaseSummary, questions: PublicQuestion[](오래된→최신, 최근 20개), nextCursor?} — 본인만. 타인·없음·잘못된 ID 동일 404. 진행 중 사건이 비공개로 바뀌어도 열람 가능.
 GET /api/sessions/:id/questions?cursor=&limit= → {questions, nextCursor?} — 이전 페이지. cursor는 직전 nextCursor(이 세션의 질문 ID), limit 1–20(기본 20). 잘못된 커서·limit 400.
-POST /api/sessions/:id/questions {question,requestId} → {verdict,message,isKeyClue,questionCount,question: PublicQuestion} (clueId는 응답하지 않음, ADR-007; STEP 08, ADR-020)
+POST /api/sessions/:id/questions {question,requestId} → {verdict,message,isKeyClue,questionCount,hintLevel,question: PublicQuestion} (clueId는 응답하지 않음, ADR-007; STEP 08, ADR-020)
   - question은 공백 제거 후 1–200자. message는 판정별 서버 고정 문구. question.id는 requestId.
   - 같은 requestId 재전송 → 저장된 결과(재판정·재차감 없음). 같은 requestId에 다른 질문 → 400.
-  - 409 CONFLICT: 다른 판정 진행 중 · 질문 40회 소진 · 종료된 세션 · 판정 중 세션 종료. 404: 타인·없음·잘못된 ID. 400: 입력 오류·모델이 판정 거부. 503: 판정 실패·시간 초과. 실패는 모두 questionCount를 늘리지 않으며 같은 requestId로 재시도할 수 있다.
-POST /api/sessions/:id/hints {requestId,level} → {hintLevel,hintText} (STEP 09, ADR-021)
+  - 409 CONFLICT: 다른 판정 진행 중 · 질문 35회 소진 · 종료된 세션 · 판정 중 세션 종료. 404: 타인·없음·잘못된 ID. 400: 입력 오류·모델이 판정 거부. 503: 판정 실패·시간 초과. 실패는 모두 questionCount를 늘리지 않으며 같은 requestId로 재시도할 수 있다.
+POST /api/sessions/:id/hints {requestId,level} → {hintLevel,hintText} (STEP 09, ADR-021). 자동 공개 전에 직접 여는 호출이며 최종 점수에서 10점을 깎는다(ADR-025).
   - level은 공개하려는 단계(1–3)로 현재 단계 + 1이어야 한다. 건너뛰기·이미 공개한 단계·모두 공개·종료된 세션은 409. 같은 requestId 재전송은 저장된 결과. 같은 requestId에 다른 단계·다른 종류의 요청은 400. 비밀 버전 누락 503(단계 유지). 타인·없음·잘못된 ID 404.
 GET /api/sessions/:id/hints → {hints: [{level,text}]} — 공개된 단계만(새로고침 복구용). 종료 후에도 조회 가능. 타인·없음 404.
 POST /api/sessions/:id/submit {answer,requestId} → {score,isCorrect,feedback,attemptsRemaining,status} (STEP 10, ADR-022)

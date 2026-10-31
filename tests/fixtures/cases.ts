@@ -5,6 +5,7 @@ export const FIXTURE_CASE_DOC = {
   genre: "mystery",
   difficulty: "easy",
   estimatedMinutes: 10,
+  keywordCount: 1,
   published: true,
   sortOrder: 1,
   contentVersion: 1,

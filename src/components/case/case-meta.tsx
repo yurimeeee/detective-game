@@ -11,6 +11,7 @@ export function CaseMeta({ caseSummary }: { caseSummary: PublicCaseSummary }) {
         <Badge variant="outline">난이도 {DIFFICULTY_LABELS[caseSummary.difficulty]}</Badge>
       </li>
       <li className="text-xs text-muted-foreground">약 {caseSummary.estimatedMinutes}분</li>
+      <li className="text-xs text-muted-foreground">키워드 {caseSummary.keywordCount}개</li>
     </ul>
   );
 }

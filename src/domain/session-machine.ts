@@ -1,6 +1,7 @@
 import { fail, ok, type Result } from "@/domain/result";
 import {
   HINT_LEVELS,
+  hintsUnlockedBy,
   isTerminalStatus,
   QUESTION_LIMIT,
   SESSION_EXPIRY_MS,
@@ -16,6 +17,7 @@ export type SessionState = {
   status: SessionStatus;
   questionCount: number;
   hintLevel: number;
+  earlyHintCount: number;
   attemptCount: number;
   score?: number;
   lastActivityAt: Date;
@@ -52,30 +54,40 @@ function requireActive<S extends SessionState>(state: S, now: Date): Result<S> {
   return isTerminalStatus(current.status) ? fail("SESSION_TERMINAL") : ok(current);
 }
 
-/** 질문 가능 여부. 40회 소진은 종료가 아니라 질문만 차단(ADR-004). */
+/** 질문 가능 여부. 횟수 소진은 종료가 아니라 질문만 차단(ADR-004). */
 export function checkCanAsk<S extends SessionState>(state: S, now: Date): Result<S> {
   const active = requireActive(state, now);
   if (!active.ok) return active;
   return active.value.questionCount >= QUESTION_LIMIT ? fail("QUESTION_LIMIT_REACHED") : active;
 }
 
-/** 판정이 확정된 질문만 카운트한다(ADR-006). */
+/** 판정이 확정된 질문만 카운트한다(ADR-006). 질문 수가 차면 다음 힌트가 무료로 열린다(ADR-025). */
 export function applyQuestionAnswered<S extends SessionState>(state: S, now: Date): Result<S> {
   const allowed = checkCanAsk(state, now);
   if (!allowed.ok) return allowed;
+  const questionCount = allowed.value.questionCount + 1;
   return ok({
     ...allowed.value,
-    questionCount: allowed.value.questionCount + 1,
+    questionCount,
+    hintLevel: Math.max(allowed.value.hintLevel, hintsUnlockedBy(questionCount)),
     lastActivityAt: now,
   });
 }
 
-/** 힌트는 1→2→3 순서로만 공개된다. 반환값의 hintLevel이 새로 공개된 단계. */
+/**
+ * 힌트를 직접 연다. 1→2→3 순서로만 공개되고, 반환값의 hintLevel이 새로 공개된 단계다.
+ * 직접 열 수 있는 단계는 언제나 자동 공개 전이므로 감점 대상으로 센다(ADR-025).
+ */
 export function applyHintRevealed<S extends SessionState>(state: S, now: Date): Result<S> {
   const active = requireActive(state, now);
   if (!active.ok) return active;
   if (active.value.hintLevel >= HINT_LEVELS) return fail("HINTS_EXHAUSTED");
-  return ok({ ...active.value, hintLevel: active.value.hintLevel + 1, lastActivityAt: now });
+  return ok({
+    ...active.value,
+    hintLevel: active.value.hintLevel + 1,
+    earlyHintCount: active.value.earlyHintCount + 1,
+    lastActivityAt: now,
+  });
 }
 
 export function checkCanSubmit<S extends SessionState>(state: S, now: Date): Result<S> {

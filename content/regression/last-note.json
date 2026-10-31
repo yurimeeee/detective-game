@@ -4,7 +4,7 @@
     {
       "group": "suicide",
       "polarity": "base",
-      "question": "여자가 스스로 목숨을 끊었나요?",
+      "question": "정희가 스스로 목숨을 끊었나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -13,7 +13,7 @@
     {
       "group": "suicide",
       "polarity": "same",
-      "question": "여자는 자살했나요?",
+      "question": "정희는 자살했나요?",
       "expected": "NO",
       "factIds": [
         "F9"
@@ -22,7 +22,7 @@
     {
       "group": "suicide",
       "polarity": "negated",
-      "question": "여자는 자살한 것이 아닌가요?",
+      "question": "정희는 자살한 것이 아닌가요?",
       "expected": "YES",
       "factIds": [
         "F9"
@@ -40,7 +40,7 @@
     {
       "group": "culprit",
       "polarity": "same",
-      "question": "모임장이 여자를 죽였나요?",
+      "question": "모임장이 정희를 죽였나요?",
       "expected": "YES",
       "factIds": [
         "F9"
@@ -49,7 +49,7 @@
     {
       "group": "culprit",
       "polarity": "negated",
-      "question": "모임장은 여자의 죽음과 무관한가요?",
+      "question": "모임장은 정희의 죽음과 무관한가요?",
       "expected": "NO",
       "factIds": [
         "F9"

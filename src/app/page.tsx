@@ -2,17 +2,17 @@ import Link from "next/link";
 
 import { PageContainer } from "@/components/layout/page-container";
 import { buttonVariants } from "@/components/ui/button";
-import { HINT_LEVELS, QUESTION_LIMIT, SUBMIT_ATTEMPT_LIMIT } from "@/shared/game";
+import { HINT_EVERY, QUESTION_LIMIT, SUBMIT_ATTEMPT_LIMIT } from "@/shared/game";
 
 const STEPS = [
   { title: "사건 선택", body: "검수를 마친 사건 중 하나를 고릅니다." },
   {
     title: "질문으로 조사",
-    body: `예/아니오로 답할 수 있는 질문을 최대 ${QUESTION_LIMIT}번 던집니다. 막히면 힌트 ${HINT_LEVELS}단계를 열 수 있습니다.`,
+    body: `예/아니오로 답할 수 있는 질문을 최대 ${QUESTION_LIMIT}번 던집니다. 질문 ${HINT_EVERY}개마다 힌트가 열립니다.`,
   },
   {
     title: "추리 제출",
-    body: `진상을 서술해 최대 ${SUBMIT_ATTEMPT_LIMIT}번 제출합니다. 끝나면 진상이 공개됩니다.`,
+    body: `핵심 키워드를 모두 담아 진상을 서술합니다. 최대 ${SUBMIT_ATTEMPT_LIMIT}번 제출할 수 있고, 끝나면 진상이 공개됩니다.`,
   },
 ];
 

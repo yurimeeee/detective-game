@@ -155,6 +155,7 @@ export async function confirmQuestion(
         message: doc.message,
         isKeyClue: publicQuestion.isKeyClue,
         questionCount: applied.value.questionCount,
+        hintLevel: applied.value.hintLevel,
         question: publicQuestion,
       });
 

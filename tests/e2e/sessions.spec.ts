@@ -19,7 +19,7 @@ test.describe("game session", () => {
     await page.goto(`/cases/${ALPHA.id}`);
     const resume = page.getByRole("button", { name: "이어하기" });
     await expect(resume).toBeVisible();
-    await expect(page.getByText("진행 중 · 질문 0/40")).toBeVisible();
+    await expect(page.getByText("진행 중 · 질문 0/35")).toBeVisible();
     await resume.click();
     await expect(page).toHaveURL(new RegExp(`/play/${sessionId}$`));
   });
@@ -75,16 +75,16 @@ test.describe("game session", () => {
     }).toPass();
     await expect(log.getByText("핵심 단서")).toHaveCount(1);
     await expect(input).toHaveValue("");
-    await expect(page.getByText("1/40")).toBeVisible();
+    await expect(page.getByText("1/35")).toBeVisible();
 
     await input.fill("예제에 없는 질문인가요?");
     await input.press("Enter");
     await expect(log.getByText("확정된 사실만으로는 알 수 없습니다.")).toBeVisible();
-    await expect(page.getByText("2/40")).toBeVisible();
+    await expect(page.getByText("2/35")).toBeVisible();
 
     await page.reload();
     await expect(log.getByText("예제에 없는 질문인가요?")).toBeVisible();
-    await expect(page.getByText("2/40")).toBeVisible();
+    await expect(page.getByText("2/35")).toBeVisible();
   });
 
   test("a failed judgment keeps the text and retries with the same requestId", async ({ page }) => {
@@ -109,13 +109,13 @@ test.describe("game session", () => {
       await expect(page.getByText("판정을 완료하지 못했습니다.")).toBeVisible({ timeout: 1000 });
     }).toPass();
     await expect(input).toHaveValue("실패 후 재시도할 질문");
-    await expect(page.getByText("0/40")).toBeVisible();
+    await expect(page.getByText("0/35")).toBeVisible();
 
     await input.press("Enter");
     await expect(
       page.getByRole("log", { name: "질문 기록" }).getByText("실패 후 재시도할 질문"),
     ).toBeVisible();
-    await expect(page.getByText("1/40")).toBeVisible();
+    await expect(page.getByText("1/35")).toBeVisible();
     expect(bodies).toHaveLength(2);
     expect(bodies[1].requestId).toBe(bodies[0].requestId);
   });
@@ -130,7 +130,7 @@ test.describe("game session", () => {
     await expect(async () => {
       await input.fill("질문?");
       await input.press("Enter");
-      await expect(page.getByText("1/40")).toBeVisible({ timeout: 1000 });
+      await expect(page.getByText("1/35")).toBeVisible({ timeout: 1000 });
     }).toPass();
     const text = await (await response).text();
     expect(text).not.toContain(E2E_SECRET_MARKER);
@@ -170,6 +170,23 @@ test.describe("game session", () => {
     await expect(aside.getByText("힌트를 모두 공개했습니다.")).toBeVisible();
     await expect(revealed).toHaveCount(3);
     await expect(aside.getByRole("button", { name: /공개$/ })).toHaveCount(0);
+  });
+
+  test("the 10th question opens a hint for free", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const sessionId = await startCase(page);
+    await adminDb().doc(`gameSessions/${sessionId}`).update({ questionCount: 9 });
+    await page.reload();
+    const aside = page.getByRole("complementary", { name: "사건 정보" });
+    await expect(aside.getByText("키워드 1개").locator("visible=true")).toBeVisible();
+    await expect(
+      aside.getByText("질문 1개를 더 하면 무료로 열립니다.", { exact: false }),
+    ).toBeVisible();
+
+    await page.getByRole("textbox", { name: "질문 입력" }).fill("열 번째 질문인가요?");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("새 힌트가 열렸습니다.", { exact: false })).toBeVisible();
+    await expect(aside.getByRole("list", { name: "공개한 힌트" })).toContainText("힌트 1");
   });
 
   test("a stale tab cannot burn an extra hint and catches up", async ({ page, context }) => {

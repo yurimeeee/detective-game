@@ -18,6 +18,7 @@ type SubmitPanelProps = {
   authFetch: AuthFetch;
   sessionId: string;
   attemptCount: number;
+  keywordCount: number;
   onGraded: (result: SubmitAnswerResponse) => void;
   onConflict: (error: unknown) => void;
 };
@@ -27,6 +28,7 @@ export function SubmitPanel({
   authFetch,
   sessionId,
   attemptCount,
+  keywordCount,
   onGraded,
   onConflict,
 }: SubmitPanelProps) {
@@ -65,8 +67,8 @@ export function SubmitPanel({
       }}
     >
       <p className="text-sm text-muted-foreground">
-        사건의 진상을 설명해 주세요. 80점 이상이고 핵심 요소를 모두 짚으면 정답입니다. (제출{" "}
-        {attemptCount}/{SUBMIT_ATTEMPT_LIMIT})
+        사건의 진상을 설명해 주세요. 핵심 키워드 {keywordCount}개를 모두 짚고 80점 이상이면
+        정답입니다. (제출 {attemptCount}/{SUBMIT_ATTEMPT_LIMIT})
       </p>
       {last ? (
         <div role="status" className="rounded-md bg-accent px-3 py-2 text-sm">

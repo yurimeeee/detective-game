@@ -35,6 +35,8 @@ export const PublicCaseSummarySchema = z.object({
   genre: GenreSchema,
   difficulty: DifficultySchema,
   estimatedMinutes: z.number().int().min(1).max(240),
+  /** 맞혀야 할 핵심 키워드 개수(루브릭 필수 항목 수). 내용은 공개하지 않는다. */
+  keywordCount: z.number().int().min(1).max(10),
   thumbnailUrl: z.url().optional(),
 });
 export type PublicCaseSummary = z.infer<typeof PublicCaseSummarySchema>;
