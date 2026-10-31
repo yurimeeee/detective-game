@@ -115,7 +115,7 @@
     {
       "group": "friend",
       "polarity": "base",
-      "question": "친구가 범인인가요?",
+      "question": "창식의 친구가 범인인가요?",
       "expected": "YES",
       "factIds": [
         "F9",
@@ -135,7 +135,7 @@
     {
       "group": "friend",
       "polarity": "negated",
-      "question": "창식의 친구는 이 일과 무관한가요?",
+      "question": "창식의 40년 친구는 이 일과 무관한가요?",
       "expected": "NO",
       "factIds": [
         "F9",

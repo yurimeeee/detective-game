@@ -44,6 +44,14 @@ export const JudgeOutputSchema = z.object({
 });
 export type JudgeOutput = z.infer<typeof JudgeOutputSchema>;
 
+/**
+ * 모델에 요청하는 형식. 질문을 평서문으로 먼저 쓰게 해 부정 의문문의 참·거짓이 뒤집히는 오판을 줄인다.
+ * proposition은 판정 과정일 뿐이므로 어댑터에서 버리고 저장·응답·로그에 넘기지 않는다(ADR-026).
+ */
+export const JudgeModelOutputSchema = JudgeOutputSchema.extend({
+  proposition: z.string(),
+});
+
 export type JudgeResponse = { output: JudgeOutput; usage: AiUsage };
 
 export interface QuestionJudge {

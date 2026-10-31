@@ -6,7 +6,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { AiError } from "@/server/ai/ai-error";
 import { toAiError, toAiUsage, type AnthropicOptions } from "@/server/ai/anthropic-client";
 import {
-  JudgeOutputSchema,
+  JudgeModelOutputSchema,
   type JudgeInput,
   type JudgeResponse,
   type QuestionJudge,
@@ -34,7 +34,7 @@ export function createAnthropicJudge(options: AnthropicOptions): QuestionJudge {
           // 사고(thinking)도 이 한도를 쓰므로 짧은 JSON 출력보다 넉넉하게 둔다.
           max_tokens: 1024,
           // 이 모델은 temperature를 받지 않는다. 일관성은 구조화 출력과 지침으로 확보한다.
-          output_config: { effort: "low", format: zodOutputFormat(JudgeOutputSchema) },
+          output_config: { effort: "medium", format: zodOutputFormat(JudgeModelOutputSchema) },
           system: [
             { type: "text", text: JUDGE_SYSTEM_PROMPT },
             {
@@ -46,9 +46,12 @@ export function createAnthropicJudge(options: AnthropicOptions): QuestionJudge {
           messages: [{ role: "user", content: buildUserMessage({ history, question }) }],
         });
         if (response.stop_reason === "refusal") throw new AiError("refused");
-        const parsed = JudgeOutputSchema.safeParse(response.parsed_output);
+        const parsed = JudgeModelOutputSchema.safeParse(response.parsed_output);
         if (!parsed.success) throw new AiError("invalid-output");
-        return { output: parsed.data, usage: toAiUsage(response.usage) };
+        return {
+          output: { verdict: parsed.data.verdict, clueId: parsed.data.clueId },
+          usage: toAiUsage(response.usage),
+        };
       } catch (error) {
         throw toAiError(error);
       }

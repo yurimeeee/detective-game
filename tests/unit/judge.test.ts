@@ -109,9 +109,10 @@ describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
     let sent: Record<string, unknown> = {};
     const judge = judgeWith(async (_url, init) => {
       sent = JSON.parse(String(init?.body));
-      return apiResponse(message('{"verdict":"NO","clueId":null}'));
+      return apiResponse(message('{"proposition":"평서문","verdict":"NO","clueId":null}'));
     });
     const response = await judge.judge(input);
+    // 평서문은 판정 과정일 뿐 어댑터 밖으로 나가지 않는다.
     expect(response.output).toEqual({ verdict: "NO", clueId: null });
     expect(response.usage).toEqual({
       inputTokens: 11,
@@ -122,7 +123,7 @@ describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
     expect(sent.model).toBe("test-model");
     expect(sent).not.toHaveProperty("temperature");
     expect(JSON.stringify(sent)).not.toMatch(/SOLUTION_MARKER|HINT_MARKER|RUBRIC_MARKER/);
-    expect(sent.output_config).toMatchObject({ effort: "low", format: { type: "json_schema" } });
+    expect(sent.output_config).toMatchObject({ effort: "medium", format: { type: "json_schema" } });
   });
 
   const cases: [string, typeof fetch, AiFailure][] = [
