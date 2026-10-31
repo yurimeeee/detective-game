@@ -8,6 +8,8 @@ import { checkReleaseContent, checkReleaseEnv, MIN_APPROVED_CASES } from "@/serv
 
 import { resolveSeedTarget } from "../../scripts/cases/seed-target";
 
+import { caseFileNames, loadCase } from "../fixtures/content";
+
 const FAKE_KEY = "FAKE_PRIVATE_KEY_VALUE";
 const GOOD = {
   FIREBASE_PROJECT_ID: "migung-prod",
@@ -74,19 +76,24 @@ describe("checkReleaseEnv", () => {
 });
 
 describe("checkReleaseContent", () => {
-  it("the only case today is a DRAFT, so a release is blocked", () => {
-    const read = (dir: string) =>
-      JSON.parse(readFileSync(`content/${dir}/snoring-passenger.json`, "utf8"));
-    const report = checkReleaseContent([
-      {
-        file: read("cases"),
-        regression: read("regression"),
-        expectedId: "snoring-passenger",
-      },
-    ]);
+  const onDisk = (id: string) => ({
+    file: JSON.parse(readFileSync(`content/cases/${id}.json`, "utf8")),
+    regression: JSON.parse(readFileSync(`content/regression/${id}.json`, "utf8")),
+    expectedId: id,
+  });
+
+  it("a DRAFT does not count, so too few approved cases block a release", () => {
+    const { file, regression } = loadCase();
+    const report = checkReleaseContent([{ file, regression, expectedId: "snoring-passenger" }]);
     expect(report.approved).toEqual([]);
     expect(report.errors).toEqual([`APPROVED cases: 0 < ${MIN_APPROVED_CASES}`]);
     expect(report.warnings[0]).toContain("DRAFT");
+  });
+
+  it("the case files on disk meet the approved case minimum", () => {
+    const report = checkReleaseContent(caseFileNames().map(onDisk));
+    expect(report.errors).toEqual([]);
+    expect(report.approved.length).toBeGreaterThanOrEqual(MIN_APPROVED_CASES);
   });
 });
 

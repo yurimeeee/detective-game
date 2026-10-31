@@ -320,9 +320,9 @@
     }
   ],
   "validation": {
-    "status": "DRAFT",
-    "issues": [
-      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/funeral-envelope.md"
-    ]
+    "status": "APPROVED",
+    "issues": [],
+    "reviewedAt": "2026-10-31T08:08:30.000Z",
+    "reviewedBy": "yurimeeee"
   }
 }

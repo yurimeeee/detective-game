@@ -2,7 +2,7 @@
 
 - 작성·검토: Claude (작성자 자체 검토, **독립 검토 아님**), 2026-10-31. Claude API 호출 없음.
 - 기준: `prompts/CASE-GENERATOR.md`, `prompts/CASE-REVIEWER.md`
-- 현재 상태: **DRAFT** — 사람 최종 승인 전에는 공개 불가
+- 현재 상태: **APPROVED** — 사용자 yurimeeee가 2026-10-31 대화에서 6개 사건을 일괄 승인했다. 아래 체크리스트 항목별 기록과 재검증 항목의 실행 결과는 없다.
 
 ## 1차 검토: REVISE
 | 심각도 | 문제 | 조치 |

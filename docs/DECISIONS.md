@@ -113,6 +113,7 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 회귀 데이터 판정 규칙: verdict는 **질문 명제의 참/거짓**("돈을 내지 않았나요?" → 명제 거짓 → NO). 한국어 부정 의문문 응답 관례와 다를 수 있어 STEP 08 응답 문구는 명제를 풀어 말하도록 설계.
 - 작성자(Claude)는 APPROVED로 바꾸지 않는다. 현재 단위 테스트는 디스크의 사건 파일이 APPROVED가 아님을 확인한다 — 사람이 승인하면 이 테스트를 "APPROVED면 reviewedBy가 Claude가 아님" 검사로 교체한다.
 - 첫 사건 `paid-but-took-nothing`은 사용자 요청에 따라 Claude API 없이 Claude가 직접 작성·자체 적대적 검토(독립 검토 아님). DRAFT.
+- 2026-10-31: 사용자 yurimeeee가 사건 6개를 대화에서 일괄 승인했고, 그 지시로 Claude가 파일에 APPROVED를 기록했다. 위 테스트는 "APPROVED면 reviewedBy가 있고 Claude가 아님" 검사로 교체했다.
 - 2026-10-31: 사용자 요청으로 `paid-but-took-nothing`을 포함한 초안을 모두 폐기하고, 짧은 상황에서 진상을 맞히는 형식의 사건 6개로 교체했다. 루브릭은 필수 키워드 3개로 구성한다. 테스트 픽스처 기본값은 `snoring-passenger`.
 
 ## ADR-018 사건 탐색·상세 화면 — Accepted (2026-10-30)

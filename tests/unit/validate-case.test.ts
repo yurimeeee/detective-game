@@ -19,9 +19,16 @@ describe("content files on disk", () => {
     expect(report.errors).toEqual([]);
   });
 
-  it.each(caseFileNames())("%s is not APPROVED by the author (human approval only)", (id) => {
-    const file = readJson(`cases/${id}.json`) as { validation: { status: string } };
-    expect(file.validation.status).not.toBe("APPROVED");
+  it.each(caseFileNames())("%s, if APPROVED, records a human reviewer", (id) => {
+    const { status, reviewedBy, reviewedAt } = (
+      readJson(`cases/${id}.json`) as {
+        validation: { status: string; reviewedBy?: string; reviewedAt?: string };
+      }
+    ).validation;
+    if (status !== "APPROVED") return;
+    expect(reviewedBy).toBeTruthy();
+    expect(reviewedBy).not.toMatch(/claude/i);
+    expect(reviewedAt).toBeTruthy();
   });
 
   it("the example draft stays DRAFT and is blocked", () => {
