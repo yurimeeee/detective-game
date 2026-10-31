@@ -16,6 +16,13 @@ const E2E_ENV = {
   FIRESTORE_EMULATOR_HOST: process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080",
   // 실제 Claude API를 절대 호출하지 않는다.
   AI_PROVIDER: "mock",
+  // next start는 .env.production.local을 읽지만 이미 있는 값은 덮어쓰지 않는다. 운영 값이 섞이지 않게 비워 둔다.
+  APP_ENV: "",
+  ANTHROPIC_API_KEY: "",
+  FIREBASE_CLIENT_EMAIL: "",
+  FIREBASE_PRIVATE_KEY: "",
+  AI_DAILY_JUDGE_LIMIT: "",
+  AI_DAILY_GRADE_LIMIT: "",
 };
 
 export default defineConfig({

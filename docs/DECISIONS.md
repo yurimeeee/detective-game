@@ -213,3 +213,9 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 회귀 문항 2개는 대상이 모호해 고쳤다("친구가" → "창식의 친구가", "창식의 친구는" → "창식의 40년 친구는"). 친구가 여럿일 수 있어 CLARIFY·UNKNOWN도 합리적인 답이었기 때문이며, 판정 기대값은 바꾸지 않았다.
 - 결과(2회 실행, 240문항): 판정 235/240(서로 다른 문항 3개에서 5회 실패), 채점은 첫 실행 24/24 후 미재실행(채점 코드 변경 없음). 남은 오류는 "화해 때문에 멈춘 것은 아닌가요?", "차 안에 숨은 사람은 없었나요?"(둘 다 2회 재현)와 "그 글자가 어떤 사람의 별명인가요?"(1회). 앞의 둘은 "혹시 ~인가요?"로도 읽히는 표현이다. 이 문항들은 숨기지 않고 실패로 남겨 두었다.
 
+## ADR-027 첫 배포에서 드러난 환경 문제 — Accepted (2026-10-31)
+- `firebase-admin` 14.5가 쓰는 `jwks-rsa` 4는 ESM 전용 `jose` 6을 `require`한다. Vercel 실행 환경에서 `ERR_REQUIRE_ESM`으로 모든 인증 API가 500이 되었다. 로컬 Node 24는 `require(esm)`을 허용해 테스트로 드러나지 않았고, `--no-experimental-require-module`로 재현했다. Vercel에서 왜 허용되지 않는지는 확인하지 못했다.
+- 조치: `pnpm.overrides`로 `jwks-rsa`를 3.2.2(CommonJS `jose` 4)로 고정했다. `firebase-admin`이 선언한 범위(^4.0.1) 밖이므로 `firebase-admin`을 올릴 때 이 고정을 다시 검토한다.
+- E2E: `next start`가 `.env.production.local`을 읽어 `APP_ENV=production`으로 기동이 거부되었다. 운영 값이 섞이지 않도록 E2E 환경에서 해당 값을 비운다. 서버 안전장치가 거부해 실제 호출은 없었다.
+- TTL: `rateLimits.expiresAt` TTL 설정은 프로젝트 결제가 꺼져 있어 403으로 실패했다. 규칙과 인덱스만 배포했다. 결제를 켜기 전까지 만료된 `rateLimits` 문서는 삭제되지 않는다.
+
