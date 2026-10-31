@@ -346,3 +346,6 @@ Current: **STEP 12 출시 준비 완료, 배포 전 — 사람 검수·사용자
 ## 첫 배포 (2026-10-31)
 Firebase `detective-game-migung`에 규칙·인덱스를 배포하고 사건 6개를 시드했으며, Vercel Production(`001c911`)에 배포했다. `pnpm smoke:deploy --min-cases=6` 통과. 로컬 단위 267/267, 통합 390/390, E2E 128/128. 배포 중 발견한 문제는 ADR-027. **미실행: 실제 환경 수동 여정(RELEASE 4장), 실기기 QA, App Check. 이후 사용자가 Blaze로 전환해 `rateLimits` TTL을 배포했다. 미확인: Anthropic·Google Cloud 예산 알림 설정 여부 미확인.**
 
+## 사건 3개 v2 (2026-10-31)
+실제 플레이 후 유추가 어렵다는 의견에 따라 `last-note`, `letter-on-floor`, `covered-mirrors` 도입문에 실마리 문장을 넣고 근거 사실을 추가했다(contentVersion 2). `funeral-envelope`은 사용자 요청으로 바꾸지 않았다. **운영 시드와 v2의 실제 모델 회귀 미실행.**
+
