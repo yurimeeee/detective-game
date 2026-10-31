@@ -1,0 +1,427 @@
+{
+  "id": "snoring-passenger",
+  "title": "코 고는 손님",
+  "intro": "대리운전 기사 만석은 밤 10시 35분, 경기도 외곽 고깃집 주차장에서 성호의 차를 넘겨받았다. 일행 진우는 담요를 덮고 뒷자리에 누운 성호를 가리키며 많이 취했으니 깨우지 말고 집까지만 데려다 달라고 했다. 40분을 달리는 동안 만석은 뒷자리에서 나는 코 고는 소리를 들었다. 11시 15분 아파트 주차장에 도착해 깨워 보니 성호는 죽어 있었다. 부검 결과 사인은 질식이었다. 달리는 차 안에는 두 사람뿐이었지만 만석은 성호에게 손끝 하나 대지 않았다. 누가, 어떻게 성호를 죽였을까?",
+  "genre": "crime",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "sortOrder": 40,
+  "contentVersion": 1,
+  "solution": "범인은 동업자 진우다. 회사 공금 4억 원을 빼돌린 진우는 다음 주 회계 감사를 앞두고 성호의 술에 수면제를 탔다. 밤 9시 40분 그는 잠든 성호를 부축해 주차장 구석의 차 뒷좌석에 눕히고 쿠션으로 얼굴을 눌러 숨지게 한 뒤 담요를 덮었다. 사흘 전 함께 간 출장에서 진우는 성호가 쓰던 수면 앱에 코 고는 소리가 녹음된 것을 알았고, 업무로 알던 휴대폰 비밀번호를 이용해 그 녹음을 반복 재생하고 35분 뒤 꺼지도록 맞췄다. 성호의 휴대폰은 앞좌석 뒤 주머니에 넣어 두었다. 만석이 들은 소리는 이미 죽은 성호의 녹음이었다. 진우는 대리기사를 불러 성호가 식당을 떠날 때 살아 있던 것처럼 꾸몄고, 자신은 동창 모임으로 갔다. 그러나 시반은 도착보다 한 시간 이상 앞선 죽음을 가리켰고, 차 블랙박스 음성에는 같은 기침이 11분마다 반복되었으며, 앱에는 10시 33분 재생 기록이 남아 있었다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "만석이 차를 넘겨받았을 때 성호는 이미 죽어 있었다. 밤 9시 45분쯤 식당 주차장 차 안에서 숨졌다."
+    },
+    {
+      "id": "F2",
+      "statement": "진우가 성호의 얼굴을 쿠션으로 눌러 질식시켰다. 진우는 성호의 동업자다."
+    },
+    {
+      "id": "F3",
+      "statement": "진우는 식사 중 성호의 술에 수면제를 탔다. 혈액에서 수면제가 검출되었고, 성호가 처방받은 적은 없다."
+    },
+    {
+      "id": "F4",
+      "statement": "진우는 밤 9시 40분 잠든 성호를 부축해 주차장 구석의 차 뒷좌석에 눕혔다. 식당 사장은 진우가 9시 40분부터 10시까지 자리를 비운 것을 기억한다."
+    },
+    {
+      "id": "F5",
+      "statement": "만석이 들은 코 고는 소리는 실제로 차 안에서 났지만, 성호의 숨소리가 아니라 녹음이다."
+    },
+    {
+      "id": "F6",
+      "statement": "그 녹음은 성호가 아내 권유로 쓰던 수면 앱에 사흘 전 출장지 호텔에서 저장된 것이다. 진우는 그 출장에 동행해 녹음의 존재를 알았다."
+    },
+    {
+      "id": "F7",
+      "statement": "소리는 앞좌석 뒤 주머니에 넣어 둔 성호의 휴대폰에서 났다. 진우는 업무 때문에 성호의 비밀번호를 알고 있었다. 별도의 스피커는 없었다."
+    },
+    {
+      "id": "F8",
+      "statement": "진우는 10시 33분에 녹음을 반복 재생하고 35분 뒤 꺼지도록 맞췄다. 앱에 그 기록이 남아 있다."
+    },
+    {
+      "id": "F9",
+      "statement": "소리는 도착 몇 분 전에 멈췄다. 만석은 도착 직전 조용해진 것을 기억하지만, 잠이 깊어진 줄 알았다."
+    },
+    {
+      "id": "F10",
+      "statement": "차 블랙박스의 음성에는 같은 기침과 코 고는 소리가 11분마다 똑같이 반복되어 녹음되어 있다."
+    },
+    {
+      "id": "F11",
+      "statement": "시반 상태로 볼 때 성호는 도착 시각보다 한 시간 이상 먼저 숨진 것으로 판단되었다."
+    },
+    {
+      "id": "F12",
+      "statement": "만석은 범인이 아니고 공범도 아니다. 앱으로 배정받은 기사일 뿐 성호와 진우를 전혀 몰랐다. 운전 중 뒷자리를 살피지 않았고 차를 세우지도 않았다."
+    },
+    {
+      "id": "F13",
+      "statement": "진우의 목적은 성호가 식당을 떠날 때 살아 있었던 것처럼 보이게 하는 것이다. 취해 잠들었다가 숨진 사고로 처리되기를 바랐다."
+    },
+    {
+      "id": "F14",
+      "statement": "진우는 10시 40분 식당을 떠나 11시 10분부터 새벽 1시까지 동창 모임에 있었다."
+    },
+    {
+      "id": "F15",
+      "statement": "진우는 회사 공금 4억 원을 빼돌렸고, 다음 주 회계 감사에서 드러날 상황이었다."
+    },
+    {
+      "id": "F16",
+      "statement": "계획된 살인이다. 일행은 네 명이었지만 두 명은 8시에 먼저 귀가했고 공범이 아니다. 식당 사장도 무관하다."
+    },
+    {
+      "id": "F17",
+      "statement": "담요는 진우가 덮었다. 얼굴이 보이지 않도록 하기 위해서다."
+    },
+    {
+      "id": "F18",
+      "statement": "식당의 메뉴와 성호 아내의 직업은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "성호",
+      "description": "피해자. 건설 자재 회사 대표. 코를 심하게 곤다."
+    },
+    {
+      "name": "진우",
+      "description": "성호의 동업자."
+    },
+    {
+      "name": "만석",
+      "description": "대리운전 기사. 앱으로 배정받았다."
+    },
+    {
+      "name": "식당 사장",
+      "description": "진우가 자리를 비운 것을 기억한다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "사흘 전",
+      "event": "출장 중 수면 앱에 코 고는 소리가 저장됨"
+    },
+    {
+      "time": "20:00",
+      "event": "일행 두 명 먼저 귀가"
+    },
+    {
+      "time": "21:40",
+      "event": "진우가 잠든 성호를 뒷좌석에 눕힘"
+    },
+    {
+      "time": "21:45쯤",
+      "event": "진우가 성호를 질식시킴"
+    },
+    {
+      "time": "22:33",
+      "event": "진우가 녹음 재생을 시작함"
+    },
+    {
+      "time": "22:35",
+      "event": "만석이 차를 넘겨받음"
+    },
+    {
+      "time": "23:08",
+      "event": "소리가 멈춤"
+    },
+    {
+      "time": "23:15",
+      "event": "아파트 도착, 죽음 발견"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "시반은 도착보다 한 시간 이상 앞선 죽음을 가리킨다."
+    },
+    {
+      "id": "C2",
+      "description": "블랙박스 음성에 같은 기침과 코 고는 소리가 11분마다 반복된다."
+    },
+    {
+      "id": "C3",
+      "description": "수면 앱에 코 고는 소리가 저장되어 있고 10시 33분에 재생되었다."
+    },
+    {
+      "id": "C4",
+      "description": "소리는 도착 직전에 멈췄다."
+    },
+    {
+      "id": "C5",
+      "description": "진우는 9시 40분부터 10시까지 자리를 비웠다."
+    },
+    {
+      "id": "C6",
+      "description": "성호의 혈액에서 처방받은 적 없는 수면제가 나왔다."
+    }
+  ],
+  "hints": [
+    "코 고는 소리를 들었다고 해서 코를 고는 사람이 살아 있었다고 할 수는 없습니다. 소리는 어디에서 났을까요?",
+    "차가 식당을 떠날 때 성호의 상태를 확인한 사람이 있었을까요? 시반은 언제 숨졌다고 말할까요?",
+    "성호의 코골이를 녹음해 둔 것이 있습니다. 누가 그 사실을 알았고 성호의 휴대폰을 열 수 있었을까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "만석이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "만석이 공범인가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "진우가 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "식당 사장이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "먼저 간 일행이 범행에 가담했나요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "계획된 범행인가요?",
+      "verdict": "YES",
+      "rationale": "F16"
+    },
+    {
+      "question": "차가 출발할 때 성호는 이미 죽어 있었나요?",
+      "verdict": "YES",
+      "rationale": "F1",
+      "clueId": "C1"
+    },
+    {
+      "question": "성호가 운전 중에 죽었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "성호는 주차장에서 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "시반으로 사망 시각을 판단했나요?",
+      "verdict": "YES",
+      "rationale": "F11",
+      "clueId": "C1"
+    },
+    {
+      "question": "코 고는 소리는 성호가 낸 것인가요?",
+      "verdict": "NO",
+      "rationale": "F5"
+    },
+    {
+      "question": "코 고는 소리가 실제로 났나요?",
+      "verdict": "YES",
+      "rationale": "F5"
+    },
+    {
+      "question": "그 소리는 녹음인가요?",
+      "verdict": "YES",
+      "rationale": "F5, F6",
+      "clueId": "C3"
+    },
+    {
+      "question": "소리가 휴대폰에서 났나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C3"
+    },
+    {
+      "question": "별도의 스피커를 숨겨 두었나요?",
+      "verdict": "NO",
+      "rationale": "F7"
+    },
+    {
+      "question": "녹음이 수면 앱에 저장되어 있었나요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C3"
+    },
+    {
+      "question": "진우가 녹음의 존재를 알았나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "진우가 성호의 휴대폰 비밀번호를 알았나요?",
+      "verdict": "YES",
+      "rationale": "F7"
+    },
+    {
+      "question": "재생 기록이 남아 있나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C3"
+    },
+    {
+      "question": "소리가 도착 전에 멈췄나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "녹음에 타이머를 걸어 두었나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C4"
+    },
+    {
+      "question": "블랙박스에 소리가 녹음되어 있나요?",
+      "verdict": "YES",
+      "rationale": "F10",
+      "clueId": "C2"
+    },
+    {
+      "question": "같은 소리가 반복되나요?",
+      "verdict": "YES",
+      "rationale": "F10",
+      "clueId": "C2"
+    },
+    {
+      "question": "11분 간격으로 반복되나요?",
+      "verdict": "YES",
+      "rationale": "F10",
+      "clueId": "C2"
+    },
+    {
+      "question": "진우가 식당에서 자리를 비웠나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C5"
+    },
+    {
+      "question": "성호가 스스로 차로 걸어갔나요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "성호의 술에 약을 탔나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C6"
+    },
+    {
+      "question": "수면제는 성호가 처방받은 것인가요?",
+      "verdict": "NO",
+      "rationale": "F3",
+      "clueId": "C6"
+    },
+    {
+      "question": "질식은 쿠션 때문인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "토사물로 인한 사고사인가요?",
+      "verdict": "NO",
+      "rationale": "F2"
+    },
+    {
+      "question": "만석이 도중에 차를 세웠나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "진우에게 돈 문제가 있었나요?",
+      "verdict": "YES",
+      "rationale": "F15"
+    },
+    {
+      "question": "진우가 사고로 보이기를 바랐나요?",
+      "verdict": "YES",
+      "rationale": "F13"
+    },
+    {
+      "question": "진우는 동창 모임에 갔나요?",
+      "verdict": "YES",
+      "rationale": "F14"
+    },
+    {
+      "question": "담요는 얼굴을 가리려고 덮었나요?",
+      "verdict": "YES",
+      "rationale": "F17"
+    },
+    {
+      "question": "그 사람이 소리를 냈나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "코 고는 소리는 어떻게 났나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "식당 메뉴는 삼겹살이었나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "성호의 아내는 회사원인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "차의 색은 검은색인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "만석의 취미가 낚시인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "범인이 동업자 진우라는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "대리기사가 차를 받기 전에 성호가 이미 죽어 있었다는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "코 고는 소리가 성호의 휴대폰에 저장된 녹음이었다는 점",
+      "points": 25,
+      "required": true
+    },
+    {
+      "id": "R4",
+      "description": "공금 횡령과 감사가 동기이며 살아서 떠난 것처럼 꾸미려 했다는 점",
+      "points": 10,
+      "required": false
+    },
+    {
+      "id": "R5",
+      "description": "시반, 11분 반복, 재생 기록 등의 증거",
+      "points": 5,
+      "required": false
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/snoring-passenger.md"
+    ]
+  }
+}

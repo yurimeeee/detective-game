@@ -1,0 +1,140 @@
+{
+  "caseId": "kind-killer",
+  "items": [
+    {
+      "group": "robber",
+      "polarity": "base",
+      "question": "진짜 강도가 들었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "robber",
+      "polarity": "same",
+      "question": "외부 강도의 범행인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "robber",
+      "polarity": "negated",
+      "question": "강도는 꾸며진 것인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "정우가 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "정우가 영숙을 죽였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "2층 세입자는 영숙의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "gas",
+      "polarity": "base",
+      "question": "위층 가족 때문에 가스를 잠갔나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "gas",
+      "polarity": "same",
+      "question": "불이 나면 2층 아기가 위험해서 불을 껐나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "gas",
+      "polarity": "negated",
+      "question": "가스를 잠근 일은 위층 가족과 관계가 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "cat",
+      "polarity": "base",
+      "question": "정우가 고양이를 돌보기로 약속했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "cat",
+      "polarity": "same",
+      "question": "여행 중 고양이를 봐 주기로 한 사람이 정우인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "cat",
+      "polarity": "negated",
+      "question": "정우는 고양이를 맡기로 한 적이 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "niece",
+      "polarity": "base",
+      "question": "조카 서윤이 범인인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F19"
+      ]
+    },
+    {
+      "group": "niece",
+      "polarity": "same",
+      "question": "서윤이 영숙을 죽였나요?",
+      "expected": "NO",
+      "factIds": [
+        "F19"
+      ]
+    },
+    {
+      "group": "niece",
+      "polarity": "negated",
+      "question": "서윤은 범인이 아닌가요?",
+      "expected": "YES",
+      "factIds": [
+        "F19"
+      ]
+    }
+  ]
+}

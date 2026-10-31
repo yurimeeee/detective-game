@@ -1,0 +1,444 @@
+{
+  "id": "covered-mirrors",
+  "title": "거울을 다 덮은 집",
+  "intro": "단독주택에 혼자 사는 월순(81)은 치매 초기 진단을 받은 뒤 두 달 동안 세 번이나 경찰에 신고했다. 밤마다 머리 긴 낯선 여자가 방에 들어와 자기를 내려다본다는 것이었다. 경찰이 가 보면 문은 잠겨 있고 아무도 없었다. 의사는 거울 속 자기 모습을 남으로 착각하는 증상일 수 있다고 했고, 가족은 집 안의 거울을 모두 천으로 덮었다. 그런데도 월순은 달력에 '왔다'고 계속 적었다. 어느 토요일 아침, 월순은 침대에서 숨진 채 발견되었다. 사인은 질식이었고, 월순의 손에는 긴 검은 머리카락 몇 가닥이 쥐여 있었다. 그 여자의 정체는 무엇이고, 월순은 왜 죽었을까?",
+  "genre": "horror",
+  "difficulty": "hard",
+  "estimatedMinutes": 30,
+  "sortOrder": 50,
+  "contentVersion": 1,
+  "solution": "그 여자는 환각도 귀신도 아니었다. 며느리 은경이 긴 검은 가발과 흰 옷을 입고 화요일과 금요일 밤마다 도어락 비밀번호로 들어와 월순의 침실에 서 있었던 것이다. 몰래 진 주식 빚 3억 원을 갚아야 했던 은경은 재개발을 앞둔 시어머니 집을 팔고 싶었다. 월순의 치매가 심한 것처럼 보이면 후견을 신청해 요양원으로 옮기고 집을 처분할 수 있었기 때문이다. 진찰에 함께 간 은경은 거울 착각 이야기를 먼저 꺼냈고 거울을 덮자고도 제안했다. 거울을 덮어도 여자가 보인다면 증상이 더 나빠졌다는 증거가 되기 때문이다. 금요일 밤 월순이 가발을 잡아채 얼굴을 보고 은경의 이름을 부르자, 은경은 베개로 월순을 눌러 숨지게 했다. 달력의 표시는 화요일과 금요일에만 있었고, 도어락 기록과 일치했다. 은경이 남편에게 말한 그날들의 야근은 존재하지 않았고, 머리카락은 합성 섬유였으며, 은경의 차 트렁크에서 가발과 옷이 나왔다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "그 여자는 실제로 있었다. 월순의 환각이나 거울 착각이 아니고, 귀신 같은 초자연적 존재도 아니다."
+    },
+    {
+      "id": "F2",
+      "statement": "그 여자의 정체는 며느리 은경이다. 은경이 월순을 베개로 눌러 숨지게 했다."
+    },
+    {
+      "id": "F3",
+      "statement": "은경은 긴 검은 가발과 흰 옷 차림으로 들어왔다. 평소 은경의 머리는 짧다."
+    },
+    {
+      "id": "F4",
+      "statement": "은경은 월순을 해치러 온 것이 아니라, 침실에 잠시 서 있다가 조용히 나갔다. 애초에 죽일 계획은 없었다."
+    },
+    {
+      "id": "F5",
+      "statement": "은경은 화요일과 금요일 밤 11시 30분쯤에만 왔다. 20분쯤 머물렀다."
+    },
+    {
+      "id": "F6",
+      "statement": "월순은 요양보호사 미자의 권유로 달력에 일을 적었다. '왔다' 표시는 11주 동안 화요일과 금요일에만 있다."
+    },
+    {
+      "id": "F7",
+      "statement": "도어락에는 화요일과 금요일 밤 11시 30분쯤 비밀번호로 문이 열린 기록이 남아 있다. 기기에서 직접 조회해야 볼 수 있어 월순이 죽기 전에는 아무도 보지 않았다."
+    },
+    {
+      "id": "F8",
+      "statement": "비밀번호를 아는 사람은 아들 정민, 며느리 은경, 요양보호사 미자뿐이다."
+    },
+    {
+      "id": "F9",
+      "statement": "은경은 남편에게 화요일과 금요일 밤에 야근한다고 말했다. 은경의 직장에 그런 야근은 없다."
+    },
+    {
+      "id": "F10",
+      "statement": "월순이 쥐고 있던 머리카락은 사람의 것이 아니라 가발의 합성 섬유다."
+    },
+    {
+      "id": "F11",
+      "statement": "은경의 차 트렁크에서 긴 검은 가발과 흰 옷이 나왔다. 가발 구매 내역도 은경의 계정에 남아 있다."
+    },
+    {
+      "id": "F12",
+      "statement": "진찰에 동행한 은경이 먼저 의사에게 거울 착각 이야기를 꺼냈고, 의사는 그럴 수도 있다고 답했을 뿐 확진하지 않았다. 거울을 덮자는 제안도 은경이 했다."
+    },
+    {
+      "id": "F13",
+      "statement": "은경이 거울을 덮게 한 것은 덮은 뒤에도 여자가 보인다고 하면 증상이 심해졌다고 믿게 하기 위해서다."
+    },
+    {
+      "id": "F14",
+      "statement": "은경은 남편 몰래 주식 빚 3억 원을 졌다. 월순의 집은 재개발을 앞두고 있었고, 은경은 월순을 요양원으로 옮기고 후견을 신청해 집을 팔게 만들려 했다."
+    },
+    {
+      "id": "F15",
+      "statement": "금요일 밤, 잠에서 깬 월순이 가발을 잡아채 얼굴을 보고 은경의 이름을 불렀다. 은경은 들통날까 두려워 베개로 눌렀다. 베개는 제자리에 두고 나왔다."
+    },
+    {
+      "id": "F16",
+      "statement": "경찰이 왔을 때 아무도 없었던 것은 은경이 신고 전에 이미 나갔기 때문이다. 나갈 때 도어락이 자동으로 잠겼다. 월순의 신고는 거짓이나 망상이 아니었다."
+    },
+    {
+      "id": "F17",
+      "statement": "요양보호사 미자는 범인이 아니다. 낮에만 일했고, 금요일 밤에는 어머니를 간병하느라 병원에 있었다는 출입 기록이 있다."
+    },
+    {
+      "id": "F18",
+      "statement": "아들 정민은 범인이 아니고 아내의 일을 몰랐다. 금요일 밤에는 출장지 호텔에 있었다."
+    },
+    {
+      "id": "F19",
+      "statement": "공범이나 외부 침입자는 없다. 비밀 통로도 없다. 집에 카메라는 없었다."
+    },
+    {
+      "id": "F20",
+      "statement": "월순의 옛 직업과 은경이 투자한 종목은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "월순",
+      "description": "피해자. 81세. 치매 초기 진단을 받았다."
+    },
+    {
+      "name": "은경",
+      "description": "월순의 며느리. 진찰에 동행한다."
+    },
+    {
+      "name": "정민",
+      "description": "월순의 아들이자 은경의 남편."
+    },
+    {
+      "name": "미자",
+      "description": "낮에 일하는 요양보호사."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2월",
+      "event": "월순이 낯선 여자를 말하기 시작함"
+    },
+    {
+      "time": "2~3월",
+      "event": "세 번 경찰 신고, 은경이 거울 이야기를 꺼냄"
+    },
+    {
+      "time": "3월",
+      "event": "집 안 거울을 모두 덮음"
+    },
+    {
+      "time": "이후",
+      "event": "화요일과 금요일마다 '왔다' 표시"
+    },
+    {
+      "time": "금요일 밤",
+      "event": "월순이 가발을 잡아채고 은경이 월순을 질식시킴"
+    },
+    {
+      "time": "토요일 아침",
+      "event": "미자가 발견"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "'왔다' 표시는 화요일과 금요일에만 있다."
+    },
+    {
+      "id": "C2",
+      "description": "도어락에 같은 요일 밤에 비밀번호로 열린 기록이 있다."
+    },
+    {
+      "id": "C3",
+      "description": "손에 쥔 머리카락은 가발의 합성 섬유다."
+    },
+    {
+      "id": "C4",
+      "description": "거울 착각 이야기와 거울을 덮자는 제안 모두 은경에게서 나왔다."
+    },
+    {
+      "id": "C5",
+      "description": "은경이 말한 화요일·금요일 야근은 존재하지 않는다."
+    },
+    {
+      "id": "C6",
+      "description": "은경에게는 숨긴 빚이 있고 월순의 집은 재개발을 앞두고 있다."
+    }
+  ],
+  "hints": [
+    "월순의 말을 그대로 믿어 보세요. 거울을 덮은 뒤에도 보였다면 그 여자는 거울과 관계가 없을 수 있습니다.",
+    "월순의 달력과 현관을 확인해 보세요. 그 여자가 오는 날에 규칙이 있을까요? 어떻게 잠긴 문으로 들어왔을까요?",
+    "처음 거울 이야기를 꺼낸 사람은 누구일까요? 월순이 더 아파 보이면 누가 이득을 볼까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "그 여자가 실제로 있었나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "그 여자는 귀신인가요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "월순의 환각이었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "거울에 비친 월순 자신이었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "초자연적인 일이 있었나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "그 여자가 월순을 아는 사람인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "은경이 그 여자인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "은경이 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "미자가 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F17"
+    },
+    {
+      "question": "정민이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F18"
+    },
+    {
+      "question": "정민이 알고 있었나요?",
+      "verdict": "NO",
+      "rationale": "F18"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F19"
+    },
+    {
+      "question": "외부 침입자의 짓인가요?",
+      "verdict": "NO",
+      "rationale": "F19"
+    },
+    {
+      "question": "비밀 통로로 들어왔나요?",
+      "verdict": "NO",
+      "rationale": "F19"
+    },
+    {
+      "question": "가발을 썼나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C3"
+    },
+    {
+      "question": "머리카락은 사람의 것인가요?",
+      "verdict": "NO",
+      "rationale": "F10",
+      "clueId": "C3"
+    },
+    {
+      "question": "머리카락은 합성 섬유인가요?",
+      "verdict": "YES",
+      "rationale": "F10",
+      "clueId": "C3"
+    },
+    {
+      "question": "은경의 머리는 원래 긴가요?",
+      "verdict": "NO",
+      "rationale": "F3"
+    },
+    {
+      "question": "은경의 차에서 가발이 나왔나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "여자가 오는 요일이 정해져 있었나요?",
+      "verdict": "YES",
+      "rationale": "F5, F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "달력 표시는 화요일과 금요일에만 있나요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "달력을 쓰라고 권한 사람은 미자인가요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "비밀번호로 문을 열었나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C2"
+    },
+    {
+      "question": "도어락 기록이 남아 있나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C2"
+    },
+    {
+      "question": "비밀번호를 아는 사람이 세 명인가요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C2"
+    },
+    {
+      "question": "경찰이 오기 전에 여자가 나갔나요?",
+      "verdict": "YES",
+      "rationale": "F16"
+    },
+    {
+      "question": "은경이 거울 이야기를 먼저 꺼냈나요?",
+      "verdict": "YES",
+      "rationale": "F12",
+      "clueId": "C4"
+    },
+    {
+      "question": "거울을 덮자고 한 사람이 은경인가요?",
+      "verdict": "YES",
+      "rationale": "F12",
+      "clueId": "C4"
+    },
+    {
+      "question": "의사가 거울 착각을 확진했나요?",
+      "verdict": "NO",
+      "rationale": "F12",
+      "clueId": "C4"
+    },
+    {
+      "question": "거울 덮기는 월순을 위한 제안이었나요?",
+      "verdict": "NO",
+      "rationale": "F13",
+      "clueId": "C4"
+    },
+    {
+      "question": "은경이 그날들에 실제로 야근했나요?",
+      "verdict": "NO",
+      "rationale": "F9",
+      "clueId": "C5"
+    },
+    {
+      "question": "은경은 처음부터 월순을 죽이려 했나요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "월순이 은경의 얼굴을 보았나요?",
+      "verdict": "YES",
+      "rationale": "F15"
+    },
+    {
+      "question": "월순이 가발을 잡아챘나요?",
+      "verdict": "YES",
+      "rationale": "F15"
+    },
+    {
+      "question": "은경에게 빚이 있었나요?",
+      "verdict": "YES",
+      "rationale": "F14",
+      "clueId": "C6"
+    },
+    {
+      "question": "남편이 빚을 알고 있었나요?",
+      "verdict": "NO",
+      "rationale": "F14",
+      "clueId": "C6"
+    },
+    {
+      "question": "집이 동기와 관련 있나요?",
+      "verdict": "YES",
+      "rationale": "F14",
+      "clueId": "C6"
+    },
+    {
+      "question": "월순의 신고는 망상이었나요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "그 여자는 왜 왔나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 범인인가요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "월순은 교사였나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "은경은 어떤 주식에 투자했나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "집 대문이 무슨 색인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "월순은 꽃을 좋아했나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "그 여자가 환각이 아니라 가발 등으로 꾸민 며느리 은경이었다는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "은경이 월순을 숨지게 한 범인이라는 점",
+      "points": 25,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "치매가 심한 것처럼 보이게 해 집을 처분하려는 빚 문제가 동기라는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R4",
+      "description": "거울 이야기와 거울 덮기를 은경이 유도해 증상 악화로 보이게 했다는 점",
+      "points": 10,
+      "required": false
+    },
+    {
+      "id": "R5",
+      "description": "화·금 달력, 도어락 기록, 합성 섬유, 없는 야근 등의 증거",
+      "points": 5,
+      "required": false
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/covered-mirrors.md"
+    ]
+  }
+}

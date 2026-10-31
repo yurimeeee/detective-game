@@ -14,7 +14,7 @@ export const caseFileNames = () =>
 type Json = Record<string, unknown> & { validation: Record<string, unknown> };
 
 /** 실제 사건 파일을 복제한다(테스트에서만 변형). */
-export function loadCase(id = "paid-but-took-nothing"): { file: Json; regression: Json } {
+export function loadCase(id = "midnight-chicken"): { file: Json; regression: Json } {
   return {
     file: structuredClone(readJson(`cases/${id}.json`)) as Json,
     regression: structuredClone(readJson(`regression/${id}.json`)) as Json,

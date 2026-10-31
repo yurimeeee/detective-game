@@ -7,7 +7,7 @@ import { getCaseSecret, getPublishedCase } from "@/server/repos/cases-repo";
 import { asApproved, loadCase, readJson } from "../fixtures/content";
 import { clearFirestore } from "./helpers";
 
-const ID = "paid-but-took-nothing";
+const ID = "midnight-chicken";
 const db = () => getAdminDb();
 const bundle = (file: unknown, regression: unknown) => ({ file, regression, expectedId: ID });
 
@@ -39,7 +39,7 @@ describe("seedCases (Firestore emulator)", () => {
       { caseId: ID, action: "published", detail: "v1" },
     ]);
     const published = await getPublishedCase(ID);
-    expect(published?.summary.title).toBe("계산만 하고 간 손님");
+    expect(published?.summary.title).toBe("반쯤 빈 치킨 상자");
 
     const caseDoc = (await db().doc(`cases/${ID}`).get()).data()!;
     expect(Object.keys(caseDoc)).not.toContain("solution");

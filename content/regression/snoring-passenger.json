@@ -1,0 +1,143 @@
+{
+  "caseId": "snoring-passenger",
+  "items": [
+    {
+      "group": "alive",
+      "polarity": "base",
+      "question": "차가 출발할 때 성호는 살아 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "alive",
+      "polarity": "same",
+      "question": "대리기사가 차를 받을 때 성호가 살아 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "alive",
+      "polarity": "negated",
+      "question": "대리기사가 차를 받기 전에 성호는 이미 죽었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "진우가 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "진우가 성호를 죽였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "진우는 성호의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F2"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "base",
+      "question": "만석이 성호를 죽였나요?",
+      "expected": "NO",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "same",
+      "question": "대리기사가 범인인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "driver",
+      "polarity": "negated",
+      "question": "대리기사는 범인이 아닌가요?",
+      "expected": "YES",
+      "factIds": [
+        "F12"
+      ]
+    },
+    {
+      "group": "recording",
+      "polarity": "base",
+      "question": "코 고는 소리는 녹음이었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "recording",
+      "polarity": "same",
+      "question": "뒷자리 소리가 녹음을 튼 것인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "recording",
+      "polarity": "negated",
+      "question": "그 소리는 실제 성호의 숨소리였나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "group": "device",
+      "polarity": "base",
+      "question": "소리는 성호의 휴대폰에서 났나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "device",
+      "polarity": "same",
+      "question": "성호 폰으로 코 고는 소리를 틀었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "device",
+      "polarity": "negated",
+      "question": "소리는 성호의 휴대폰과 관계없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    }
+  ]
+}

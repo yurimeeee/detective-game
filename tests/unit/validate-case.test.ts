@@ -107,7 +107,11 @@ describe("structural checks", () => {
   it("detects conflicting verdicts for the same question (ignoring spacing/punctuation)", () => {
     const { file, regression } = loadCase();
     const qa = file.qaExamples as { question: string; verdict: string; rationale: string }[];
-    qa.push({ question: `${qa[0].question.replace("?", "")}  ?`, verdict: "NO", rationale: "F6" });
+    qa.push({
+      question: `${qa[0].question.replace("?", "")}  ?`,
+      verdict: qa[0].verdict === "YES" ? "NO" : "YES",
+      rationale: "F6",
+    });
     expect(errorsOf(file, regression)).toContainEqual(
       expect.stringContaining("conflicting verdicts"),
     );
@@ -139,7 +143,7 @@ describe("regression data", () => {
   it("must agree with qaExamples for identical questions", () => {
     const { file, regression } = loadCase();
     const items = regression.items as { polarity: string; expected: string; group: string }[];
-    const base = items.find((i) => i.group === "paid" && i.polarity === "base")!;
+    const base = items.find((i) => i.group === "culprit" && i.polarity === "base")!;
     base.expected = "NO";
     expect(errorsOf(file, regression)).toContainEqual(
       expect.stringContaining("but qaExamples say YES"),

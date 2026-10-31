@@ -1,0 +1,406 @@
+{
+  "id": "letter-on-floor",
+  "title": "바닥의 한 글자",
+  "intro": "철물점 주인 창식(61)이 월요일 밤 자기 창고에서 머리를 맞고 쓰러졌다. 다음 날 아침 창고 문을 열고 들어간 아들 정훈은 숨진 아버지와, 그 앞 바닥에 피로 쓰인 글자 하나를 보았다. 정훈의 눈에 그 글자는 '문'으로 보였다. 창식에게 3천만 원을 빌린 동업자 이름은 문재호였다. 그러나 문재호는 그 시각 부산에서 거래처 사람들과 함께 있었고, 범행과 아무 관련이 없었다. 창식은 죽어 가면서 무엇을 남기려 했고, 누가 창식을 죽였을까?",
+  "genre": "mystery",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "sortOrder": 30,
+  "contentVersion": 1,
+  "solution": "범인은 창식의 40년 친구 권대웅이다. 대웅은 창식의 인감을 몰래 써서 1억 5천만 원 대출에 보증을 세웠는데, 은행 통지로 이를 알게 된 창식이 월요일 밤 그를 창고로 불러 따졌다. 대웅은 쇠파이프로 창식의 머리를 치고 죽은 줄 알고 떠났다. 창식은 잠시 살아 있었고 힘이 다해 한 글자밖에 쓰지 못했다. 그가 쓴 글자는 '문'이 아니라 '곰'이었다. 창식은 머리를 창고 문 쪽으로 두고 엎드린 채 자기 눈앞에 글자를 썼기 때문에, 문을 열고 들어온 사람에게는 글자가 위아래로 뒤집혀 '문'으로 보였다. '곰'은 덩치 크고 이름에 곰 웅(熊) 자가 든 대웅의 어릴 적 별명으로, 창식은 휴대폰에도 그를 '곰'으로 저장해 두었다. 핏자국도 ㄱ이 가장 진하고 ㅁ이 가장 옅어 '곰'의 획순으로 쓰였음을 보여 주었다. 대웅은 그날 창고에 가지 않았다고 했지만 옆 가게 카메라에 트럭이 찍혔고, 트럭에서 창식의 피가 묻은 작업화가 나왔다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "창식은 월요일 밤 9시쯤 창고에서 머리를 맞았고, 화요일 아침 아들 정훈이 숨진 창식을 발견했다."
+    },
+    {
+      "id": "F2",
+      "statement": "창식은 맞은 뒤 몇 분 동안 살아 있었고, 범인이 떠난 뒤 오른손 검지에 묻은 자기 피로 바닥에 글자를 썼다."
+    },
+    {
+      "id": "F3",
+      "statement": "창식은 머리를 창고 문 쪽으로 두고 엎드려 있었다. 글자는 창식의 머리와 창고 문 사이의 바닥에 있다."
+    },
+    {
+      "id": "F4",
+      "statement": "글자는 창식이 자기 눈앞에 쓴 것이다. 창식 쪽에서 보면 '곰'이고, 창고 문 쪽에서 보면 위아래가 뒤집혀 '문'으로 보인다. 창식이 쓰려던 글자는 '곰'이다."
+    },
+    {
+      "id": "F5",
+      "statement": "핏자국은 정훈이 본 방향의 아래쪽 ㄴ 모양 획이 가장 진하고 위쪽 ㅁ이 가장 옅다. ㄱ, ㅗ, ㅁ 순서로 쓴 '곰'의 획순과 맞는다."
+    },
+    {
+      "id": "F6",
+      "statement": "문재호는 창식의 동업자로 3천만 원을 빌렸다. 범인이 아니고, 월요일 밤 부산에서 거래처 사람들과 함께 있었다."
+    },
+    {
+      "id": "F7",
+      "statement": "그 글자는 창고 문이나 문에 숨겨진 무언가를 가리키는 것이 아니다. 창고 문 주변에 숨겨진 단서는 없다."
+    },
+    {
+      "id": "F8",
+      "statement": "권대웅(61)은 창식의 초등학교 동창으로 40년 친구다. 덩치가 크고 이름에 곰 웅(熊) 자가 들어 있어 어릴 때부터 별명이 '곰'이다."
+    },
+    {
+      "id": "F9",
+      "statement": "창식은 지금도 대웅을 곰이라 불렀고, 휴대폰에도 '곰'으로 저장해 두었다. 월요일 오후 '곰'으로 저장된 번호에 전화해 저녁에 창고로 오라고 했다."
+    },
+    {
+      "id": "F10",
+      "statement": "대웅이 창고에서 쇠파이프로 창식의 머리를 쳤다. 창식이 죽은 줄 알고 떠났기 때문에 글자를 보지 못했다."
+    },
+    {
+      "id": "F11",
+      "statement": "대웅은 창식의 인감을 몰래 써서 1억 5천만 원 대출에 보증을 세웠다. 월요일 은행 통지로 창식이 이를 알게 되었다."
+    },
+    {
+      "id": "F12",
+      "statement": "대웅은 월요일에 창고에 가지 않았다고 진술했지만, 옆 타이어 가게 주차장 카메라에 그의 트럭이 8시 50분에 와서 9시 20분에 떠나는 모습이 찍혔다."
+    },
+    {
+      "id": "F13",
+      "statement": "대웅의 트럭 바닥에서 창식의 피가 묻은 작업화가 나왔다."
+    },
+    {
+      "id": "F14",
+      "statement": "창식은 힘이 다해 한 글자밖에 쓸 수 없었다. 그래서 세 글자 이름 대신 평생 부른 한 글자 별명을 썼다."
+    },
+    {
+      "id": "F15",
+      "statement": "아들 정훈은 범인이 아니고 글자를 일부러 잘못 읽은 것도 아니다. 들어온 방향에서 보이는 대로 읽었다."
+    },
+    {
+      "id": "F16",
+      "statement": "돈이나 물건을 노린 외부인의 범행이 아니다. 창고에서 없어진 것은 없고 공범도 없다."
+    },
+    {
+      "id": "F17",
+      "statement": "쇠파이프를 어디서 구했는지와 대웅의 가족 관계는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "창식",
+      "description": "피해자. 철물점 주인."
+    },
+    {
+      "name": "정훈",
+      "description": "창식의 아들. 시신과 글자를 발견한다."
+    },
+    {
+      "name": "문재호",
+      "description": "창식의 동업자. 3천만 원을 빌렸고 사건 당시 부산에 있었다."
+    },
+    {
+      "name": "권대웅",
+      "description": "창식의 초등학교 동창이자 40년 친구."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "월요일 낮",
+      "event": "은행 통지로 창식이 보증 위조를 알게 됨"
+    },
+    {
+      "time": "월요일 오후",
+      "event": "창식이 대웅에게 전화해 창고로 부름"
+    },
+    {
+      "time": "20:50",
+      "event": "대웅의 트럭이 도착"
+    },
+    {
+      "time": "21:00쯤",
+      "event": "대웅이 창식을 침"
+    },
+    {
+      "time": "21:20",
+      "event": "대웅이 떠남. 창식이 글자를 쓰고 숨짐"
+    },
+    {
+      "time": "화요일 아침",
+      "event": "정훈이 발견"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "창식은 머리를 창고 문 쪽으로 두고 엎드려 글자를 썼다."
+    },
+    {
+      "id": "C2",
+      "description": "글자를 반대 방향에서 읽으면 '문'이 아니라 '곰'이다."
+    },
+    {
+      "id": "C3",
+      "description": "핏자국의 진하기가 '문'이 아니라 '곰'의 획순과 맞는다."
+    },
+    {
+      "id": "C4",
+      "description": "대웅의 어릴 적 별명은 곰이고, 창식의 휴대폰에도 그렇게 저장되어 있다."
+    },
+    {
+      "id": "C5",
+      "description": "대웅은 창고에 가지 않았다고 했지만 카메라에 트럭이 찍혔다."
+    },
+    {
+      "id": "C6",
+      "description": "대웅의 트럭에서 피 묻은 작업화가 나왔다."
+    }
+  ],
+  "hints": [
+    "정훈은 창고 문을 열고 들어오며 글자를 보았습니다. 글자를 쓴 창식은 어느 쪽에서 쓰고 있었을까요?",
+    "한글 중에는 돌려 보면 다른 글자가 되는 것이 있습니다. '문'을 위아래로 뒤집으면 무엇이 될까요?",
+    "그 글자는 이름이 아닐 수도 있습니다. 창식이 어릴 때부터 그렇게 불러 온 사람이 있었을까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "글자를 쓴 사람은 창식인가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "범인이 글자를 썼나요?",
+      "verdict": "NO",
+      "rationale": "F2, F10"
+    },
+    {
+      "question": "글자가 '문'이 맞나요?",
+      "verdict": "NO",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "글자를 거꾸로 읽은 건가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "글자는 '곰'인가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C2"
+    },
+    {
+      "question": "창식이 문재호를 가리키려 했나요?",
+      "verdict": "NO",
+      "rationale": "F4, F6"
+    },
+    {
+      "question": "글자가 창고 문을 가리키나요?",
+      "verdict": "NO",
+      "rationale": "F7"
+    },
+    {
+      "question": "창고 문 쪽에 단서가 숨겨져 있나요?",
+      "verdict": "NO",
+      "rationale": "F7"
+    },
+    {
+      "question": "창식의 머리는 창고 문 쪽을 향했나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C1"
+    },
+    {
+      "question": "글자는 창식의 눈앞에 있었나요?",
+      "verdict": "YES",
+      "rationale": "F3, F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "정훈과 창식은 글자를 반대 방향에서 보았나요?",
+      "verdict": "YES",
+      "rationale": "F4, F3",
+      "clueId": "C1"
+    },
+    {
+      "question": "핏자국의 진하기가 쓴 순서를 보여 주나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "ㅁ이 가장 나중에 쓰였나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "별명이 곰인 사람이 있나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C4"
+    },
+    {
+      "question": "곰은 대웅을 말하나요?",
+      "verdict": "YES",
+      "rationale": "F8, F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "대웅의 이름과 곰이 관련 있나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C4"
+    },
+    {
+      "question": "창식의 휴대폰에 곰이라는 이름이 저장되어 있나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "창식이 그날 대웅에게 전화했나요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "대웅이 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "문재호가 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "정훈이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F15"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "강도의 짓인가요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "없어진 물건이 있나요?",
+      "verdict": "NO",
+      "rationale": "F16"
+    },
+    {
+      "question": "문재호는 그날 부산에 있었나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "대웅은 그날 창고에 갔다고 인정했나요?",
+      "verdict": "NO",
+      "rationale": "F12",
+      "clueId": "C5"
+    },
+    {
+      "question": "대웅의 트럭이 카메라에 찍혔나요?",
+      "verdict": "YES",
+      "rationale": "F12",
+      "clueId": "C5"
+    },
+    {
+      "question": "대웅의 작업화에 피가 묻어 있었나요?",
+      "verdict": "YES",
+      "rationale": "F13",
+      "clueId": "C6"
+    },
+    {
+      "question": "대웅이 글자를 보았나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "창식이 돈 문제로 대웅과 다퉜나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "대웅이 인감을 몰래 썼나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "창식은 왜 짧게 썼나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "창식이 힘이 없어 한 글자만 썼나요?",
+      "verdict": "YES",
+      "rationale": "F14"
+    },
+    {
+      "question": "정훈이 일부러 잘못 읽었나요?",
+      "verdict": "NO",
+      "rationale": "F15"
+    },
+    {
+      "question": "그 사람의 이름에 문이 들어가나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "쇠파이프는 대웅이 가져왔나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "대웅에게 자녀가 있나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "철물점은 장사가 잘되나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "창식이 야구를 좋아하나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "글자를 반대 방향에서 읽어 '문'으로 오해했으며 창식이 쓴 글자는 '곰'이라는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "'곰'이 권대웅의 별명이라는 점",
+      "points": 20,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "범인이 권대웅이라는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R4",
+      "description": "대웅이 인감을 몰래 써 보증을 세운 것이 동기라는 점",
+      "points": 10,
+      "required": false
+    },
+    {
+      "id": "R5",
+      "description": "핏자국의 획순, 트럭 영상, 작업화 등의 증거",
+      "points": 5,
+      "required": false
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "작성자(Claude) 자체 적대적 검토(1차 REVISE → 수정 → 재검토 PASS) — 독립 검토 아님. 사람 최종 검토 대기: content/reviews/letter-on-floor.md"
+    ]
+  }
+}
