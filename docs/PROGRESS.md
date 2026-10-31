@@ -344,5 +344,5 @@ Current: **STEP 12 출시 준비 완료, 배포 전 — 사람 검수·사용자
 모델 `claude-haiku-5-5`(판정), `claude-sonnet-5-5`(채점). 첫 실행 판정 111/120, 채점 24/24. 프롬프트 수정 후(ADR-026) 판정 235/240(2회 실행, 서로 다른 문항 3개에서 5회 실패). **남은 실패 문항 3개는 미해결이며 `pnpm ai:regression`은 해당 사건에서 실패로 끝난다.** 판정 1문항 비용 실측 약 $0.0001(캐시 적중 기준). Firestore 배포, 시드, Vercel 배포는 미실행.
 
 ## 첫 배포 (2026-10-31)
-Firebase `detective-game-migung`에 규칙·인덱스를 배포하고 사건 6개를 시드했으며, Vercel Production(`001c911`)에 배포했다. `pnpm smoke:deploy --min-cases=6` 통과. 로컬 단위 267/267, 통합 390/390, E2E 128/128. 배포 중 발견한 문제는 ADR-027. **미실행: 실제 환경 수동 여정(RELEASE 4장), 실기기 QA, App Check. 미설정: `rateLimits` TTL(결제 꺼짐), Anthropic·Google Cloud 예산 알림 설정 여부 미확인.**
+Firebase `detective-game-migung`에 규칙·인덱스를 배포하고 사건 6개를 시드했으며, Vercel Production(`001c911`)에 배포했다. `pnpm smoke:deploy --min-cases=6` 통과. 로컬 단위 267/267, 통합 390/390, E2E 128/128. 배포 중 발견한 문제는 ADR-027. **미실행: 실제 환경 수동 여정(RELEASE 4장), 실기기 QA, App Check. 이후 사용자가 Blaze로 전환해 `rateLimits` TTL을 배포했다. 미확인: Anthropic·Google Cloud 예산 알림 설정 여부 미확인.**
 

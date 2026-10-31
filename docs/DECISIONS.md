@@ -217,5 +217,5 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - `firebase-admin` 14.5가 쓰는 `jwks-rsa` 4는 ESM 전용 `jose` 6을 `require`한다. Vercel 실행 환경에서 `ERR_REQUIRE_ESM`으로 모든 인증 API가 500이 되었다. 로컬 Node 24는 `require(esm)`을 허용해 테스트로 드러나지 않았고, `--no-experimental-require-module`로 재현했다. Vercel에서 왜 허용되지 않는지는 확인하지 못했다.
 - 조치: `pnpm.overrides`로 `jwks-rsa`를 3.2.2(CommonJS `jose` 4)로 고정했다. `firebase-admin`이 선언한 범위(^4.0.1) 밖이므로 `firebase-admin`을 올릴 때 이 고정을 다시 검토한다.
 - E2E: `next start`가 `.env.production.local`을 읽어 `APP_ENV=production`으로 기동이 거부되었다. 운영 값이 섞이지 않도록 E2E 환경에서 해당 값을 비운다. 서버 안전장치가 거부해 실제 호출은 없었다.
-- TTL: `rateLimits.expiresAt` TTL 설정은 프로젝트 결제가 꺼져 있어 403으로 실패했다. 규칙과 인덱스만 배포했다. 결제를 켜기 전까지 만료된 `rateLimits` 문서는 삭제되지 않는다.
+- TTL: `rateLimits.expiresAt` TTL 설정은 프로젝트 결제가 꺼져 있어 403으로 실패했다. 규칙과 인덱스만 배포했다. 같은 날 사용자가 Blaze로 전환한 뒤 TTL을 배포했다.
 
