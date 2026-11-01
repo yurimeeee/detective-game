@@ -222,6 +222,7 @@ Record decisions as: date / context / options / decision / consequences / rollba
 ## ADR-028 사건 이미지 — Accepted (2026-10-31)
 - 사용자가 준 이미지 6장을 `public/case-images/{caseId}.jpg`로 저장소에 넣고 카드·상세·플레이 화면에 표시한다. `thumbnailUrl`은 외부 URL 대신 이 경로 형식만 허용한다. 공개 파일이므로 진상을 드러내는 그림을 넣지 않는다. 그림은 도입문이 보여 주는 내용을 꾸미는 용도라 `alt=""`로 둔다.
 - 스크린샷 가장자리의 흰 줄을 없애려고 왼쪽 일부(최대 10px)를 잘랐다.
+- 2026-11-01: 사용자가 사건 내용과 맞지 않던 `snoring-passenger`(얼굴까지 담요로 덮음), `letter-on-floor`(문 밖에서 안쪽을 보며 글자가 '문'으로 읽힘) 이미지를 교체했다. `letter-on-floor`는 PNG 내용이라 확장자에 맞게 JPEG로 변환했다.
 - 시드 순서: 이전 코드는 이 경로 형식을 거부하므로 코드를 먼저 배포하고 시드한다.
 - `quiet-upstairs` 도입문의 "다세대 주택 904호"는 다세대 주택이 법적으로 4층 이하라 사실에 맞지 않아 승인 후 "아파트 904호"로 고쳤다. 사용자에게 알렸다.
 
