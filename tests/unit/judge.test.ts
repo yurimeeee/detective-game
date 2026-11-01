@@ -97,6 +97,13 @@ describe("safeStatement", () => {
     );
   });
 
+  it("accepts a contracted past tense that the question does not spell out", () => {
+    expect(safeStatement("차에 태워진건가요?", "차에 태워졌다")).toBe("차에 태워졌다");
+    expect(safeStatement("남자가 자기 돈을 준 건가요?", "남자가 자기 돈을 줬다")).toBe(
+      "남자가 자기 돈을 줬다",
+    );
+  });
+
   it("drops anything that adds a name or a fact", () => {
     expect(safeStatement("며느리가 범인인가요?", "은경이 범인이다")).toBeUndefined();
     expect(safeStatement(question, "진우가 차 안에 있었다")).toBeUndefined();

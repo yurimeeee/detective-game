@@ -13,11 +13,12 @@ export const caseFileNames = () =>
 
 type Json = Record<string, unknown> & { validation: Record<string, unknown> };
 
-/** 실제 사건 파일을 복제하고 메모리에서만 초안 상태로 돌린다(테스트에서만 변형). */
+/** 실제 사건 파일을 복제하고 메모리에서만 초안 v1로 돌린다(테스트에서만 변형). */
 export function loadCase(id = "snoring-passenger"): { file: Json; regression: Json } {
   return {
     file: {
       ...(structuredClone(readJson(`cases/${id}.json`)) as Json),
+      contentVersion: 1,
       validation: { status: "DRAFT", issues: ["테스트용 초안"] },
     },
     regression: structuredClone(readJson(`regression/${id}.json`)) as Json,
