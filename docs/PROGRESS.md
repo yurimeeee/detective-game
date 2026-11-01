@@ -367,3 +367,5 @@ YES/NO 답변에 모델이 읽은 평서문을 함께 보여 준다(ADR-029). �
 Vercel 런타임 로그 24줄: `[ai] judge` 2줄은 ID·모델·판정·토큰 수·시간만 담고 질문 원문이 없다. 채점 로그는 이 범위에 없어 미확인. 스크린 리더가 내용을 읽어 주는 것을 사용자가 확인(기기와 항목별 결과는 기록 없음).
 
 TTL: Google Cloud 콘솔에서 `rateLimits.expiresAt` 정책이 '제공 중'(Serving), 만료 오프셋 0초인 것을 사용자가 확인.
+
+Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 실행, 이름과 범위만 API로 확인, 값은 미확인). Preview에는 운영 값이 없어 동작하지 않는다. dev Firebase 프로젝트는 만들지 않았으며, Preview가 필요해지면 `docs/RELEASE.md` 절차로 만든다.
