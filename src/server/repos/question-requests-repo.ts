@@ -23,7 +23,7 @@ import {
 } from "@/server/schemas/session-docs";
 import {
   AskQuestionResponseSchema,
-  VERDICT_MESSAGES,
+  verdictMessage,
   type AskQuestionResponse,
   type Verdict,
 } from "@/shared/game";
@@ -106,7 +106,7 @@ export async function confirmQuestion(
   uid: string,
   requestId: string,
   question: string,
-  result: { verdict: Verdict; clueId?: string },
+  result: { verdict: Verdict; clueId?: string; statement?: string },
   now: Date = new Date(),
   db: Firestore = getAdminDb(),
 ): Promise<AskQuestionResponse> {
@@ -145,7 +145,7 @@ export async function confirmQuestion(
         requestId,
         text: question,
         verdict: result.verdict,
-        message: VERDICT_MESSAGES[result.verdict],
+        message: verdictMessage(result.verdict, result.statement),
         ...(result.clueId ? { clueId: result.clueId } : {}),
         createdAt: now,
       });

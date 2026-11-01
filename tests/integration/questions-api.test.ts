@@ -124,7 +124,7 @@ describe("POST /api/sessions/:id/questions", () => {
   it("uses server wording even if a judge smuggles extra fields", async () => {
     const { token, sessionId } = await setup();
     judgeFn.mockResolvedValue({
-      output: { verdict: "NO", clueId: "C9", message: SECRET } as never,
+      output: { verdict: "NO", clueId: "C9", message: SECRET, statement: SECRET } as never,
       usage: USAGE,
     });
     const res = await post(token, sessionId, { question: "진상은?", requestId: newRequestId() });
@@ -134,6 +134,37 @@ describe("POST /api/sessions/:id/questions", () => {
     const [doc] = await questionDocs(sessionId);
     expect(JSON.stringify(doc.data())).not.toContain(SECRET);
     expect(doc.data().clueId).toBeUndefined();
+  });
+
+  it("states what was judged when the restatement only uses the question's words", async () => {
+    const { token, sessionId } = await setup();
+    judgeFn.mockResolvedValue({
+      output: { verdict: "NO", clueId: null, statement: "차 안에 숨은 사람이 있었다" },
+      usage: USAGE,
+    });
+    const res = await post(token, sessionId, {
+      question: "차 안에 숨은 사람은 없었나요?",
+      requestId: newRequestId(),
+    });
+    expect(await res.json()).toMatchObject({
+      verdict: "NO",
+      message: "아니요, 사실이 아닙니다: 차 안에 숨은 사람이 있었다.",
+    });
+  });
+
+  it("falls back to fixed wording when the restatement adds a name", async () => {
+    const { token, sessionId } = await setup();
+    judgeFn.mockResolvedValue({
+      output: { verdict: "YES", clueId: null, statement: "은경이 범인이다" },
+      usage: USAGE,
+    });
+    const res = await post(token, sessionId, {
+      question: "며느리가 범인인가요?",
+      requestId: newRequestId(),
+    });
+    const text = await res.text();
+    expect(text).not.toContain("은경");
+    expect(JSON.parse(text)).toMatchObject({ message: VERDICT_MESSAGES.YES });
   });
 
   it("stores injection text as plain data and logs neither it nor the case", async () => {

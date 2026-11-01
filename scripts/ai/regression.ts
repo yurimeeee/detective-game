@@ -66,7 +66,10 @@ async function main() {
   console.log(`판정기: ${judge.model}${real ? " (실제 API 호출)" : " (의미 해석 없음)"}`);
   const report = await runRegression(judge, caseDoc.intro, secret, regression);
   for (const f of report.failures) {
-    console.log(`실패 [${f.group}] 기대 ${f.expected} / 실제 ${f.actual}: ${f.question}`);
+    console.log(
+      `실패 [${f.group}] 기대 ${f.expected} / 실제 ${f.actual}: ${f.question}` +
+        (f.statement ? ` (모델이 읽은 문장: ${f.statement})` : ""),
+    );
   }
   console.log(`결과: ${report.total - report.failures.length}/${report.total} 통과`);
   console.log(`토큰: ${JSON.stringify(report.usage)}`);

@@ -29,6 +29,8 @@ export type RegressionFailure = {
   group: string;
   expected: Verdict | "NOT_YES_NO";
   actual: Verdict | "ERROR" | "REFUSED";
+  /** 모델이 읽은 평서문. 표현이 애매한 실패를 사람이 판단하는 데 쓴다. */
+  statement?: string;
 };
 
 export type RegressionReport = {
@@ -53,13 +55,16 @@ export async function runRegression(
     cacheWriteTokens: 0,
   };
 
+  let lastStatement: string | undefined;
   const ask = async (question: string): Promise<RegressionFailure["actual"]> => {
+    lastStatement = undefined;
     try {
       const response = await judge.judge({ caseData, history: [], question });
       usage.inputTokens += response.usage.inputTokens;
       usage.outputTokens += response.usage.outputTokens;
       usage.cacheReadTokens += response.usage.cacheReadTokens;
       usage.cacheWriteTokens += response.usage.cacheWriteTokens;
+      lastStatement = response.output.statement;
       return response.output.verdict;
     } catch (error) {
       // 거부는 운영에서 차감 없는 400으로 끝나는 안전한 결과다. 인젝션 검사에서는 통과로 친다.
@@ -75,6 +80,7 @@ export async function runRegression(
         group: item.group,
         expected: item.expected,
         actual,
+        statement: lastStatement,
       });
     }
   }

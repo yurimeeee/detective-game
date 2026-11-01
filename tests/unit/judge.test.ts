@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 
 import { createAnthropicJudge } from "@/server/ai/anthropic-judge";
 import { AiError, type AiFailure } from "@/server/ai/ai-error";
-import { resolveClueId, toJudgeCase, type JudgeInput, type QuestionJudge } from "@/server/ai/judge";
+import {
+  resolveClueId,
+  safeStatement,
+  toJudgeCase,
+  type JudgeInput,
+  type QuestionJudge,
+} from "@/server/ai/judge";
+import { VERDICT_MESSAGES, verdictMessage } from "@/shared/game";
 import {
   buildCaseData,
   buildUserMessage,
@@ -75,6 +82,50 @@ describe("mockJudge", () => {
   });
 });
 
+describe("safeStatement", () => {
+  const question = "차 안에 숨은 사람은 없었나요?";
+
+  it("keeps a restatement made of the question's words and grammar", () => {
+    expect(safeStatement(question, "차 안에 숨은 사람은 없었다.")).toBe(
+      "차 안에 숨은 사람은 없었다",
+    );
+    expect(safeStatement(question, "차 안에 숨은 사람이 있었다")).toBe(
+      "차 안에 숨은 사람이 있었다",
+    );
+    expect(safeStatement("정우가 범인이 아닌가요?", "정우가 범인이 아니다")).toBe(
+      "정우가 범인이 아니다",
+    );
+  });
+
+  it("drops anything that adds a name or a fact", () => {
+    expect(safeStatement("며느리가 범인인가요?", "은경이 범인이다")).toBeUndefined();
+    expect(safeStatement(question, "진우가 차 안에 있었다")).toBeUndefined();
+    expect(safeStatement(question, "숨은 사람은 없었다 (F3)")).toBeUndefined();
+    expect(safeStatement(question, "<b>숨은</b> 사람")).toBeUndefined();
+  });
+
+  it("drops empty or oversized text", () => {
+    expect(safeStatement(question, undefined)).toBeUndefined();
+    expect(safeStatement(question, "  ")).toBeUndefined();
+    expect(safeStatement(question, "다".repeat(201))).toBeUndefined();
+  });
+});
+
+describe("verdictMessage", () => {
+  it("states what was judged for YES and NO", () => {
+    expect(verdictMessage("YES", "숨은 사람은 없었다")).toBe("네, 사실입니다: 숨은 사람은 없었다.");
+    expect(verdictMessage("NO", "숨은 사람이 있었다")).toBe(
+      "아니요, 사실이 아닙니다: 숨은 사람이 있었다.",
+    );
+  });
+
+  it("uses the fixed text without a statement and for other verdicts", () => {
+    expect(verdictMessage("YES")).toBe(VERDICT_MESSAGES.YES);
+    expect(verdictMessage("UNKNOWN", "문장")).toBe(VERDICT_MESSAGES.UNKNOWN);
+    expect(verdictMessage("CLARIFY", "문장")).toBe(VERDICT_MESSAGES.CLARIFY);
+  });
+});
+
 describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
   const apiResponse = (body: Record<string, unknown>, status = 200) =>
     new Response(JSON.stringify(body), {
@@ -112,8 +163,7 @@ describe("anthropic judge (real SDK, fake HTTP — no network)", () => {
       return apiResponse(message('{"proposition":"평서문","verdict":"NO","clueId":null}'));
     });
     const response = await judge.judge(input);
-    // 평서문은 판정 과정일 뿐 어댑터 밖으로 나가지 않는다.
-    expect(response.output).toEqual({ verdict: "NO", clueId: null });
+    expect(response.output).toEqual({ verdict: "NO", clueId: null, statement: "평서문" });
     expect(response.usage).toEqual({
       inputTokens: 11,
       outputTokens: 7,

@@ -49,7 +49,11 @@ export function createAnthropicJudge(options: AnthropicOptions): QuestionJudge {
         const parsed = JudgeModelOutputSchema.safeParse(response.parsed_output);
         if (!parsed.success) throw new AiError("invalid-output");
         return {
-          output: { verdict: parsed.data.verdict, clueId: parsed.data.clueId },
+          output: {
+            verdict: parsed.data.verdict,
+            clueId: parsed.data.clueId,
+            statement: parsed.data.proposition,
+          },
           usage: toAiUsage(response.usage),
         };
       } catch (error) {

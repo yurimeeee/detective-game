@@ -1,7 +1,7 @@
 import "server-only";
 
 import { AiError } from "@/server/ai/ai-error";
-import { resolveClueId, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
+import { resolveClueId, safeStatement, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
 import { ApiError } from "@/server/http/api-error";
 import { describeError } from "@/server/http/redact";
 import { getCaseSecret, getCaseSummaryForSession } from "@/server/repos/cases-repo";
@@ -73,6 +73,7 @@ export async function askQuestion(params: {
     return await confirmQuestion(sessionId, uid, requestId, question, {
       verdict: output.verdict,
       clueId: resolveClueId(output, secret.keyClues),
+      statement: safeStatement(question, output.statement),
     });
   } catch (error) {
     await releaseLease(sessionId, requestId).catch((releaseError: unknown) => {

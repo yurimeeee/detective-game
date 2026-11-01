@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import type { AiUsage } from "@/server/ai/ai-error";
 import type { CaseSecret } from "@/server/schemas/case-docs";
-import { VerdictSchema, type Verdict } from "@/shared/game";
+import { QUESTION_MAX_LENGTH, VerdictSchema, type Verdict } from "@/shared/game";
 
 /**
  * 판정기에 넘기는 사건 정보. 진상·힌트·루브릭은 판정에 필요 없으므로 아예 포함하지 않는다.
@@ -37,20 +37,44 @@ export type JudgeInput = {
   question: string;
 };
 
-/** 모델 출력 형식. 공개 문구는 서버 고정 문구를 쓰므로 받지 않는다(ADR-020). */
+/**
+ * 판정기 출력. statement는 모델이 질문을 평서문으로 바꾼 문장이며 검증 전 값이다.
+ * 화면에 보여 주기 전에 반드시 safeStatement를 거친다(ADR-029).
+ */
 export const JudgeOutputSchema = z.object({
   verdict: VerdictSchema,
   clueId: z.string().nullable(),
+  statement: z.string().optional(),
 });
 export type JudgeOutput = z.infer<typeof JudgeOutputSchema>;
 
 /**
  * 모델에 요청하는 형식. 질문을 평서문으로 먼저 쓰게 해 부정 의문문의 참·거짓이 뒤집히는 오판을 줄인다.
- * proposition은 판정 과정일 뿐이므로 어댑터에서 버리고 저장·응답·로그에 넘기지 않는다(ADR-026).
  */
-export const JudgeModelOutputSchema = JudgeOutputSchema.extend({
+export const JudgeModelOutputSchema = z.object({
   proposition: z.string(),
+  verdict: VerdictSchema,
+  clueId: z.string().nullable(),
 });
+
+/** 평서문으로 바꿀 때 질문에 없어도 되는 어미·조사·부정 표현의 글자. */
+const STATEMENT_GRAMMAR = new Set(
+  "다았었였겠했하한되된됐이가은는을를의에서로으와과도만요나까니고며면지않없있아못안것수건게",
+);
+
+/**
+ * 모델이 쓴 평서문을 화면에 보여도 되는지 검사한다(불변조건 9). 플레이어 질문에 있던 글자와 어미·조사만 허용하므로
+ * 이름이나 사실 같은 새 내용이 섞이면 버린다. 버리면 고정 문구로 답하므로 판정에는 영향이 없다.
+ */
+export function safeStatement(question: string, statement: string | undefined): string | undefined {
+  const text = statement?.trim().replace(/[.。!]+$/, "");
+  if (!text || text.length > QUESTION_MAX_LENGTH) return undefined;
+  const allowed = new Set(question);
+  for (const char of text) {
+    if (char !== " " && !allowed.has(char) && !STATEMENT_GRAMMAR.has(char)) return undefined;
+  }
+  return text;
+}
 
 export type JudgeResponse = { output: JudgeOutput; usage: AiUsage };
 

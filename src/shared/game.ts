@@ -105,6 +105,15 @@ export const VERDICT_MESSAGES: Record<Verdict, string> = {
   UNKNOWN: "확정된 사실만으로는 알 수 없습니다.",
 };
 
+/**
+ * 공개 답변 문구. YES/NO는 판정한 명제를 함께 보여 줘 "아니요"가 어느 쪽을 부정하는지 분명히 한다(ADR-029).
+ * statement는 서버가 안전성을 확인한 문장만 넘긴다. 없으면 고정 문구를 쓴다.
+ */
+export function verdictMessage(verdict: Verdict, statement?: string): string {
+  if (!statement || (verdict !== "YES" && verdict !== "NO")) return VERDICT_MESSAGES[verdict];
+  return `${verdict === "YES" ? "네, 사실입니다" : "아니요, 사실이 아닙니다"}: ${statement}.`;
+}
+
 /** 질문 기록 페이지 크기. 세션당 질문은 최대 QUESTION_LIMIT개. */
 export const QUESTION_PAGE_SIZE = 20;
 
