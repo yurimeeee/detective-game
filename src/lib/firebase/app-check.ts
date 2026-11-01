@@ -6,15 +6,16 @@ import { getClientApp } from "@/lib/firebase/client";
 
 let instance: Promise<AppCheck> | undefined;
 
-/** reCAPTCHA 키가 설정된 경우에만 App Check를 불러온다(ADR-024). 없으면 번들·요청에 영향이 없다. */
+/** reCAPTCHA 키가 설정된 경우에만 App Check를 불러온다(ADR-024, ADR-030). 없으면 번들·요청에 영향이 없다. */
 export async function getAppCheckToken(): Promise<string | null> {
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   if (!siteKey) return null;
-  instance ??= import("firebase/app-check").then(({ initializeAppCheck, ReCaptchaV3Provider }) =>
-    initializeAppCheck(getClientApp(), {
-      provider: new ReCaptchaV3Provider(siteKey),
-      isTokenAutoRefreshEnabled: true,
-    }),
+  instance ??= import("firebase/app-check").then(
+    ({ initializeAppCheck, ReCaptchaEnterpriseProvider }) =>
+      initializeAppCheck(getClientApp(), {
+        provider: new ReCaptchaEnterpriseProvider(siteKey),
+        isTokenAutoRefreshEnabled: true,
+      }),
   );
   try {
     const { getToken } = await import("firebase/app-check");

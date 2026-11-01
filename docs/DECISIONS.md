@@ -233,3 +233,8 @@ Record decisions as: date / context / options / decision / consequences / rollba
 - 실측(사건 6개, 판정 YES/NO 89건): 평서문 84건 표시, 5건은 질문에 없는 글자가 있어 고정 문구로 처리.
 - 판정 자체가 틀린 경우를 고치는 것은 아니다. 다만 모델이 "숨은 사람이 있었다"로 읽고 NO라고 한 경우처럼, 읽은 뜻이 드러나면 플레이어가 오해하지 않는다.
 
+## ADR-030 App Check 제공업체 변경 — Accepted (2026-11-01)
+- Firebase 콘솔에서 reCAPTCHA 클래식(v3) 등록이 지원 중단되어 Fraud Defense(옛 reCAPTCHA Enterprise)로 등록했다. 클라이언트를 `ReCaptchaEnterpriseProvider`로 바꾼다(ADR-024의 reCAPTCHA v3를 대체). 서버의 토큰 검증은 제공업체와 무관해 그대로다.
+- 사고 기록: v3 제공업체로 코드를 둔 채 `APP_CHECK_ENFORCE=true`가 배포되어, 토큰 교환이 "App not registered"(400)로 실패하고 게임 API가 모두 403이 됐다. 강제를 켜기 전에 실제 브라우저에서 토큰 발급을 확인해야 한다(`docs/RELEASE.md`).
+- 콘솔의 App Check "적용"은 쓰지 않는다. 이 앱은 로그인 후에 App Check를 불러오므로 Authentication에 적용하면 익명 로그인이 막힐 수 있고, Firestore는 서버가 Admin SDK로 접근한다. 보호는 서버의 `enforceAppCheck`가 맡는다.
+

@@ -17,7 +17,7 @@
 1. Firebase 프로젝트 2개(`<이름>-dev`, `<이름>-prod`). 익명 로그인 활성화, Firestore 생성, 서비스 계정 키 발급. 키 파일은 저장소에 두지 않는다.
 2. Anthropic API 키(프로젝트별 분리). 콘솔에서 월 지출 한도를 먼저 설정한다.
 3. Vercel 프로젝트(저장소 연결).
-4. 선택: reCAPTCHA v3 사이트 키와 Firebase App Check 등록.
+4. 선택: Fraud Defense(옛 reCAPTCHA Enterprise) 사이트 키와 Firebase App Check 등록(ADR-030).
 5. 사건 6개 이상 사람 검수. `validation.status`를 APPROVED로 바꾸는 것은 검수한 사람의 결정이다. `content/examples/case-001-draft.json`은 대상이 아니다.
 
 ## 2. 환경 변수
