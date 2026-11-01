@@ -40,7 +40,7 @@
     {
       "group": "driver",
       "polarity": "same",
-      "question": "대리만석이 손님을 죽였나요?",
+      "question": "대리기사가 손님을 죽였나요?",
       "expected": "NO",
       "factIds": [
         "F3"

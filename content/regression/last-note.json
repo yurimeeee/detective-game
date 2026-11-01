@@ -121,7 +121,7 @@
     {
       "group": "trim",
       "polarity": "same",
-      "question": "누가 종이 윗부분을 잘라 냈나요?",
+      "question": "누군가 종이 윗부분을 잘라 냈나요?",
       "expected": "YES",
       "factIds": [
         "F8"

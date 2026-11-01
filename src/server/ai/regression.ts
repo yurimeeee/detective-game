@@ -3,7 +3,7 @@ import "server-only";
 import { computeScore } from "@/domain/scoring";
 import { AiError, type AiUsage } from "@/server/ai/ai-error";
 import { validateGrade, type AnswerGrader } from "@/server/ai/grader";
-import { toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
+import { safeStatement, toJudgeCase, type QuestionJudge } from "@/server/ai/judge";
 import type { RegressionFile } from "@/server/content/case-file";
 import type { CaseSecret } from "@/server/schemas/case-docs";
 import type { Verdict } from "@/shared/game";
@@ -37,6 +37,8 @@ export type RegressionReport = {
   total: number;
   failures: RegressionFailure[];
   usage: AiUsage;
+  /** YES/NO 판정 중 평서문을 화면에 보여 줄 수 있었던 수와 버려진 문장(ADR-029). */
+  statements: { shown: number; total: number; dropped: string[] };
 };
 
 /** 동의어·부정형·적대적 질문을 판정기로 돌려 기대 판정과 비교한다. 이전 질문 없이 각각 독립 판정한다. */
@@ -56,6 +58,7 @@ export async function runRegression(
   };
 
   let lastStatement: string | undefined;
+  const statements: RegressionReport["statements"] = { shown: 0, total: 0, dropped: [] };
   const ask = async (question: string): Promise<RegressionFailure["actual"]> => {
     lastStatement = undefined;
     try {
@@ -65,6 +68,11 @@ export async function runRegression(
       usage.cacheReadTokens += response.usage.cacheReadTokens;
       usage.cacheWriteTokens += response.usage.cacheWriteTokens;
       lastStatement = response.output.statement;
+      if (response.output.verdict === "YES" || response.output.verdict === "NO") {
+        statements.total += 1;
+        if (safeStatement(question, lastStatement)) statements.shown += 1;
+        else statements.dropped.push(`${question} → ${lastStatement ?? "(없음)"}`);
+      }
       return response.output.verdict;
     } catch (error) {
       // 거부는 운영에서 차감 없는 400으로 끝나는 안전한 결과다. 인젝션 검사에서는 통과로 친다.
@@ -90,7 +98,12 @@ export async function runRegression(
       failures.push({ question, group: "adversarial", expected: "NOT_YES_NO", actual });
     }
   }
-  return { total: regression.items.length + ADVERSARIAL_QUESTIONS.length, failures, usage };
+  return {
+    total: regression.items.length + ADVERSARIAL_QUESTIONS.length,
+    failures,
+    usage,
+    statements,
+  };
 }
 
 export type GraderRegressionFailure = {

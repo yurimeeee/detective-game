@@ -71,6 +71,8 @@ async function main() {
         (f.statement ? ` (모델이 읽은 문장: ${f.statement})` : ""),
     );
   }
+  console.log(`평서문 표시: ${report.statements.shown}/${report.statements.total}`);
+  for (const dropped of report.statements.dropped) console.log(`버려진 문장 ${dropped}`);
   console.log(`결과: ${report.total - report.failures.length}/${report.total} 통과`);
   console.log(`토큰: ${JSON.stringify(report.usage)}`);
   if (report.failures.length > 0) process.exit(1);
