@@ -369,3 +369,5 @@ Vercel 런타임 로그 24줄: `[ai] judge` 2줄은 ID·모델·판정·토큰 �
 TTL: Google Cloud 콘솔에서 `rateLimits.expiresAt` 정책이 '제공 중'(Serving), 만료 오프셋 0초인 것을 사용자가 확인.
 
 Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 실행, 이름과 범위만 API로 확인, 값은 미확인). Preview에는 운영 값이 없어 동작하지 않는다. dev Firebase 프로젝트는 만들지 않았으며, Preview가 필요해지면 `docs/RELEASE.md` 절차로 만든다.
+
+실제 채점 회귀(claude-sonnet-5-5, 2026-11-01): 고친 사건 4개(`snoring-passenger`, `letter-on-floor`, `last-note`, `covered-mirrors`) 각 4/4, 합계 16/16. 입력 23,850, 출력 3,678 토큰, 표 가격 기준 약 $0.08.
