@@ -1,0 +1,312 @@
+{
+  "id": "extra-change",
+  "title": "천 원 더",
+  "intro": "시장 분식집 주인 미숙(63)은 30년 동안 계산을 틀린 적이 없기로 유명했다. 그런데 매일 아침 김밥 한 줄을 사 가는 덕수(79)에게만은 거스름돈을 늘 천 원 더 주었다. 덕수는 그날 점심 무렵이면 어김없이 천 원을 돌려주러 왔다. 그때마다 미숙은 같은 말을 했다. '이렇게 정직한 분을 그냥 보내면 제가 미안하죠.' 이 일은 2년 동안 이어졌고, 시장 사람들은 미숙이 왜 손해를 보는지 몰랐다. 사건의 진상은?",
+  "genre": "everyday",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "thumbnailUrl": "/case-images/extra-change.jpg",
+  "sortOrder": 90,
+  "contentVersion": 1,
+  "solution": "미숙은 일부러 천 원을 더 주었다. 아내를 잃고 혼자 사는 덕수는 형편이 어려워 김밥 한 줄로 하루를 버텼고, 2년 전 미숙이 밥을 그냥 드리겠다고 하자 동정받기 싫다며 발길을 끊을 뻔했다. 그래서 미숙은 꾀를 냈다. 정직한 덕수는 더 받은 돈을 반드시 돌려주러 올 것이고, 그러면 고마움의 보답이라는 명목으로 따뜻한 점심 한 상을 차려 줄 수 있었다. 덕수도 얼마 지나지 않아 미숙의 뜻을 알아챘지만 모르는 척하며 매일 천 원을 돌려주러 왔다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "미숙은 덕수에게 일부러 천 원을 더 주었다. 실수가 아니다."
+    },
+    {
+      "id": "F2",
+      "statement": "덕수는 아내를 잃고 혼자 살며 형편이 어렵다. 김밥 한 줄로 하루 끼니를 때우는 날이 많았다."
+    },
+    {
+      "id": "F3",
+      "statement": "2년 전 미숙이 밥을 그냥 드리겠다고 하자 덕수는 동정받기 싫다며 화를 내고 발길을 끊을 뻔했다. 덕수는 공짜 음식을 받지 않는다."
+    },
+    {
+      "id": "F4",
+      "statement": "덕수는 더 받은 돈을 반드시 돌려주는 정직한 사람이다. 미숙은 그것을 알고 있었다."
+    },
+    {
+      "id": "F5",
+      "statement": "덕수가 돈을 돌려주러 오면 미숙은 고마움의 보답이라며 따뜻한 점심 한 상을 차려 주었다. 미숙이 천 원을 더 준 목적은 이 점심을 먹이는 것이다."
+    },
+    {
+      "id": "F6",
+      "statement": "덕수가 돌려준 천 원은 그대로 미숙에게 돌아가므로 실제로 돈을 잃는 것은 아니다. 점심값만큼 미숙이 부담한다."
+    },
+    {
+      "id": "F7",
+      "statement": "덕수는 얼마 지나지 않아 미숙의 뜻을 알아챘다. 그러나 모르는 척하고 매일 돌려주러 왔다."
+    },
+    {
+      "id": "F8",
+      "statement": "미숙은 덕수의 뜻을 짐작했지만 두 사람은 그 이야기를 입 밖에 내지 않았다."
+    },
+    {
+      "id": "F9",
+      "statement": "두 사람은 가족도 친척도 연인도 아니다. 미숙이 덕수에게 빚을 졌거나 약점을 잡힌 일도 없다."
+    },
+    {
+      "id": "F10",
+      "statement": "이 일에 범죄나 사기는 없고, 누가 죽거나 다치지도 않았다. 미숙이 치매이거나 시력이 나쁜 것도 아니다."
+    },
+    {
+      "id": "F11",
+      "statement": "덕수는 거스름돈을 시험하거나 미숙을 감시하려고 온 것이 아니다."
+    },
+    {
+      "id": "F12",
+      "statement": "시장 사람들은 미숙의 뜻을 몰랐다."
+    },
+    {
+      "id": "F13",
+      "statement": "덕수의 예전 직업, 미숙의 가족, 점심 메뉴는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "미숙",
+      "description": "분식집 주인. 일부러 천 원을 더 준다."
+    },
+    {
+      "name": "덕수",
+      "description": "혼자 사는 노인. 공짜를 받지 않는 정직한 사람이다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2년 전",
+      "event": "미숙이 밥을 그냥 주려다 덕수가 화를 냄"
+    },
+    {
+      "time": "그 뒤 매일 아침",
+      "event": "미숙이 거스름돈을 천 원 더 줌"
+    },
+    {
+      "time": "그 뒤 매일 점심 무렵",
+      "event": "덕수가 돈을 돌려주러 오고 미숙이 점심을 차려 줌"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "미숙은 일부러 천 원을 더 주었다."
+    },
+    {
+      "id": "C2",
+      "description": "덕수는 형편이 어렵고 공짜 음식을 거절한다."
+    },
+    {
+      "id": "C3",
+      "description": "덕수가 돌아오면 미숙은 점심 한 상을 차려 준다."
+    },
+    {
+      "id": "C4",
+      "description": "덕수도 미숙의 뜻을 알면서 모르는 척한다."
+    }
+  ],
+  "hints": [
+    "미숙은 실수한 것이 아닙니다. 천 원을 더 주면 다음에 어떤 일이 벌어질까요?",
+    "덕수가 돌아왔을 때 미숙은 말만 건네지 않았습니다. 왜 돌아오게 만들어야 했을까요?",
+    "그냥 주면 받지 않는 사람도, 고맙다는 인사로 주는 것은 받을 수 있습니다."
+  ],
+  "qaExamples": [
+    {
+      "question": "미숙이 일부러 천 원을 더 주었나요?",
+      "verdict": "YES",
+      "rationale": "F1",
+      "clueId": "C1"
+    },
+    {
+      "question": "미숙이 계산을 실수했나요?",
+      "verdict": "NO",
+      "rationale": "F1",
+      "clueId": "C1"
+    },
+    {
+      "question": "미숙은 눈이 나쁜가요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "덕수는 가난한가요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C2"
+    },
+    {
+      "question": "덕수는 혼자 사나요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "덕수는 끼니를 잘 챙겨 먹나요?",
+      "verdict": "NO",
+      "rationale": "F2"
+    },
+    {
+      "question": "덕수가 공짜 밥을 받으려 하나요?",
+      "verdict": "NO",
+      "rationale": "F3",
+      "clueId": "C2"
+    },
+    {
+      "question": "미숙이 밥을 그냥 주려고 한 적이 있나요?",
+      "verdict": "YES",
+      "rationale": "F3"
+    },
+    {
+      "question": "덕수는 자존심이 강한가요?",
+      "verdict": "YES",
+      "rationale": "F3"
+    },
+    {
+      "question": "덕수가 돌아오게 하는 것이 목적인가요?",
+      "verdict": "YES",
+      "rationale": "F5"
+    },
+    {
+      "question": "덕수가 돌아오면 미숙이 뭔가 주나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "미숙이 점심을 차려 주나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "보답으로 밥을 주는 건가요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "덕수가 돈을 안 돌려준 날이 있나요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "미숙은 덕수가 돌려줄 것을 알았나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "천 원 자체를 주려던 건가요?",
+      "verdict": "NO",
+      "rationale": "F5"
+    },
+    {
+      "question": "덕수가 미숙의 뜻을 알고 있나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "덕수는 끝까지 아무것도 몰랐나요?",
+      "verdict": "NO",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "둘이 이 일을 터놓고 이야기했나요?",
+      "verdict": "NO",
+      "rationale": "F8"
+    },
+    {
+      "question": "둘은 가족인가요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "둘이 연인인가요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "미숙이 덕수에게 빚이 있나요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "범죄가 있나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "누가 죽나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "덕수가 미숙을 시험한 건가요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "시장 사람들은 이유를 알았나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "미숙은 왜 돈을 더 주나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 돈을 돌려줬나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "덕수는 예전에 군인이었나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "점심 메뉴가 국밥인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "분식집 간판은 빨간색인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "시장은 일요일에 쉬나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "미숙이 실수가 아니라 일부러 천 원을 더 주었다는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "형편이 어려운 덕수가 그냥 주는 음식은 받지 않는다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "돈을 돌려주러 온 덕수에게 보답이라는 명목으로 밥을 먹이려 했다는 점",
+      "points": 35,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "caseId": "extra-change",
+  "items": [
+    {
+      "group": "purpose",
+      "polarity": "base",
+      "question": "미숙은 일부러 돈을 더 주었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "purpose",
+      "polarity": "same",
+      "question": "거스름돈을 더 준 것은 의도한 일인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "purpose",
+      "polarity": "negated",
+      "question": "미숙이 거스름돈을 잘못 세었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "meal",
+      "polarity": "base",
+      "question": "돈을 돌려주러 오면 밥을 차려 주나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "meal",
+      "polarity": "same",
+      "question": "미숙은 덕수에게 점심을 대접하나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "meal",
+      "polarity": "negated",
+      "question": "덕수는 돈만 돌려주고 빈속으로 돌아가나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "pride",
+      "polarity": "base",
+      "question": "덕수는 공짜 음식을 거절하나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "pride",
+      "polarity": "same",
+      "question": "덕수는 동정받기를 싫어하나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "pride",
+      "polarity": "negated",
+      "question": "덕수는 공짜 밥을 기꺼이 받나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "knows",
+      "polarity": "base",
+      "question": "덕수는 미숙의 뜻을 알아챘나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "knows",
+      "polarity": "same",
+      "question": "덕수는 알면서 모르는 척했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "knows",
+      "polarity": "negated",
+      "question": "덕수는 미숙의 의도를 끝내 몰랐나요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "family",
+      "polarity": "base",
+      "question": "미숙과 덕수는 친척인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "family",
+      "polarity": "same",
+      "question": "두 사람은 가족 관계인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "family",
+      "polarity": "negated",
+      "question": "두 사람은 가족이 아닌가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    }
+  ]
+}

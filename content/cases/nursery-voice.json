@@ -1,0 +1,336 @@
+{
+  "id": "nursery-voice",
+  "title": "아기방의 목소리",
+  "intro": "지훈과 아영 부부는 석 달 전 오래된 빌라 3층으로 이사 오면서 중고 베이비 모니터를 샀다. 그 뒤로 새벽 3시쯤이면 모니터 스피커에서 여자 목소리가 들렸다. '이모, 약 드세요. 조금만 더 참으면 돼요.' 아기 방에는 잠든 아기 말고 아무도 없었다. 집주인은 전에 살던 노인이 그 방에서 세상을 떠났다고 했다. 어느 새벽 목소리는 '이제 다 끝났어요'라고 말했고, 그 뒤로 다시 들리지 않았다. 그날 오후 부부는 어떤 소식을 듣고 경찰에 전화했다. 사건의 진상은?",
+  "genre": "horror",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "thumbnailUrl": "/case-images/nursery-voice.jpg",
+  "sortOrder": 100,
+  "contentVersion": 1,
+  "solution": "목소리는 귀신이 아니라 같은 빌라 2층의 미연(46)이었다. 미연은 함께 사는 이모 옥자(84)를 돌보며 재산을 물려받기로 유언을 받아 낸 뒤, 처방받은 수면제의 양을 조금씩 늘려 새벽마다 먹였다. 밤에 옥자의 방을 살피려고 구형 아날로그 베이비 모니터를 쓰고 있었는데, 부부가 산 중고 모니터가 같은 주파수를 써서 아래층 소리가 부부의 수신기로 들어왔다. 옥자가 숨진 날 오후 부부는 2층 할머니가 밤사이 돌아가셨다는 말을 듣고, 계단에서 듣던 미연의 목소리와 '이모'라는 말을 떠올렸다. 부부는 휴대폰으로 녹음해 둔 목소리를 경찰에 냈고, 부검에서 약물 과다가 드러났다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "목소리의 주인은 같은 빌라 2층의 미연(46)이다. 귀신이나 초자연적인 일은 없다. 전에 살던 노인의 죽음은 이 사건과 무관하다."
+    },
+    {
+      "id": "F2",
+      "statement": "미연은 2층에서 이모 옥자(84)와 함께 살며 옥자를 돌보았다."
+    },
+    {
+      "id": "F3",
+      "statement": "미연은 옥자의 재산을 물려받기로 유언을 받아 냈다."
+    },
+    {
+      "id": "F4",
+      "statement": "미연은 옥자가 처방받은 수면제의 양을 조금씩 늘려 새벽 3시쯤 먹였다. 옥자는 그 약 때문에 숨졌다. 미연이 혼자 한 일이고 옥자는 약의 양을 몰랐다."
+    },
+    {
+      "id": "F5",
+      "statement": "미연은 밤에 옥자의 방을 살피려고 구형 아날로그 베이비 모니터를 썼다. 옥자의 방에 송신기를 두고 수신기는 자기 곁에 두었다."
+    },
+    {
+      "id": "F6",
+      "statement": "부부가 산 중고 모니터도 같은 종류의 아날로그 방식이고 같은 주파수를 썼다. 그래서 2층 송신기의 소리가 부부의 수신기로 들어왔다. 아기 방에 스피커나 다른 장치가 숨겨져 있지 않았다."
+    },
+    {
+      "id": "F7",
+      "statement": "미연은 부부가 듣고 있는 줄 몰랐다. 수신기에 가끔 아기 소리가 섞였지만 이웃집 소리로 여겼다."
+    },
+    {
+      "id": "F8",
+      "statement": "미연이 '이제 다 끝났어요'라고 말한 새벽에 옥자가 숨졌다."
+    },
+    {
+      "id": "F9",
+      "statement": "그날 오후 부부는 2층 할머니가 밤사이 돌아가셨다는 말을 들었다. 아영은 계단에서 인사하던 미연의 목소리를 떠올렸고, 미연이 옥자를 이모라고 부른다는 것도 알고 있었다."
+    },
+    {
+      "id": "F10",
+      "statement": "부부는 전부터 목소리를 휴대폰으로 녹음해 두었고 그 녹음을 경찰에 냈다. 전에는 귀신이나 라디오 혼신으로 여겨 신고하지 않았다."
+    },
+    {
+      "id": "F11",
+      "statement": "경찰의 요청으로 한 부검에서 수면제 과다가 드러났고 미연은 구속되었다."
+    },
+    {
+      "id": "F12",
+      "statement": "부부와 집주인은 범행과 무관하다. 옥자의 다른 가족은 정해져 있지 않다."
+    },
+    {
+      "id": "F13",
+      "statement": "모니터의 제조사와 정확한 주파수, 옥자의 재산 규모는 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "지훈",
+      "description": "3층에 사는 남편."
+    },
+    {
+      "name": "아영",
+      "description": "3층에 사는 아내. 미연의 목소리를 알아차렸다."
+    },
+    {
+      "name": "미연",
+      "description": "옥자의 조카. 약으로 옥자를 죽였다."
+    },
+    {
+      "name": "옥자",
+      "description": "2층에 사는 피해자."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "석 달 전",
+      "event": "부부가 이사 오며 중고 모니터를 삼"
+    },
+    {
+      "time": "그 뒤 새벽 3시쯤",
+      "event": "미연이 옥자에게 약을 먹이는 소리가 수신기로 들림"
+    },
+    {
+      "time": "마지막 새벽",
+      "event": "옥자가 숨지고 미연이 '이제 다 끝났어요'라고 말함"
+    },
+    {
+      "time": "그날 오후",
+      "event": "부부가 2층 할머니 소식을 듣고 경찰에 신고"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "목소리는 다른 방에 있는 무선 송신기의 소리였다."
+    },
+    {
+      "id": "C2",
+      "description": "부부의 중고 모니터와 2층의 모니터는 같은 주파수를 썼다."
+    },
+    {
+      "id": "C3",
+      "description": "2층에는 이모를 돌보는 조카 미연이 있었다."
+    },
+    {
+      "id": "C4",
+      "description": "미연은 재산을 물려받기로 유언을 받아 냈다."
+    },
+    {
+      "id": "C5",
+      "description": "그날 오후 부부가 들은 소식은 2층 할머니의 죽음이었다."
+    }
+  ],
+  "hints": [
+    "아기 방에는 아무도 없었습니다. 그렇다면 모니터의 수신기는 어디의 소리를 들려주고 있었을까요?",
+    "오래된 무선 기기는 가까이 있는 같은 종류의 기기와 신호가 섞이기도 합니다. 이 빌라에 또 누가 그런 기기를 쓸까요?",
+    "목소리는 누군가를 '이모'라고 불렀고 약을 권했습니다. '다 끝났다'는 말 뒤에 이 건물에서 무슨 일이 있었을까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "귀신의 목소리인가요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "전에 살던 노인과 관련이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "목소리의 주인은 살아 있는 사람인가요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "같은 건물에 사는 사람의 목소리인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F2",
+      "clueId": "C3"
+    },
+    {
+      "question": "아기 방에 스피커가 숨겨져 있나요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "소리는 다른 집에서 온 건가요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "전파가 섞인 건가요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "부부의 모니터와 같은 주파수를 쓰는 기기가 있었나요?",
+      "verdict": "YES",
+      "rationale": "F5, F6",
+      "clueId": "C2"
+    },
+    {
+      "question": "다른 집에도 베이비 모니터가 있었나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "그 모니터는 아기를 보려고 쓴 건가요?",
+      "verdict": "NO",
+      "rationale": "F5"
+    },
+    {
+      "question": "'이모'는 미연의 이모인가요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C3"
+    },
+    {
+      "question": "옥자는 2층에 사나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C3"
+    },
+    {
+      "question": "미연이 옥자를 돌보았나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C3"
+    },
+    {
+      "question": "미연이 옥자를 죽였나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "약 때문에 옥자가 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "옥자가 약의 양을 알고 있었나요?",
+      "verdict": "NO",
+      "rationale": "F4"
+    },
+    {
+      "question": "옥자가 자연사했나요?",
+      "verdict": "NO",
+      "rationale": "F4, F11"
+    },
+    {
+      "question": "돈 때문에 그랬나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C4"
+    },
+    {
+      "question": "미연이 유언을 받아 냈나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C4"
+    },
+    {
+      "question": "미연은 부부가 듣는 줄 알았나요?",
+      "verdict": "NO",
+      "rationale": "F7"
+    },
+    {
+      "question": "부부가 미연을 도왔나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "집주인이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "부부가 들은 소식은 2층 할머니의 죽음인가요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C5"
+    },
+    {
+      "question": "'다 끝났다'는 말은 옥자가 숨진 것을 뜻하나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C5"
+    },
+    {
+      "question": "아영이 목소리를 알아차렸나요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "부부가 목소리를 녹음했나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "부검으로 약물이 드러났나요?",
+      "verdict": "YES",
+      "rationale": "F11"
+    },
+    {
+      "question": "부부는 왜 경찰에 전화했나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 약을 먹었나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "옥자의 재산은 10억 원이 넘나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "옥자에게 다른 자식이 있나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "빌라에 엘리베이터가 있나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "아기는 남자아이인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "목소리가 귀신이 아니라 아래층 모니터의 신호가 수신기로 잡힌 것이라는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "조카(미연)가 이모에게 약을 많이 먹여 죽였다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "아래층 노인의 죽음을 듣고 부부가 목소리의 뜻을 깨달아 신고했다는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}

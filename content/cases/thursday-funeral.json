@@ -1,0 +1,338 @@
+{
+  "id": "thursday-funeral",
+  "title": "발인은 목요일",
+  "intro": "동혁(44)이 실종된 지 석 달이 지난 어느 화요일, 동혁의 고등학교 친구 다섯 명에게 같은 문자가 왔다. '동혁이 세상을 떠났습니다. 발인은 목요일입니다.' 보낸 사람은 동혁의 누나 혜진이었다. 친구 넷은 곧바로 혜진에게 전화해 어떻게 된 일이냐고 물었다. 성준(45)은 전화하지 않았다. 그날 밤 성준은 장례식장이 아니라 차로 세 시간 떨어진 강원도 인제의 야산으로 갔고, 그곳에서 체포되었다. 장례식은 처음부터 없었다. 사건의 진상은?",
+  "genre": "crime",
+  "difficulty": "medium",
+  "estimatedMinutes": 15,
+  "thumbnailUrl": "/case-images/thursday-funeral.jpg",
+  "sortOrder": 120,
+  "contentVersion": 1,
+  "solution": "성준이 동혁을 죽였다. 동혁에게 투자금 1억 원을 빌리고 갚지 못하던 성준은 석 달 전 돈 문제로 다투다 동혁을 죽이고 인제의 야산에 묻었다. 경찰은 마지막으로 통화한 성준을 의심했지만 시신도 증거도 없었다. 그래서 누나 혜진은 경찰과 상의해 친구 다섯 명에게 가짜 부고를 보내고 경찰은 성준을 뒤따랐다. 혜진은 동혁이 어디 있는지 몰랐다. 시신이 발견되었다고 믿은 성준은 묻은 자리를 확인하려고 그날 밤 삽을 들고 야산으로 갔고, 그 자리에서 체포되었으며 경찰은 그곳에서 동혁의 시신을 찾았다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "성준이 동혁을 죽였다. 혼자 한 일이다."
+    },
+    {
+      "id": "F2",
+      "statement": "성준은 동혁에게 투자금 명목으로 1억 원을 빌렸다가 갚지 못했다. 석 달 전 돈 문제로 다투다 동혁을 죽였다."
+    },
+    {
+      "id": "F3",
+      "statement": "성준은 동혁의 시신을 강원도 인제의 야산에 묻었다. 그 자리는 성준만 알았다."
+    },
+    {
+      "id": "F4",
+      "statement": "그 부고는 가짜였다. 혜진이 문자를 보낼 때 시신은 발견되지 않았고 장례 준비도 없었다."
+    },
+    {
+      "id": "F5",
+      "statement": "혜진은 경찰과 상의해 부고를 보냈다. 동혁이 죽었는지 어디 있는지는 몰랐다. 범인을 드러내기 위한 덫이었다."
+    },
+    {
+      "id": "F6",
+      "statement": "경찰은 동혁과 마지막으로 통화한 성준을 의심했지만 시신도 증거도 없었다. 경찰은 문자를 보낸 날 성준을 뒤따랐다."
+    },
+    {
+      "id": "F7",
+      "statement": "성준은 부고를 보고 시신이 발견되었다고 믿었다. 놀란 나머지 혜진에게 전화하지 않았다."
+    },
+    {
+      "id": "F8",
+      "statement": "성준은 묻은 자리를 확인하려고 그날 밤 삽을 들고 야산으로 갔다. 그 자리에서 땅을 파려다 체포되었다."
+    },
+    {
+      "id": "F9",
+      "statement": "경찰은 그 자리에서 동혁의 시신을 찾았다."
+    },
+    {
+      "id": "F10",
+      "statement": "친구 넷은 범행과 무관하다. 그들은 동혁의 소식에 놀라 어떻게 된 일인지 물은 것이다. 그들은 부고가 가짜인 줄 몰랐다."
+    },
+    {
+      "id": "F11",
+      "statement": "동혁은 실제로 죽었고, 살아 돌아오지 않았다. 실종을 꾸민 것이 아니며 자살도 아니다."
+    },
+    {
+      "id": "F12",
+      "statement": "혜진은 범행과 무관하고 동혁의 보험금이나 재산을 노리지 않았다."
+    },
+    {
+      "id": "F13",
+      "statement": "귀신이나 초자연적인 일은 없다."
+    },
+    {
+      "id": "F14",
+      "statement": "살해 방법, 투자 내용, 성준의 직업, 동혁의 다른 가족은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "동혁",
+      "description": "석 달 전 실종된 피해자."
+    },
+    {
+      "name": "혜진",
+      "description": "동혁의 누나. 경찰과 상의해 가짜 부고를 보냈다."
+    },
+    {
+      "name": "성준",
+      "description": "동혁의 고등학교 친구. 빚 때문에 동혁을 죽였다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "석 달 전",
+      "event": "성준이 동혁을 죽이고 인제의 야산에 묻음"
+    },
+    {
+      "time": "화요일 낮",
+      "event": "혜진이 경찰과 상의해 친구 다섯 명에게 부고를 보냄"
+    },
+    {
+      "time": "화요일 밤",
+      "event": "성준이 삽을 들고 야산으로 감. 뒤따른 경찰이 체포"
+    },
+    {
+      "time": "체포 뒤",
+      "event": "경찰이 그 자리에서 시신을 찾음"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "부고는 가짜였고 시신은 발견되지 않은 상태였다."
+    },
+    {
+      "id": "C2",
+      "description": "혜진은 경찰과 상의해 문자를 보냈다."
+    },
+    {
+      "id": "C3",
+      "description": "성준은 시신이 발견되었다고 믿었다."
+    },
+    {
+      "id": "C4",
+      "description": "성준은 삽을 들고 시신을 묻은 자리로 갔다."
+    },
+    {
+      "id": "C5",
+      "description": "성준은 동혁에게 1억 원을 빌리고 갚지 못했다."
+    }
+  ],
+  "hints": [
+    "이 문자에 다르게 반응한 사람은 한 명뿐입니다. 왜 그 사람만 어떻게 된 일이냐고 묻지 않았을까요?",
+    "장례식은 처음부터 없었습니다. 그렇다면 혜진은 왜 그런 문자를 보냈을까요?",
+    "사람이 숨겨 둔 것이 들켰다고 생각하면 어디로 가서 확인할까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "성준이 동혁을 죽였나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "돈 문제인가요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C5"
+    },
+    {
+      "question": "성준이 동혁에게 빚을 졌나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C5"
+    },
+    {
+      "question": "시신이 그 야산에 묻혀 있었나요?",
+      "verdict": "YES",
+      "rationale": "F3, F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "성준이 시신을 묻었나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C4"
+    },
+    {
+      "question": "부고는 가짜인가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "문자를 보낼 때 시신이 발견된 상태였나요?",
+      "verdict": "NO",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "장례 준비가 있었나요?",
+      "verdict": "NO",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "혜진이 일부러 거짓 부고를 보냈나요?",
+      "verdict": "YES",
+      "rationale": "F4, F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "경찰도 그 문자를 알고 있었나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "그 문자는 범인을 잡으려는 함정인가요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "혜진은 시신이 어디 있는지 알았나요?",
+      "verdict": "NO",
+      "rationale": "F5"
+    },
+    {
+      "question": "경찰이 성준을 의심했나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "경찰이 성준을 미행했나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "성준은 시신이 발견된 줄 알았나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C3"
+    },
+    {
+      "question": "성준은 부고가 가짜인 줄 알았나요?",
+      "verdict": "NO",
+      "rationale": "F7",
+      "clueId": "C3"
+    },
+    {
+      "question": "성준이 삽을 가져갔나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C4"
+    },
+    {
+      "question": "성준이 묻은 자리를 확인하러 갔나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C4"
+    },
+    {
+      "question": "성준이 도망가려고 인제로 갔나요?",
+      "verdict": "NO",
+      "rationale": "F8"
+    },
+    {
+      "question": "경찰이 시신을 찾았나요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "나머지 친구 넷 중에 공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "친구들은 부고가 가짜인 줄 알았나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "동혁이 살아 있나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "동혁이 스스로 잠적했나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "혜진이 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "혜진이 보험금을 노렸나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "성준은 왜 전화하지 않았나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 문자를 보냈나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "동혁은 흉기에 찔려 죽었나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "성준은 회사를 운영하나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "고등학교는 어느 지역에 있나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "성준의 차는 검은색인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "성준이 동혁을 죽여 인제의 야산에 묻었다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "부고가 혜진이 경찰과 함께 범인을 잡으려고 보낸 가짜 문자라는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "시신이 발견된 줄 안 성준이 묻은 자리를 확인하러 갔다가 잡혔다는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}
