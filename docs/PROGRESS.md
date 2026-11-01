@@ -371,3 +371,6 @@ TTL: Google Cloud 콘솔에서 `rateLimits.expiresAt` 정책이 '제공 중'(Ser
 Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 실행, 이름과 범위만 API로 확인, 값은 미확인). Preview에는 운영 값이 없어 동작하지 않는다. dev Firebase 프로젝트는 만들지 않았으며, Preview가 필요해지면 `docs/RELEASE.md` 절차로 만든다.
 
 실제 채점 회귀(claude-sonnet-5-5, 2026-11-01): 고친 사건 4개(`snoring-passenger`, `letter-on-floor`, `last-note`, `covered-mirrors`) 각 4/4, 합계 16/16. 입력 23,850, 출력 3,678 토큰, 표 가격 기준 약 $0.08.
+
+## 사건 추가: 끊지 마세요 (2026-11-01, DRAFT)
+`keep-the-line`「끊지 마세요」(범죄·보통, 사실 15, 질문 예제 37, 회귀 15)를 추가했다. 보이스피싱범이 끊지 말라고 한 전화로 살인을 듣고 자수하는 이야기다. 작성자 자체 검토만 거쳤다(`content/reviews/keep-the-line.md`). 이미지는 Claude가 그린 임시 그림이다. 공개 사건 수 6개는 그대로이고 운영 시드는 하지 않았다. **사람 승인, 이미지 교체, 실제 모델 회귀, 실제 플레이 미실행.**
