@@ -388,3 +388,4 @@ Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 �
 
 ## 사건 4개 승인 (2026-11-02)
 사용자 yurimeeee가 대화에서 `keep-the-line`, `ten-oclock-sweep`, `one-minute-hands`, `thursday-funeral`을 일괄 승인했고(`reviewedBy: yurimeeee`) `validation.status`를 APPROVED로 기록했다. 항목별 체크리스트 기록은 없다. 승인은 파일 상태일 뿐이며 어떤 환경에도 시드하지 않았다. 이미지는 아직 Claude가 그린 임시 그림이다. **실제 모델 회귀, 실제 플레이, 운영 시드 미실행.**
+- 2026-11-02: 승인 직후 사용자가 "현실성 떨어지고 개연성 없다"고 해 4개를 모두 폐기했다(승인 철회, 시드 전이라 운영 영향 없음). 원인은 트릭을 먼저 정하고 생기는 구멍을 "몰랐다", "확인하지 않았다" 같은 사실 추가로 막은 것이다(CASE-REVIEWER 10번 위반). 파일은 git 기록(`a97f86d`)에 있다.
