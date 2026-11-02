@@ -1,0 +1,335 @@
+{
+  "id": "fed-cat",
+  "title": "굶지 않은 고양이",
+  "intro": "혼자 사는 프리랜서 번역가 미정(39)이 거실에서 숨진 채 발견되었다. 연락이 닿지 않아 찾아온 언니가 발견했을 때 미정은 숨진 지 닷새쯤 지나 있었고, 거실 탁자 모서리에 머리를 부딪친 상처가 있었다. 그런데 미정이 키우던 고양이는 굶은 기색 없이 멀쩡했고, 물그릇에는 깨끗한 물이 담겨 있었다. 미정의 집에는 자동 급식기도 자동 급수기도 없었다. 이 이야기를 들은 경찰은 단순한 사고로 보지 않았다. 사건의 진상은?",
+  "genre": "mystery",
+  "difficulty": "medium",
+  "estimatedMinutes": 15,
+  "thumbnailUrl": "/case-images/fed-cat.jpg",
+  "sortOrder": 90,
+  "contentVersion": 1,
+  "solution": "미정을 죽게 한 사람은 전남편 태호다. 위자료 문제로 찾아온 태호는 다투다 미정을 밀었고, 미정은 탁자 모서리에 머리를 부딪쳐 숨졌다. 태호는 신고하지 않고 달아났다. 그런데 그 고양이는 원래 태호가 기르다 이혼하며 미정에게 맡긴 고양이였다. 고양이를 데려가면 누군가 다녀간 것이 드러날까 봐 데려가지 못한 태호는, 고양이가 굶어 죽을까 봐 바뀌지 않은 비밀번호로 두 번 몰래 들어와 사료와 물을 주었다. 미정이 죽은 뒤에도 누군가 드나들며 고양이를 돌보았으면서 신고는 하지 않았다는 것이 경찰이 사고로 보지 않은 이유였고, 도어락 기록과 아파트 CCTV가 태호를 가리켰다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "미정을 죽게 한 사람은 전남편 태호(42)다. 혼자 한 일이다."
+    },
+    {
+      "id": "F2",
+      "statement": "태호는 위자료 문제로 미정의 집에 찾아갔다가 다투던 중 미정을 밀었다. 미정은 탁자 모서리에 머리를 부딪쳐 숨졌다. 미리 계획한 일은 아니다."
+    },
+    {
+      "id": "F3",
+      "statement": "태호는 미정이 숨진 것을 알고도 신고하지 않고 달아났다."
+    },
+    {
+      "id": "F4",
+      "statement": "고양이는 원래 태호가 기르던 고양이로, 이혼할 때 미정이 맡았다. 태호는 이혼 뒤에도 가끔 고양이를 보러 왔고 미정은 현관 비밀번호를 바꾸지 않았다."
+    },
+    {
+      "id": "F5",
+      "statement": "태호는 고양이가 굶어 죽을까 봐 미정이 숨진 뒤 두 번 몰래 들어와 사료와 물을 주었다."
+    },
+    {
+      "id": "F6",
+      "statement": "태호는 고양이를 데려가면 고양이가 없어진 것 때문에 누군가 다녀갔다는 것이 드러날까 봐 데려가지 않았다."
+    },
+    {
+      "id": "F7",
+      "statement": "미정이 숨진 뒤에도 누군가 들어와 고양이를 돌보았는데 그 사람은 미정이 죽은 것을 보고도 신고하지 않았다. 그래서 경찰은 단순한 사고로 보지 않았다."
+    },
+    {
+      "id": "F8",
+      "statement": "미정의 도어락은 휴대폰 앱과 연결된 제품이라, 미정이 숨진 뒤 비밀번호로 문이 열린 기록이 두 번 남아 있었다. 아파트 CCTV에도 태호가 찍혀 있었다."
+    },
+    {
+      "id": "F9",
+      "statement": "태호는 체포된 뒤 자백했다."
+    },
+    {
+      "id": "F10",
+      "statement": "언니는 범행과 무관하다. 언니는 발견한 날 처음 그 집에 왔다. 언니는 고양이에게 밥을 주지 않았다."
+    },
+    {
+      "id": "F11",
+      "statement": "미정은 자살하지 않았고 혼자 미끄러져 넘어진 것도 아니다. 고양이가 미정을 넘어지게 한 것도 아니다."
+    },
+    {
+      "id": "F12",
+      "statement": "귀신이나 초자연적인 일은 없다."
+    },
+    {
+      "id": "F13",
+      "statement": "고양이의 이름과 품종, 위자료 액수, 태호의 직업은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "미정",
+      "description": "피해자. 혼자 사는 번역가."
+    },
+    {
+      "name": "태호",
+      "description": "미정의 전남편. 고양이의 원래 주인."
+    },
+    {
+      "name": "언니",
+      "description": "미정을 발견했다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "첫째 날",
+      "event": "태호가 다투다 미정을 밀어 숨지게 하고 달아남"
+    },
+    {
+      "time": "그 뒤 닷새 사이",
+      "event": "태호가 두 번 몰래 들어와 고양이에게 밥과 물을 줌"
+    },
+    {
+      "time": "다섯째 날쯤",
+      "event": "언니가 미정을 발견함"
+    },
+    {
+      "time": "그 뒤",
+      "event": "도어락 기록과 CCTV로 태호가 드러나 자백함"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "미정이 숨진 뒤에도 누군가 고양이에게 밥과 물을 주었다."
+    },
+    {
+      "id": "C2",
+      "description": "밥을 준 사람은 미정의 죽음을 보고도 신고하지 않았다."
+    },
+    {
+      "id": "C3",
+      "description": "고양이는 원래 전남편 태호의 고양이였다."
+    },
+    {
+      "id": "C4",
+      "description": "태호는 현관 비밀번호를 알고 있었다."
+    },
+    {
+      "id": "C5",
+      "description": "도어락에 미정이 숨진 뒤 문이 열린 기록이 남았다."
+    }
+  ],
+  "hints": [
+    "자동 급식기가 없는데 고양이는 닷새 동안 누구에게서 밥을 받았을까요?",
+    "그 사람은 집에 들어와 미정을 보았을 텐데도 신고하지 않았습니다. 왜 신고할 수 없었을까요?",
+    "그 사람은 고양이를 굶길 수 없었습니다. 이 고양이와 각별한 사람은 누구였을까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "미정의 죽음이 사고인가요?",
+      "verdict": "NO",
+      "rationale": "F1, F11"
+    },
+    {
+      "question": "누군가 미정을 죽게 했나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "태호가 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "다투다 밀친 건가요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "계획 살인인가요?",
+      "verdict": "NO",
+      "rationale": "F2"
+    },
+    {
+      "question": "범인이 신고했나요?",
+      "verdict": "NO",
+      "rationale": "F3"
+    },
+    {
+      "question": "미정이 죽은 뒤에 누군가 집에 들어왔나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C1"
+    },
+    {
+      "question": "누군가 고양이에게 밥을 주었나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C1"
+    },
+    {
+      "question": "고양이에게 밥을 준 사람이 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F5",
+      "clueId": "C1"
+    },
+    {
+      "question": "밥을 준 사람이 시신을 보았나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C2"
+    },
+    {
+      "question": "밥을 준 사람이 신고했나요?",
+      "verdict": "NO",
+      "rationale": "F7",
+      "clueId": "C2"
+    },
+    {
+      "question": "고양이는 원래 태호의 고양이인가요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C3"
+    },
+    {
+      "question": "태호는 고양이를 아꼈나요?",
+      "verdict": "YES",
+      "rationale": "F4, F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "태호는 집 비밀번호를 알았나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C4"
+    },
+    {
+      "question": "미정이 비밀번호를 바꿨나요?",
+      "verdict": "NO",
+      "rationale": "F4",
+      "clueId": "C4"
+    },
+    {
+      "question": "태호가 고양이를 데려갔나요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "들킬까 봐 고양이를 두고 갔나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "태호는 두 번 다녀갔나요?",
+      "verdict": "YES",
+      "rationale": "F5"
+    },
+    {
+      "question": "도어락에 기록이 남았나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C5"
+    },
+    {
+      "question": "CCTV에 태호가 찍혔나요?",
+      "verdict": "YES",
+      "rationale": "F8"
+    },
+    {
+      "question": "태호가 자백했나요?",
+      "verdict": "YES",
+      "rationale": "F9"
+    },
+    {
+      "question": "언니가 고양이에게 밥을 주었나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "언니가 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "미정이 자살했나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "고양이 때문에 미정이 넘어졌나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "위자료 문제로 다퉜나요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "귀신이 고양이를 돌봤나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "경찰은 왜 사고로 보지 않았나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 밥을 주었나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "고양이는 코리안 숏헤어인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "태호는 회사원인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "미정이 번역하던 책은 소설인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "거실 소파는 갈색인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "미정이 숨진 뒤에도 누군가 몰래 드나들며 고양이에게 밥과 물을 주었다는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "그 사람이 고양이의 원래 주인인 전남편 태호라는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "태호가 다투다 미정을 밀어 숨지게 하고 신고하지 않은 채 달아났다는 점",
+      "points": 40,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}
