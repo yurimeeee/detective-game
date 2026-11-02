@@ -1,0 +1,141 @@
+{
+  "caseId": "neighbor-dog",
+  "items": [
+    {
+      "group": "arson",
+      "polarity": "base",
+      "question": "상철이 일부러 불을 냈나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "arson",
+      "polarity": "same",
+      "question": "집주인이 직접 집에 불을 붙였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "arson",
+      "polarity": "negated",
+      "question": "그 불은 사고로 난 건가요?",
+      "expected": "NO",
+      "factIds": [
+        "F1",
+        "F8"
+      ]
+    },
+    {
+      "group": "dog",
+      "polarity": "base",
+      "question": "상철은 개를 살리려고 옆집에 맡겼나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "dog",
+      "polarity": "same",
+      "question": "보리를 불에서 지키려고 미리 피신시켰나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "dog",
+      "polarity": "negated",
+      "question": "보리를 맡긴 것은 화재와 아무 관계가 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "boiler",
+      "polarity": "base",
+      "question": "보일러 고장은 거짓말인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "boiler",
+      "polarity": "same",
+      "question": "보일러가 고장 났다는 건 핑계였나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "boiler",
+      "polarity": "negated",
+      "question": "그날 보일러가 정말 고장 났나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "alibi",
+      "polarity": "base",
+      "question": "상철은 새벽에 찜질방을 나갔나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "alibi",
+      "polarity": "same",
+      "question": "상철이 몰래 찜질방을 빠져나왔나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "alibi",
+      "polarity": "negated",
+      "question": "상철은 밤새 찜질방 안에만 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "harm",
+      "polarity": "base",
+      "question": "상철은 사람을 해치려 했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "group": "harm",
+      "polarity": "same",
+      "question": "누군가를 죽이려고 불을 냈나요?",
+      "expected": "NO",
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "group": "harm",
+      "polarity": "negated",
+      "question": "상철은 아무도 다치게 할 생각이 없었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F10"
+      ]
+    }
+  ]
+}

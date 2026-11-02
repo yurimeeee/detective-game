@@ -1,0 +1,143 @@
+{
+  "caseId": "clear-water",
+  "items": [
+    {
+      "group": "place",
+      "polarity": "base",
+      "question": "수아는 저수지 물에 빠져 죽었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "place",
+      "polarity": "same",
+      "question": "수아가 숨진 곳이 그 저수지인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "group": "place",
+      "polarity": "negated",
+      "question": "수아는 저수지가 아닌 곳에서 숨졌나요?",
+      "expected": "YES",
+      "factIds": [
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "group": "bath",
+      "polarity": "base",
+      "question": "수아는 집 욕조에서 숨졌나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "bath",
+      "polarity": "same",
+      "question": "수아가 숨진 물은 욕조의 수돗물인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "bath",
+      "polarity": "negated",
+      "question": "욕조는 이 사건과 관계가 없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "group": "moved",
+      "polarity": "base",
+      "question": "동훈이 시신을 저수지로 옮겼나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "moved",
+      "polarity": "same",
+      "question": "남편이 죽은 아내를 저수지에 버렸나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "moved",
+      "polarity": "negated",
+      "question": "수아는 스스로 저수지까지 걸어갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "diatom",
+      "polarity": "base",
+      "question": "수아의 장기에서 규조류가 나왔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "diatom",
+      "polarity": "same",
+      "question": "몸속에서 저수지 플랑크톤이 검출됐나요?",
+      "expected": "NO",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "diatom",
+      "polarity": "negated",
+      "question": "수아의 몸에는 규조류가 없었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "남편이 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "동훈이 아내를 살해했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "동훈은 수아의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    }
+  ]
+}

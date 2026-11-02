@@ -1,0 +1,326 @@
+{
+  "id": "event-folder",
+  "title": "텅 빈 상시 녹화",
+  "intro": "회사원 현수(35)는 중고 직거래로 흰색 SUV를 샀다. 시세보다 300만 원 싼 차였고, 판매자 정우(41)는 '사고 한 번 없던 차'라고 했다. 차를 받은 다음 날 현수는 전 주인의 영상을 지우고 자기가 쓰려고 블랙박스 메모리카드를 컴퓨터에 꽂았다. '상시 녹화' 폴더는 텅 비어 있었다. 그날 밤 현수는 메모리카드를 들고 경찰서에 갔다. 사건의 진상은?",
+  "genre": "crime",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "thumbnailUrl": "/case-images/event-folder.jpg",
+  "sortOrder": 70,
+  "contentVersion": 1,
+  "solution": "정우는 2주 전 밤 회식 뒤 술을 마신 채 국도를 달리다 길을 건너던 노인 순택을 치고 그대로 달아났다. 순택은 숨졌다. 경찰은 근처 CCTV로 흰색 SUV라는 것만 알아내 목격자를 찾는 현수막을 걸어 둔 상태였다. 겁이 난 정우는 깨진 전조등을 직접 갈고, 차를 서둘러 없애려고 시세보다 싸게 내놓았으며, 팔기 전에 블랙박스의 상시 녹화 영상을 모두 지웠다. 그러나 그 블랙박스는 충격을 감지한 영상을 '이벤트' 폴더에 따로 저장했고, 정우는 그것을 몰랐다. 이벤트 영상은 상시 녹화처럼 금방 덮어쓰이지 않아 사고 순간이 그대로 남아 있었다. 현수는 그 영상의 날짜와 장소가 출퇴근길에 본 현수막과 같다는 것을 알아보았다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "정우가 2주 전 밤 11시쯤 국도에서 길을 건너던 노인 순택(74)을 차로 치고 그대로 달아났다. 순택은 숨졌다. 운전한 사람은 정우 혼자다."
+    },
+    {
+      "id": "F2",
+      "statement": "정우는 회식에서 술을 마신 상태였다. 음주운전으로 처벌받는 것이 두려워 차를 세우지 않고 달아났다."
+    },
+    {
+      "id": "F3",
+      "statement": "경찰은 현장 근처 CCTV로 사고 차가 흰색 SUV라는 것만 알았고 번호판은 확인하지 못했다. 사고 장소에 목격자를 찾는 현수막을 걸어 두었다."
+    },
+    {
+      "id": "F4",
+      "statement": "정우는 기록이 남지 않도록 깨진 오른쪽 전조등을 공업사에 맡기지 않고 부품을 사서 직접 갈았다."
+    },
+    {
+      "id": "F5",
+      "statement": "정우는 사고 차를 서둘러 없애려고 시세보다 300만 원 싸게 중고 직거래로 팔았다. 팔 때 사고가 없던 차라고 거짓말했다."
+    },
+    {
+      "id": "F6",
+      "statement": "정우는 팔기 전에 블랙박스의 상시 녹화 영상을 모두 지웠다. 영상을 다 지웠다고 믿었기 때문에 메모리카드는 블랙박스에 그대로 두었다."
+    },
+    {
+      "id": "F7",
+      "statement": "그 블랙박스는 충격을 감지하면 그 영상을 '이벤트' 폴더에 따로 저장한다. 정우는 이 폴더가 따로 있다는 것을 몰랐다."
+    },
+    {
+      "id": "F8",
+      "statement": "이벤트 폴더의 영상은 상시 녹화처럼 금방 덮어쓰이지 않아 2주 뒤에도 남아 있었다. 영상에는 사고 날짜와 시각, 사람이 차에 부딪히는 장면이 찍혀 있었다."
+    },
+    {
+      "id": "F9",
+      "statement": "현수는 그 영상의 날짜와 장소가 출퇴근길에 본 목격자 찾는 현수막과 같다는 것을 알아보았다. 현수는 범행과 무관하며 차가 싸서 샀을 뿐이다."
+    },
+    {
+      "id": "F10",
+      "statement": "경찰은 영상과 차를 확인해 정우를 체포했고 정우는 자백했다."
+    },
+    {
+      "id": "F11",
+      "statement": "순택은 횡단보도가 없는 곳에서 길을 건너고 있었다. 자살이 아니며, 정우는 순택을 몰랐다."
+    },
+    {
+      "id": "F12",
+      "statement": "귀신이나 초자연적인 일은 없다. 블랙박스가 조작되거나 다른 차의 영상이 섞인 것이 아니다."
+    },
+    {
+      "id": "F13",
+      "statement": "정우의 직업, 차종, 블랙박스 제조사, 순택의 가족은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "현수",
+      "description": "차를 산 사람. 영상을 발견했다."
+    },
+    {
+      "name": "정우",
+      "description": "판매자. 뺑소니를 냈다."
+    },
+    {
+      "name": "순택",
+      "description": "피해자."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2주 전 밤 11시쯤",
+      "event": "술을 마신 정우가 순택을 치고 달아남"
+    },
+    {
+      "time": "그 뒤",
+      "event": "경찰이 목격자를 찾는 현수막을 걸고, 정우는 전조등을 직접 갈아 차를 싸게 내놓음"
+    },
+    {
+      "time": "판매 전",
+      "event": "정우가 상시 녹화 영상을 지움"
+    },
+    {
+      "time": "차를 받은 다음 날",
+      "event": "현수가 이벤트 폴더의 영상을 보고 경찰서에 감"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "상시 녹화 영상은 누군가 일부러 지웠다."
+    },
+    {
+      "id": "C2",
+      "description": "충격 영상은 이벤트 폴더에 따로 남는다."
+    },
+    {
+      "id": "C3",
+      "description": "차가 시세보다 싸게 급히 팔렸다."
+    },
+    {
+      "id": "C4",
+      "description": "경찰이 흰색 SUV 뺑소니의 목격자를 찾고 있었다."
+    },
+    {
+      "id": "C5",
+      "description": "전조등이 새로 갈려 있었다."
+    }
+  ],
+  "hints": [
+    "상시 녹화 폴더가 저절로 비지는 않습니다. 누가 왜 지웠을까요?",
+    "블랙박스는 평소 영상과 충격을 받았을 때의 영상을 같은 곳에 저장할까요?",
+    "싸게, 급하게 팔린 차입니다. 판매자는 이 차를 왜 빨리 없애고 싶었을까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "정우가 범인인가요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "정우가 사람을 치었나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "피해자가 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "뺑소니인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F2"
+    },
+    {
+      "question": "정우가 술을 마셨나요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "다른 사람이 운전했나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "현수가 범인인가요?",
+      "verdict": "NO",
+      "rationale": "F9"
+    },
+    {
+      "question": "경찰이 사고 차를 찾고 있었나요?",
+      "verdict": "YES",
+      "rationale": "F3",
+      "clueId": "C4"
+    },
+    {
+      "question": "경찰이 번호판을 알았나요?",
+      "verdict": "NO",
+      "rationale": "F3"
+    },
+    {
+      "question": "정우가 차를 고쳤나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C5"
+    },
+    {
+      "question": "전조등을 갈았나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C5"
+    },
+    {
+      "question": "차를 일부러 싸게 팔았나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "정우는 차를 빨리 없애고 싶었나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C3"
+    },
+    {
+      "question": "정우가 사고 이력을 숨겼나요?",
+      "verdict": "YES",
+      "rationale": "F5"
+    },
+    {
+      "question": "정우가 영상을 지웠나요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "상시 녹화 폴더를 일부러 비웠나요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C1"
+    },
+    {
+      "question": "메모리카드에 영상이 남아 있었나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C2"
+    },
+    {
+      "question": "이벤트 폴더에 영상이 있었나요?",
+      "verdict": "YES",
+      "rationale": "F7, F8",
+      "clueId": "C2"
+    },
+    {
+      "question": "정우는 이벤트 폴더를 알았나요?",
+      "verdict": "NO",
+      "rationale": "F7",
+      "clueId": "C2"
+    },
+    {
+      "question": "영상에 사고 장면이 찍혔나요?",
+      "verdict": "YES",
+      "rationale": "F8"
+    },
+    {
+      "question": "현수가 현수막을 보았나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "정우가 자백했나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "피해자가 횡단보도를 건너고 있었나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "피해자가 스스로 뛰어들었나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "정우와 피해자는 아는 사이인가요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "영상이 조작되었나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "메모리카드에 무엇이 있었나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 영상을 지웠나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "정우는 영업직인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "차가 국산인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "현수는 결혼했나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "그날 비가 왔나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "판매자 정우가 사람을 치고 달아난 뺑소니 범인이라는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "증거를 없애려고 차를 급히 싸게 팔고 상시 녹화 영상을 지웠다는 점",
+      "points": 30,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "충격 영상이 이벤트 폴더에 따로 남아 사고 장면이 드러났다는 점",
+      "points": 35,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}

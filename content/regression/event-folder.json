@@ -1,0 +1,141 @@
+{
+  "caseId": "event-folder",
+  "items": [
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "정우가 뺑소니를 냈나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "판매자가 사람을 치고 달아났나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "정우는 그 사고와 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "deleted",
+      "polarity": "base",
+      "question": "정우가 블랙박스 영상을 지웠나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "deleted",
+      "polarity": "same",
+      "question": "전 주인이 상시 녹화를 일부러 삭제했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "deleted",
+      "polarity": "negated",
+      "question": "상시 녹화 폴더는 원래부터 비어 있었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "event",
+      "polarity": "base",
+      "question": "사고 영상이 이벤트 폴더에 남아 있었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "event",
+      "polarity": "same",
+      "question": "충격 녹화 영상이 지워지지 않고 남았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "group": "event",
+      "polarity": "negated",
+      "question": "메모리카드에는 아무 영상도 없었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "cheap",
+      "polarity": "base",
+      "question": "정우는 차를 서둘러 처분하려고 싸게 팔았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "cheap",
+      "polarity": "same",
+      "question": "사고 차를 빨리 없애려고 값을 낮췄나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "cheap",
+      "polarity": "negated",
+      "question": "차값은 시세대로였나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "buyer",
+      "polarity": "base",
+      "question": "현수가 범인인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "buyer",
+      "polarity": "same",
+      "question": "차를 산 사람이 사고를 냈나요?",
+      "expected": "NO",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "buyer",
+      "polarity": "negated",
+      "question": "현수는 그 사고와 무관한가요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    }
+  ]
+}

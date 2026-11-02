@@ -1,0 +1,330 @@
+{
+  "id": "neighbor-dog",
+  "title": "옆집에서 잔 개",
+  "intro": "새벽 2시 반쯤, 상철(52)이 혼자 사는 단독주택에 불이 나 집이 모두 탔다. 상철은 그날 밤 보일러가 고장 나 집이 춥다며 시내 찜질방에서 잤고, 다친 사람은 없었다. 상철이 키우는 열네 살 노견 보리는 10년 동안 한 번도 집 밖에서 잔 적이 없었는데, 그날 저녁에는 옆집 할머니 집에 맡겨져 있었다. 이 이야기를 들은 경찰은 상철을 다시 불렀다. 사건의 진상은?",
+  "genre": "crime",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "thumbnailUrl": "/case-images/neighbor-dog.jpg",
+  "sortOrder": 80,
+  "contentVersion": 1,
+  "solution": "상철이 보험금을 노리고 자기 집에 불을 질렀다. 사업 빚 2억 원에 몰린 상철은 석 달 전 집의 화재보험 보장 금액을 크게 올려 두었다. 그러나 평생 함께한 보리만은 불길 속에 둘 수 없었다. 그래서 보일러가 고장 났다는 핑계로 보리를 옆집에 맡기고, 자신은 찜질방에 들어가 알리바이를 만들었다. 새벽 1시 40분쯤 몰래 찜질방을 빠져나온 상철은 택시로 집에 가 거실에 등유를 뿌리고 불을 붙인 뒤 다시 찜질방으로 돌아왔다. 보일러는 고장 나지 않았고, 개를 미리 피신시킨 것은 상철이 불이 날 줄 알았다는 뜻이었다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "상철이 보험금을 노리고 자기 집에 불을 질렀다. 혼자 한 일이다."
+    },
+    {
+      "id": "F2",
+      "statement": "상철은 사업 빚 2억 원에 몰려 있었다. 석 달 전 집의 화재보험 보장 금액을 크게 올렸다."
+    },
+    {
+      "id": "F3",
+      "statement": "상철은 이혼 뒤 그 집에 혼자 살며 노견 보리(14)를 키웠다. 보리는 실내에서만 지냈고 10년 동안 집 밖에서 잔 적이 없었다."
+    },
+    {
+      "id": "F4",
+      "statement": "상철은 보리만은 불길에 두고 싶지 않아, 그날 저녁 보일러가 고장 나 집이 춥다며 옆집 할머니에게 하룻밤 맡겼다. 찜질방에는 개를 데려갈 수 없었다."
+    },
+    {
+      "id": "F5",
+      "statement": "보일러는 고장 나지 않았다. 상철은 수리를 부르지도 않았다. 보일러 고장은 개를 맡기고 집을 비우기 위한 핑계였다."
+    },
+    {
+      "id": "F6",
+      "statement": "상철은 밤 10시쯤 시내 찜질방에 들어가 그곳에서 잤다고 말했다. 실제로는 새벽 1시 40분쯤 몰래 빠져나와 택시로 집에 가 거실에 등유를 뿌리고 불을 붙인 뒤 3시쯤 찜질방으로 돌아왔다."
+    },
+    {
+      "id": "F7",
+      "statement": "찜질방 출입구 CCTV와 택시 기사의 진술로 상철이 새벽에 드나든 것이 드러났다."
+    },
+    {
+      "id": "F8",
+      "statement": "화재 감식에서 거실 바닥에 등유를 뿌린 흔적이 나왔다. 전기 합선 같은 사고의 흔적은 없었다."
+    },
+    {
+      "id": "F9",
+      "statement": "옆집 할머니에게 보리 이야기를 들은 경찰은 상철이 불이 날 것을 미리 알았다고 보고 다시 불렀다."
+    },
+    {
+      "id": "F10",
+      "statement": "다친 사람은 없다. 상철은 누구를 해칠 생각이 없었고 불은 옆집으로 옮겨붙지 않았다."
+    },
+    {
+      "id": "F11",
+      "statement": "옆집 할머니는 범행과 무관하고 아무것도 몰랐다. 보리가 불을 낸 것도 아니다."
+    },
+    {
+      "id": "F12",
+      "statement": "상철은 결국 자백했고 보험금은 지급되지 않았다. 귀신이나 초자연적인 일은 없다."
+    },
+    {
+      "id": "F13",
+      "statement": "빚을 진 사업의 종류, 보험사, 집이 있는 지역은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "상철",
+      "description": "집주인. 보리를 키운다."
+    },
+    {
+      "name": "옆집 할머니",
+      "description": "그날 밤 보리를 맡았다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "석 달 전",
+      "event": "상철이 화재보험 보장 금액을 올림"
+    },
+    {
+      "time": "그날 저녁",
+      "event": "보일러 고장을 핑계로 보리를 옆집에 맡김"
+    },
+    {
+      "time": "22:00쯤",
+      "event": "상철이 찜질방에 들어감"
+    },
+    {
+      "time": "01:40쯤",
+      "event": "몰래 빠져나와 택시로 집에 감"
+    },
+    {
+      "time": "02:30쯤",
+      "event": "불이 남"
+    },
+    {
+      "time": "03:00쯤",
+      "event": "상철이 찜질방으로 돌아옴"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "보리를 맡긴 것은 불이 날 것을 미리 알았다는 뜻이다."
+    },
+    {
+      "id": "C2",
+      "description": "보일러는 고장 나지 않았다."
+    },
+    {
+      "id": "C3",
+      "description": "석 달 전 화재보험 보장 금액을 올렸다."
+    },
+    {
+      "id": "C4",
+      "description": "상철은 새벽에 찜질방을 빠져나갔다 돌아왔다."
+    },
+    {
+      "id": "C5",
+      "description": "거실에서 등유를 뿌린 흔적이 나왔다."
+    }
+  ],
+  "hints": [
+    "10년 동안 집 밖에서 자 본 적 없는 개가 하필 그날 밤 옆집에 있었습니다. 우연일까요?",
+    "보일러는 정말 고장 났을까요? 집이 추웠다면 상철은 무엇을 했어야 할까요?",
+    "집이 타서 이득을 보는 사람이 있습니다. 찜질방에 있었다는 말은 무엇을 위한 것일까요?"
+  ],
+  "qaExamples": [
+    {
+      "question": "상철이 불을 질렀나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "방화인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F8"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "보험금 때문인가요?",
+      "verdict": "YES",
+      "rationale": "F1, F2"
+    },
+    {
+      "question": "상철에게 빚이 있었나요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "최근에 화재보험을 바꿨나요?",
+      "verdict": "YES",
+      "rationale": "F2",
+      "clueId": "C3"
+    },
+    {
+      "question": "상철은 혼자 사나요?",
+      "verdict": "YES",
+      "rationale": "F3"
+    },
+    {
+      "question": "보리는 원래 실내견인가요?",
+      "verdict": "YES",
+      "rationale": "F3"
+    },
+    {
+      "question": "상철은 보리를 살리려고 맡겼나요?",
+      "verdict": "YES",
+      "rationale": "F4",
+      "clueId": "C1"
+    },
+    {
+      "question": "상철은 불이 날 것을 미리 알았나요?",
+      "verdict": "YES",
+      "rationale": "F4, F9",
+      "clueId": "C1"
+    },
+    {
+      "question": "보일러가 정말 고장 났나요?",
+      "verdict": "NO",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "보일러 수리를 불렀나요?",
+      "verdict": "NO",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "보일러 고장은 핑계인가요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C2"
+    },
+    {
+      "question": "상철은 밤새 찜질방에 있었나요?",
+      "verdict": "NO",
+      "rationale": "F6",
+      "clueId": "C4"
+    },
+    {
+      "question": "상철이 찜질방을 몰래 빠져나왔나요?",
+      "verdict": "YES",
+      "rationale": "F6",
+      "clueId": "C4"
+    },
+    {
+      "question": "찜질방은 알리바이용인가요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "CCTV에 상철이 찍혔나요?",
+      "verdict": "YES",
+      "rationale": "F7",
+      "clueId": "C4"
+    },
+    {
+      "question": "등유를 썼나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C5"
+    },
+    {
+      "question": "전기 합선 때문에 불이 났나요?",
+      "verdict": "NO",
+      "rationale": "F8",
+      "clueId": "C5"
+    },
+    {
+      "question": "누가 다쳤나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "상철이 누군가를 죽이려 했나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "불이 옆집으로 번졌나요?",
+      "verdict": "NO",
+      "rationale": "F10"
+    },
+    {
+      "question": "옆집 할머니가 공범인가요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "개가 불을 냈나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "보험금을 받았나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "상철이 자백했나요?",
+      "verdict": "YES",
+      "rationale": "F12"
+    },
+    {
+      "question": "상철은 왜 개를 맡겼나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 불을 냈나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "상철은 식당을 했나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "집은 시골에 있나요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "보리는 진돗개인가요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "찜질방 식혜는 맛있었나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "상철이 보험금을 노리고 자기 집에 불을 질렀다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "불이 날 것을 알았기에 개를 살리려고 보일러 고장을 핑계로 미리 옆집에 맡겼다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "찜질방은 알리바이용이었고 몰래 빠져나와 불을 질렀다는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}

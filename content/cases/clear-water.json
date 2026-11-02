@@ -1,0 +1,334 @@
+{
+  "id": "clear-water",
+  "title": "이 저수지가 아니다",
+  "intro": "수아(36)가 집에서 1km 떨어진 저수지 수면에 떠오른 채 발견되었다. 닷새 전 아침, 남편 동훈(40)은 전날 밤 부부싸움 뒤 수아가 술에 취한 채 혼자 집을 나가 돌아오지 않았다며 실종 신고를 했었다. 부검 결과 수아는 물에 빠져 숨진 것이 맞았고, 술을 마신 상태였으며 큰 상처도 없었다. 그런데 부검의는 경찰에게 이 사람은 이 저수지에서 죽지 않았다고 말했다. 사건의 진상은?",
+  "genre": "mystery",
+  "difficulty": "medium",
+  "estimatedMinutes": 15,
+  "thumbnailUrl": "/case-images/clear-water.jpg",
+  "sortOrder": 90,
+  "contentVersion": 1,
+  "solution": "수아는 집 욕조에서 남편 동훈에게 살해되었다. 그날 밤 함께 술을 마시던 두 사람은 동훈의 외도 문제로 크게 다퉜고, 수아가 이혼과 위자료를 요구하며 욕실에 들어가자 동훈은 욕조에서 씻던 수아의 머리를 물속에 눌렀다. 동훈은 새벽에 시신을 차로 저수지에 옮겨 던지고, 아침에 수아가 혼자 나갔다며 실종 신고를 해 술 취한 아내가 저수지에 빠진 사고처럼 꾸몄다. 그러나 강이나 저수지 같은 자연의 물에는 규조류라는 작은 플랑크톤이 있어, 그 물에 빠져 숨이 붙어 있는 동안 물을 들이마시면 규조류가 핏속을 타고 신장과 골수까지 들어간다. 수아의 장기에서는 규조류가 나오지 않았다. 수아는 깨끗한 수돗물에 빠져 숨진 뒤에 저수지에 들어간 것이었다.",
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "동훈이 아내 수아를 죽였다. 혼자 한 일이다."
+    },
+    {
+      "id": "F2",
+      "statement": "그날 밤 두 사람은 함께 술을 마시다 동훈의 외도 문제로 크게 다퉜다. 수아는 이혼과 위자료를 요구했다."
+    },
+    {
+      "id": "F3",
+      "statement": "수아가 욕조에서 씻을 때 따라 들어간 동훈이 수아의 머리를 물속에 눌러 숨지게 했다. 미리 계획한 일은 아니다. 수아는 취해 있어 크게 저항하지 못했다."
+    },
+    {
+      "id": "F4",
+      "statement": "동훈은 새벽에 수아의 시신을 차에 싣고 집에서 1km 떨어진 저수지에 던졌다. 술에 취한 수아가 혼자 나가 저수지에 빠진 사고처럼 보이게 하려는 것이었다."
+    },
+    {
+      "id": "F5",
+      "statement": "동훈은 아침에 수아가 부부싸움 뒤 혼자 나가 돌아오지 않았다며 실종 신고를 했다. 수아는 실제로 집을 나간 적이 없다."
+    },
+    {
+      "id": "F6",
+      "statement": "부검 결과 수아는 물에 빠져 숨진 것이 맞았다. 술을 마신 상태였고 큰 외상은 없었다."
+    },
+    {
+      "id": "F7",
+      "statement": "강이나 저수지 같은 자연의 물에는 규조류라는 아주 작은 플랑크톤이 있다. 그런 물에 빠져 숨이 붙어 있는 동안 물을 들이마시면 규조류가 핏속을 타고 신장, 골수 같은 장기까지 들어간다. 숨진 뒤에 물에 들어가면 장기까지 들어가지 않는다."
+    },
+    {
+      "id": "F8",
+      "statement": "수아의 신장과 골수에서는 규조류가 나오지 않았다. 그래서 부검의는 수아가 규조류가 없는 깨끗한 물에 빠져 숨진 뒤 저수지에 들어갔다고 판단했다."
+    },
+    {
+      "id": "F9",
+      "statement": "수아가 숨진 물은 집 욕조의 수돗물이다."
+    },
+    {
+      "id": "F10",
+      "statement": "경찰은 집과 동훈의 차를 수색해 차 트렁크에서 수아의 머리카락을 찾았다. 동훈은 결국 자백했다."
+    },
+    {
+      "id": "F11",
+      "statement": "동훈은 규조류 검사가 있다는 것을 몰랐다."
+    },
+    {
+      "id": "F12",
+      "statement": "수아는 자살하지 않았고 실수로 빠진 것도 아니다. 외도 상대를 비롯한 다른 사람은 범행과 무관하다."
+    },
+    {
+      "id": "F13",
+      "statement": "귀신이나 초자연적인 일은 없다."
+    },
+    {
+      "id": "F14",
+      "statement": "동훈의 직업, 외도 상대, 저수지의 이름은 정해져 있지 않다."
+    }
+  ],
+  "characters": [
+    {
+      "name": "수아",
+      "description": "피해자."
+    },
+    {
+      "name": "동훈",
+      "description": "수아의 남편. 외도 문제로 다퉜다."
+    },
+    {
+      "name": "부검의",
+      "description": "수아가 저수지에서 죽지 않았다고 판단했다."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "그날 밤",
+      "event": "술을 마시며 다투다 동훈이 욕조에서 수아를 숨지게 함"
+    },
+    {
+      "time": "새벽",
+      "event": "동훈이 시신을 차로 저수지에 옮김"
+    },
+    {
+      "time": "아침",
+      "event": "동훈이 실종 신고"
+    },
+    {
+      "time": "닷새 뒤",
+      "event": "수아가 저수지 수면에 떠오름. 부검"
+    }
+  ],
+  "keyClues": [
+    {
+      "id": "C1",
+      "description": "수아는 익사했지만 저수지 물에서 죽지 않았다."
+    },
+    {
+      "id": "C2",
+      "description": "자연의 물에는 규조류가 있고, 살아서 빠지면 장기까지 들어간다."
+    },
+    {
+      "id": "C3",
+      "description": "수아의 장기에서는 규조류가 나오지 않았다."
+    },
+    {
+      "id": "C4",
+      "description": "수아는 집 욕조의 수돗물에서 숨졌다."
+    },
+    {
+      "id": "C5",
+      "description": "수아는 집을 나간 적이 없다."
+    }
+  ],
+  "hints": [
+    "수아는 물에 빠져 숨진 것이 맞습니다. 그렇다면 어떤 물이었을까요?",
+    "강이나 저수지의 물과 집의 수돗물은 눈에 보이지 않는 무언가가 다릅니다.",
+    "자연의 물에는 작은 플랑크톤이 삽니다. 살아서 그 물을 들이마셨다면 몸 깊숙이 남았을 것입니다."
+  ],
+  "qaExamples": [
+    {
+      "question": "동훈이 수아를 죽였나요?",
+      "verdict": "YES",
+      "rationale": "F1"
+    },
+    {
+      "question": "공범이 있나요?",
+      "verdict": "NO",
+      "rationale": "F1"
+    },
+    {
+      "question": "외도 때문에 다퉜나요?",
+      "verdict": "YES",
+      "rationale": "F2"
+    },
+    {
+      "question": "미리 계획한 살인인가요?",
+      "verdict": "NO",
+      "rationale": "F3"
+    },
+    {
+      "question": "수아는 물에 빠져 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F6"
+    },
+    {
+      "question": "수아는 저수지에서 죽었나요?",
+      "verdict": "NO",
+      "rationale": "F8",
+      "clueId": "C1"
+    },
+    {
+      "question": "수아는 다른 곳의 물에서 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F8, F9",
+      "clueId": "C1"
+    },
+    {
+      "question": "집에서 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F3, F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "욕조에서 죽었나요?",
+      "verdict": "YES",
+      "rationale": "F3, F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "수돗물에서 익사했나요?",
+      "verdict": "YES",
+      "rationale": "F9",
+      "clueId": "C4"
+    },
+    {
+      "question": "시신을 옮겼나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "동훈이 시신을 저수지에 버렸나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "사고로 꾸미려 했나요?",
+      "verdict": "YES",
+      "rationale": "F4"
+    },
+    {
+      "question": "수아가 혼자 집을 나갔나요?",
+      "verdict": "NO",
+      "rationale": "F5",
+      "clueId": "C5"
+    },
+    {
+      "question": "실종 신고는 거짓이었나요?",
+      "verdict": "YES",
+      "rationale": "F5",
+      "clueId": "C5"
+    },
+    {
+      "question": "부검으로 들통났나요?",
+      "verdict": "YES",
+      "rationale": "F8"
+    },
+    {
+      "question": "물속의 플랑크톤이 단서인가요?",
+      "verdict": "YES",
+      "rationale": "F7, F8",
+      "clueId": "C2"
+    },
+    {
+      "question": "장기에서 저수지의 플랑크톤이 나왔나요?",
+      "verdict": "NO",
+      "rationale": "F8",
+      "clueId": "C3"
+    },
+    {
+      "question": "규조류가 나오지 않았나요?",
+      "verdict": "YES",
+      "rationale": "F8",
+      "clueId": "C3"
+    },
+    {
+      "question": "수아가 술을 마셨나요?",
+      "verdict": "YES",
+      "rationale": "F2, F6"
+    },
+    {
+      "question": "몸에 큰 상처가 있나요?",
+      "verdict": "NO",
+      "rationale": "F6"
+    },
+    {
+      "question": "수아가 자살했나요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "외도 상대가 공범인가요?",
+      "verdict": "NO",
+      "rationale": "F12"
+    },
+    {
+      "question": "동훈은 규조류 검사를 알았나요?",
+      "verdict": "NO",
+      "rationale": "F11"
+    },
+    {
+      "question": "트렁크에서 흔적이 나왔나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "동훈이 자백했나요?",
+      "verdict": "YES",
+      "rationale": "F10"
+    },
+    {
+      "question": "귀신 짓인가요?",
+      "verdict": "NO",
+      "rationale": "F13"
+    },
+    {
+      "question": "부검의는 무엇을 발견했나요?",
+      "verdict": "CLARIFY",
+      "rationale": "예/아니오로 답할 수 없는 질문"
+    },
+    {
+      "question": "그 사람이 시신을 옮겼나요?",
+      "verdict": "CLARIFY",
+      "rationale": "'그 사람'이 누구인지 모호함"
+    },
+    {
+      "question": "동훈은 은행원인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "외도 상대는 회사 동료인가요?",
+      "verdict": "UNKNOWN",
+      "rationale": "정해져 있지 않음"
+    },
+    {
+      "question": "저수지에 물고기가 많나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    },
+    {
+      "question": "부부에게 차가 두 대 있나요?",
+      "verdict": "IRRELEVANT",
+      "rationale": "사건과 무관"
+    }
+  ],
+  "scoringRubric": [
+    {
+      "id": "R1",
+      "description": "수아가 저수지가 아니라 집 욕조(수돗물)에서 익사했다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R2",
+      "description": "남편 동훈이 수아를 죽이고 시신을 저수지로 옮겨 술 취한 사고처럼 꾸몄다는 점",
+      "points": 35,
+      "required": true
+    },
+    {
+      "id": "R3",
+      "description": "장기에서 자연의 물에 있는 플랑크톤(규조류)이 나오지 않아 들통났다는 점",
+      "points": 30,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "DRAFT",
+    "issues": [
+      "사람 검수 대기",
+      "임시 이미지 교체 필요",
+      "실제 모델 회귀 미실행"
+    ]
+  }
+}
