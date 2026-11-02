@@ -385,3 +385,6 @@ Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 �
 | `thursday-funeral` | 발인은 목요일 | 범죄·보통 | 14 | 33 | 15 | 범인이 현장에 가는 것이 공황 상태의 실수에 기댐 |
 
 2026-11-02: 사용자 요청으로 `extra-change`「천 원 더」(일상·쉬움)와 `nursery-voice`「아기방의 목소리」(호러·어려움)를 뺐다. 파일은 git 기록(`b4f9d4c`)에 있다. 일상 장르 사건은 다시 없다.
+
+## 사건 4개 승인 (2026-11-02)
+사용자 yurimeeee가 대화에서 `keep-the-line`, `ten-oclock-sweep`, `one-minute-hands`, `thursday-funeral`을 일괄 승인했고(`reviewedBy: yurimeeee`) `validation.status`를 APPROVED로 기록했다. 항목별 체크리스트 기록은 없다. 승인은 파일 상태일 뿐이며 어떤 환경에도 시드하지 않았다. 이미지는 아직 Claude가 그린 임시 그림이다. **실제 모델 회귀, 실제 플레이, 운영 시드 미실행.**
