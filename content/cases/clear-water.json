@@ -330,11 +330,9 @@
     }
   ],
   "validation": {
-    "status": "DRAFT",
-    "issues": [
-      "사람 검수 대기",
-      "임시 이미지 교체 필요",
-      "실제 모델 회귀 미실행"
-    ]
+    "status": "APPROVED",
+    "issues": [],
+    "reviewedAt": "2026-11-03T13:22:07.000Z",
+    "reviewedBy": "yurimeeee"
   }
 }
