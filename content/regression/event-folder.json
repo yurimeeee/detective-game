@@ -29,28 +29,28 @@
       ]
     },
     {
-      "group": "deleted",
+      "group": "untouched",
       "polarity": "base",
-      "question": "정우가 블랙박스 영상을 지웠나요?",
-      "expected": "YES",
-      "factIds": [
-        "F6"
-      ]
-    },
-    {
-      "group": "deleted",
-      "polarity": "same",
-      "question": "전 주인이 상시 녹화를 일부러 삭제했나요?",
-      "expected": "YES",
-      "factIds": [
-        "F6"
-      ]
-    },
-    {
-      "group": "deleted",
-      "polarity": "negated",
-      "question": "상시 녹화 폴더는 원래부터 비어 있었나요?",
+      "question": "정우가 블랙박스 영상을 일부러 지웠나요?",
       "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "untouched",
+      "polarity": "same",
+      "question": "전 주인이 메모리카드를 지우거나 빼 갔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "untouched",
+      "polarity": "negated",
+      "question": "정우는 메모리카드를 손대지 않고 그대로 두었나요?",
+      "expected": "YES",
       "factIds": [
         "F6"
       ]
