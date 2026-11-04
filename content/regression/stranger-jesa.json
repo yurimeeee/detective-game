@@ -1,0 +1,141 @@
+{
+  "caseId": "stranger-jesa",
+  "items": [
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "덕수가 김말순을 차로 치었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "할아버지가 그 사고를 낸 운전자인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "덕수는 김말순의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "relation",
+      "polarity": "base",
+      "question": "김말순은 덕수의 친척인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "relation",
+      "polarity": "same",
+      "question": "지방의 이름은 집안 조상의 이름인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "relation",
+      "polarity": "negated",
+      "question": "김말순은 덕수와 친척 관계가 아닌 남인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "date",
+      "polarity": "base",
+      "question": "제사를 지낸 날은 김말순이 숨진 날인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "date",
+      "polarity": "same",
+      "question": "11월 20일은 말순의 기일인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F1",
+        "F6"
+      ]
+    },
+    {
+      "group": "date",
+      "polarity": "negated",
+      "question": "제사 날짜는 말순의 죽음과 상관없는 날인가요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "caught",
+      "polarity": "base",
+      "question": "그 사고의 범인이 잡혔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "caught",
+      "polarity": "same",
+      "question": "덕수가 경찰에 자수했나요?",
+      "expected": "NO",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "caught",
+      "polarity": "negated",
+      "question": "뺑소니 범인은 끝내 잡히지 않았나요?",
+      "expected": "YES",
+      "factIds": [
+        "F3"
+      ]
+    },
+    {
+      "group": "truck",
+      "polarity": "base",
+      "question": "덕수가 사고 때문에 운전을 그만두었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "truck",
+      "polarity": "same",
+      "question": "트럭을 판 건 그 사고 때문인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "group": "truck",
+      "polarity": "negated",
+      "question": "덕수가 트럭을 판 것은 사고와 관계없나요?",
+      "expected": "NO",
+      "factIds": [
+        "F5"
+      ]
+    }
+  ]
+}

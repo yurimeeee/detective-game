@@ -423,3 +423,12 @@ Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 �
 ## 사건 3개 승인 (2026-11-03)
 사용자 yurimeeee가 대화에서 `event-folder`, `neighbor-dog`, `clear-water`를 일괄 승인했고(`reviewedBy: yurimeeee`) `validation.status`를 APPROVED로 기록했다. 항목별 체크리스트 기록은 없다. 승인은 파일 상태일 뿐이며 어떤 환경에도 시드하지 않았다. 이미지는 아직 Claude가 그린 임시 그림이다. **실제 모델 회귀, 실제 플레이, 운영 시드 미실행.**
 - 2026-11-04: 사용자 요청으로 운영 Firebase `detective-game-migung`에 시드했다(`pnpm cases:seed --confirm-project=detective-game-migung`). 결과: 3개 published(v1), 기존 6개 unchanged. 운영 `/api/cases`가 9개를 반환하고 `pnpm smoke:deploy --min-cases=9` 통과. 이미지는 임시 그림 그대로 공개되었다. **실제 모델 회귀, 실제 플레이 미실행.**
+
+## 전제 먼저 고른 사건 1개 (2026-11-04, DRAFT)
+사용자가 범죄·호러 위주의 전제 7개 중 1·4번을 골랐다. 작성자 자체 검토만 거쳤고 이미지는 Claude가 그린 임시 그림이다. 운영 공개 사건 9개는 그대로이다. **사람 승인, 이미지 교체, 실제 모델 회귀, 실제 플레이 미실행.**
+
+| ID | 제목 | 장르·난이도 | 사실 | 질문 예제 | 회귀 | 가장 큰 잔여 위험 |
+|---|---|---|---|---|---|---|
+| `stranger-jesa` | 모르는 이름의 지방 | 범죄·보통 | 14 | 30 | 15 | 가해자를 연민하게 그려 피해자 시선이 빠졌다는 의견 가능 |
+
+목 회귀 5/20, 채점기 3/3(목 판정기 기준, 품질 지표 아님). 함께 쓴 `fingerprint-door`「지문으로 열린 문」은 사용자가 1번만 남기라고 해 커밋 전에 지웠다(생성 데이터는 scratchpad에만 있음).
