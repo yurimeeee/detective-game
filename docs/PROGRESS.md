@@ -422,3 +422,4 @@ Vercel 환경 변수 13개를 모두 Production 전용으로 변경(사용자 �
 
 ## 사건 3개 승인 (2026-11-03)
 사용자 yurimeeee가 대화에서 `event-folder`, `neighbor-dog`, `clear-water`를 일괄 승인했고(`reviewedBy: yurimeeee`) `validation.status`를 APPROVED로 기록했다. 항목별 체크리스트 기록은 없다. 승인은 파일 상태일 뿐이며 어떤 환경에도 시드하지 않았다. 이미지는 아직 Claude가 그린 임시 그림이다. **실제 모델 회귀, 실제 플레이, 운영 시드 미실행.**
+- 2026-11-04: 사용자 요청으로 운영 Firebase `detective-game-migung`에 시드했다(`pnpm cases:seed --confirm-project=detective-game-migung`). 결과: 3개 published(v1), 기존 6개 unchanged. 운영 `/api/cases`가 9개를 반환하고 `pnpm smoke:deploy --min-cases=9` 통과. 이미지는 임시 그림 그대로 공개되었다. **실제 모델 회귀, 실제 플레이 미실행.**
