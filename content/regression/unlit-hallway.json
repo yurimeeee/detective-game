@@ -1,0 +1,141 @@
+{
+  "caseId": "unlit-hallway",
+  "items": [
+    {
+      "group": "culprit",
+      "polarity": "base",
+      "question": "303호 동수가 범인인가요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "same",
+      "question": "옆집 세입자가 영철을 숨지게 했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "culprit",
+      "polarity": "negated",
+      "question": "동수는 영철의 죽음과 무관한가요?",
+      "expected": "NO",
+      "factIds": [
+        "F1"
+      ]
+    },
+    {
+      "group": "light",
+      "polarity": "base",
+      "question": "다투는 동안 3층 복도등이 켜졌나요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "light",
+      "polarity": "same",
+      "question": "그 사람이 302호에 올 때 센서등이 켜졌나요?",
+      "expected": "NO",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "light",
+      "polarity": "negated",
+      "question": "그 시간 동안 복도등은 계속 꺼져 있었나요?",
+      "expected": "YES",
+      "factIds": [
+        "F7"
+      ]
+    },
+    {
+      "group": "broken",
+      "polarity": "base",
+      "question": "복도등이 고장 났나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "broken",
+      "polarity": "same",
+      "question": "센서등이 망가져서 불이 안 켜졌나요?",
+      "expected": "NO",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "broken",
+      "polarity": "negated",
+      "question": "복도등은 정상적으로 작동했나요?",
+      "expected": "YES",
+      "factIds": [
+        "F6"
+      ]
+    },
+    {
+      "group": "stairs",
+      "polarity": "base",
+      "question": "그 사람이 계단으로 3층에 올라왔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F7",
+        "F9"
+      ]
+    },
+    {
+      "group": "stairs",
+      "polarity": "same",
+      "question": "범인은 1층 출입구로 들어왔나요?",
+      "expected": "NO",
+      "factIds": [
+        "F8"
+      ]
+    },
+    {
+      "group": "stairs",
+      "polarity": "negated",
+      "question": "범인은 계단을 거치지 않고 왔나요?",
+      "expected": "YES",
+      "factIds": [
+        "F9"
+      ]
+    },
+    {
+      "group": "death",
+      "polarity": "base",
+      "question": "영철은 밀쳐진 직후 바로 숨졌나요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "death",
+      "polarity": "same",
+      "question": "영철은 넘어지자마자 죽었나요?",
+      "expected": "NO",
+      "factIds": [
+        "F4"
+      ]
+    },
+    {
+      "group": "death",
+      "polarity": "negated",
+      "question": "영철은 다친 뒤 몇 시간 지나 숨졌나요?",
+      "expected": "YES",
+      "factIds": [
+        "F4"
+      ]
+    }
+  ]
+}
