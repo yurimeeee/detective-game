@@ -453,3 +453,7 @@ lint·typecheck·unit 통과, **e2e·build 미실행**.
 
 ## 사건 이미지 교체 (2026-12-06)
 사용자가 준 그림으로 `event-folder`, `clear-water`, `neighbor-dog`의 대표 이미지를 바꿨다(같은 경로의 jpg, 542px). 경로가 같아 사건 데이터 재시드는 필요 없고, 운영 반영은 배포 후에 된다. 검토 때 `clear-water`(저수지와 집 세면대)와 `event-folder`(사고 난 흰 차)가 진상을 암시할 수 있다고 알렸고, 사용자가 이대로 쓰기로 했다.
+
+## Next.js 보안 패치 (2026-12-06)
+`next`·`eslint-config-next`를 16.4.3에서 16.4.6으로 올렸다. `pnpm audit`의 Next.js 권고 7건(`use cache` 캐시 누출·오염, 이미지 최적화 SVG 우회, 응답 주입 등, 16.4.5에서 수정)이 모두 사라졌다. 같은 16.4 라인의 패치 업그레이드라 코드 변경과 코드모드는 없다. lint·typecheck·unit(300)·build·check:bundle·integration(392)·e2e(129) 통과.
+- 남은 권고: Firebase SDK의 하위 의존성(`@grpc/grpc-js`, `websocket-driver`, `cross-spawn`, `minimatch`, `glob`, `fast-xml-parser`). Firebase 패키지를 올려야 하므로 별도로 처리한다.
