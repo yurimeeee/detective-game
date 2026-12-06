@@ -45,7 +45,7 @@ export function ResultView({ result }: { result: SessionResult }) {
         )}
         {score !== null && session.earlyHintCount > 0 ? (
           <p className="text-sm text-muted-foreground">
-            추리 {score}점에서 힌트를 먼저 본 {session.earlyHintCount}회로{" "}
+            추리 {score}점에서 힌트를 미리 {session.earlyHintCount}번 열어{" "}
             {session.earlyHintCount * EARLY_HINT_COST}점이 깎였습니다.
           </p>
         ) : null}

@@ -78,10 +78,7 @@ async function CaseList({ searchParams }: Pick<PageProps<"/cases">, "searchParam
             action={resetLink}
           />
         ) : (
-          <EmptyState
-            title="공개된 사건이 없습니다"
-            description="검수를 마친 사건이 곧 추가됩니다."
-          />
+          <EmptyState title="아직 공개된 사건이 없습니다" />
         )
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -9,7 +9,7 @@ type PlayStatusProps = {
 export function PlayStatus({ questionCount, hintLevel, attemptCount }: PlayStatusProps) {
   const items = [
     { label: "질문", value: `${questionCount}/${QUESTION_LIMIT}` },
-    { label: "목표", value: `${TARGET_QUESTIONS}개` },
+    { label: "권장", value: `${TARGET_QUESTIONS}개` },
     { label: "힌트", value: `${hintLevel}/${HINT_LEVELS}` },
     { label: "제출", value: `${attemptCount}/${SUBMIT_ATTEMPT_LIMIT}` },
   ];

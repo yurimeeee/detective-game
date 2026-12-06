@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "MIGUNG", template: "%s · MIGUNG" },
-  description: "사전 검수된 추리 사건을 질문으로 풀어 가는 추리 게임",
+  description: "짧은 사건을 질문으로 풀어 가는 추리 게임",
 };
 
 export const viewport: Viewport = {
