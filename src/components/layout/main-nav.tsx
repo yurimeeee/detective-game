@@ -27,7 +27,7 @@ export function MainNavLinks({ activePath }: { activePath?: string }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent",
+                  "inline-flex h-10 items-center rounded-md px-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent sm:px-3",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >

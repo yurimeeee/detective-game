@@ -20,7 +20,6 @@ export default function Home() {
   return (
     <PageContainer className="flex flex-col gap-12">
       <section className="flex flex-col items-start gap-5 py-6 md:py-12">
-        <p className="text-sm font-medium tracking-[0.3em] text-primary">MIGUNG</p>
         <h1 className="font-heading text-3xl leading-tight font-bold break-keep md:text-5xl">
           질문으로 진상에 다가가는 추리 게임
         </h1>
@@ -40,9 +39,9 @@ export default function Home() {
         <h2 id="how-to-play" className="text-xl font-semibold">
           진행 방법
         </h2>
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className="grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-xl bg-card p-5">
+            <li key={step.title} className="border-t border-border pt-4">
               <p className="text-sm font-semibold text-primary">{i + 1}단계</p>
               <p className="mt-1 font-semibold">{step.title}</p>
               <p className="mt-2 text-sm break-keep text-muted-foreground">{step.body}</p>

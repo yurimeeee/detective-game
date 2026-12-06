@@ -5,7 +5,9 @@ export function CaseMeta({ caseSummary }: { caseSummary: PublicCaseSummary }) {
   return (
     <ul className="flex flex-wrap items-center gap-2" aria-label="사건 정보">
       <li>
-        <Badge variant="secondary">{GENRE_LABELS[caseSummary.genre]}</Badge>
+        <Badge variant="secondary" className="bg-primary/15 text-primary">
+          {GENRE_LABELS[caseSummary.genre]}
+        </Badge>
       </li>
       <li>
         <Badge variant="outline">난이도 {DIFFICULTY_LABELS[caseSummary.difficulty]}</Badge>

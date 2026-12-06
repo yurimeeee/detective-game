@@ -1,5 +1,6 @@
 "use client";
 
+import { UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -39,7 +40,8 @@ export function AuthMenu() {
       <AlertDialogTrigger
         render={
           <Button variant="ghost" size="lg" className="h-10 text-muted-foreground">
-            익명 플레이어
+            <UserRound aria-hidden="true" className="sm:hidden" />
+            <span className="sr-only sm:not-sr-only">익명 플레이어</span>
           </Button>
         }
       />

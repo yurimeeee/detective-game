@@ -5,7 +5,14 @@ import { CaseMeta } from "@/components/case/case-meta";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { PublicCaseSummary } from "@/shared/case";
 
-export function CaseCard({ caseSummary }: { caseSummary: PublicCaseSummary }) {
+export function CaseCard({
+  caseSummary,
+  eager = false,
+}: {
+  caseSummary: PublicCaseSummary;
+  /** 첫 화면에 보이는 카드는 지연 로딩하지 않는다(LCP). */
+  eager?: boolean;
+}) {
   return (
     <Card className="relative h-full transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-accent">
       {caseSummary.thumbnailUrl ? (
@@ -14,6 +21,7 @@ export function CaseCard({ caseSummary }: { caseSummary: PublicCaseSummary }) {
             src={caseSummary.thumbnailUrl}
             alt=""
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />

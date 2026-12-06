@@ -17,7 +17,13 @@ import {
 } from "@/shared/game";
 
 /** 베타 피드백 입력. 실패 후 같은 내용을 다시 보내면 같은 requestId를 써서 한 건만 저장된다. */
-export function FeedbackButton({ sessionId }: { sessionId: string }) {
+export function FeedbackButton({
+  sessionId,
+  className,
+}: {
+  sessionId: string;
+  className?: string;
+}) {
   const { authFetch } = useAuth();
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<FeedbackCategory>("JUDGMENT");
@@ -49,7 +55,7 @@ export function FeedbackButton({ sessionId }: { sessionId: string }) {
 
   return (
     <>
-      <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
+      <Button variant="ghost" size="sm" className={className} onClick={() => setOpen(true)}>
         의견 보내기
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>

@@ -10,10 +10,12 @@ export function SiteHeader() {
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-4">
         <Link
           href="/"
-          className="flex items-baseline gap-2 rounded-md font-heading text-lg font-bold tracking-[0.2em] text-primary"
+          className="flex items-baseline gap-2 rounded-md font-heading text-lg font-bold tracking-[0.12em] text-primary sm:tracking-[0.2em]"
         >
           MIGUNG
-          <span className="text-xs font-normal tracking-normal text-muted-foreground">미궁</span>
+          <span className="hidden text-xs font-normal tracking-normal text-muted-foreground sm:inline">
+            미궁
+          </span>
         </Link>
         <div className="flex items-center gap-1">
           <Suspense fallback={<MainNavLinks />}>

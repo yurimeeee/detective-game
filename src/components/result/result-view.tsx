@@ -120,7 +120,7 @@ export function ResultView({ result }: { result: SessionResult }) {
         >
           내 기록
         </Link>
-        <FeedbackButton sessionId={session.id} />
+        <FeedbackButton sessionId={session.id} className="h-11 px-5 text-sm" />
       </div>
     </>
   );

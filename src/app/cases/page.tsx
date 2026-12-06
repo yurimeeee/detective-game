@@ -82,9 +82,9 @@ async function CaseList({ searchParams }: Pick<PageProps<"/cases">, "searchParam
         )
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cases.map((c) => (
+          {cases.map((c, i) => (
             <li key={c.id}>
-              <CaseCard caseSummary={c} />
+              <CaseCard caseSummary={c} eager={i < 3} />
             </li>
           ))}
         </ul>
