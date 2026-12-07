@@ -457,3 +457,8 @@ lint·typecheck·unit 통과, **e2e·build 미실행**.
 ## Next.js 보안 패치 (2026-12-06)
 `next`·`eslint-config-next`를 16.4.3에서 16.4.6으로 올렸다. `pnpm audit`의 Next.js 권고 7건(`use cache` 캐시 누출·오염, 이미지 최적화 SVG 우회, 응답 주입 등, 16.4.5에서 수정)이 모두 사라졌다. 같은 16.4 라인의 패치 업그레이드라 코드 변경과 코드모드는 없다. lint·typecheck·unit(300)·build·check:bundle·integration(392)·e2e(129) 통과.
 - 남은 권고: Firebase SDK의 하위 의존성(`@grpc/grpc-js`, `websocket-driver`, `cross-spawn`, `minimatch`, `glob`, `fast-xml-parser`). Firebase 패키지를 올려야 하므로 별도로 처리한다.
+
+## 의존성 보안 권고 정리 (2026-12-07)
+`firebase` 13.1.0→13.4.0, `firebase-admin` 14.5.0→14.5.1, `firebase-tools` 15.34.2→15.38.1로 올렸다. 상위 패키지를 올려도 하위 버전이 그대로여서 `pnpm.overrides`로 같은 메이저 안의 수정 버전을 강제했다: `@grpc/grpc-js` ^1.13.6, `websocket-driver` ^0.8.0, `fast-xml-parser` ^5.12.1, `cross-spawn` ^7.1.0, `hono` ^4.13.16, `@hono/node-server` ^2.1.6, `ws` ^8.23.0. `pnpm audit`은 52건(critical 2·high 31)에서 29건(critical 0·high 20·moderate 9)으로 줄었고, 앱 런타임(`firebase`, `firebase-admin`) 경로의 권고는 0건이다.
+- 남은 권고는 모두 개발 도구 경로(`firebase-tools`의 `tar`·`glob`·`minimatch`·`uuid`·`@opentelemetry/core`, `eslint-config-next`의 `minimatch`)이고, 메이저 버전을 바꿔야 해서 강제하지 않았다. 상위 패키지가 올리면 다시 본다.
+- lint·typecheck·unit(300)·integration(392)·build·check:bundle·e2e(129) 통과. 테스트 로그에 `MetadataLookupWarning`(오프라인에서 GCP 메타데이터 조회 실패 경고)이 찍힌다. 테스트 결과에는 영향이 없다.
